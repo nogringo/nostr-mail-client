@@ -64,6 +64,16 @@ void main() {
         expect(result.hint!.relays, ['wss://relay.damus.io', 'wss://nos.lol']);
       });
 
+      test('accepts an uppercase nprofile', () {
+        final nprofile = Nip19.encodeNprofile(
+          pubkey: 'a' * 64,
+          relays: ['wss://relay.primal.net'],
+        );
+        final result = parseRelayHint(nprofile.toUpperCase());
+        expect(result.hint!.value, nprofile);
+        expect(result.hint!.relays, ['wss://relay.primal.net']);
+      });
+
       test('rejects an nprofile carrying no relay', () {
         final nprofile = Nip19.encodeNprofile(pubkey: 'a' * 64, relays: []);
         expect(

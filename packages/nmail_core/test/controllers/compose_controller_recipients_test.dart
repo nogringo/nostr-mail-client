@@ -232,6 +232,16 @@ void main() {
       await ndk.destroy();
     });
 
+    test('addRecipient accepts an uppercase npub', () async {
+      final npub = Nip19.encodePubKey(_pubkey);
+
+      expect(await controller.addRecipient(npub.toUpperCase()), isTrue);
+
+      final added = controller.recipients.single;
+      expect(added.pubkey, _pubkey);
+      expect(added.input, npub);
+    });
+
     test('sendViaSmtp turns a promoted recipient back into SMTP in place', () {
       final other = _smtp('bob@example.com');
       final promoted = _promoted('support@opensats.org');

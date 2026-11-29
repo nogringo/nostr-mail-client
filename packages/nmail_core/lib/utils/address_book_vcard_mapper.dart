@@ -165,7 +165,7 @@ class AddressBookVCardMapper {
   }
 
   static String? normalizeNostrPubkey(String input) {
-    final trimmed = input.trim();
+    final trimmed = input.trim().toLowerCase();
     if (trimmed.isEmpty) return null;
     final value = trimmed.startsWith('nostr:')
         ? trimmed.substring('nostr:'.length)

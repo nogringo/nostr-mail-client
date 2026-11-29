@@ -42,6 +42,7 @@ import 'package:nmail_core/utils/html_image_scan.dart';
 import 'package:nmail_core/utils/inline_image_source.dart';
 import 'package:nmail_core/utils/media_metadata/strip_media_metadata.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
+import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/prepare_email_html.dart';
 import 'package:nmail_core/utils/primary_email.dart';
 import 'package:nmail_core/utils/reply_quote.dart';
@@ -228,7 +229,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
       _addRecipientToList(input, bccRecipients);
 
   Future<bool> _addRecipientToList(String input, List<Recipient> list) async {
-    final trimmed = input.trim();
+    final trimmed = lowercaseNip19Key(input.trim());
     if (trimmed.isEmpty) return false;
     if (list.any((r) => r.input == trimmed)) return false;
 

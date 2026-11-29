@@ -7,6 +7,15 @@ class NostrEventReference {
   const NostrEventReference({required this.eventId, this.relays = const []});
 }
 
+const _nip19KeyPrefixes = ['npub1', 'nprofile1', 'naddr1'];
+
+/// Bech32 also comes in uppercase (QR codes), and phone keyboards capitalize
+/// the first letter.
+String lowercaseNip19Key(String input) {
+  final lower = input.toLowerCase();
+  return _nip19KeyPrefixes.any(lower.startsWith) ? lower : input;
+}
+
 /// Extract pubkey from an address (npub1xxx@domain or hex@domain)
 /// Returns null if parsing fails or address is legacy email
 String? extractPubkeyFromAddress(String address) {

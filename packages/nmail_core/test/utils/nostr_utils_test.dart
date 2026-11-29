@@ -3,6 +3,19 @@ import 'package:ndk/ndk.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 
 void main() {
+  group('lowercaseNip19Key', () {
+    final npub = Nip19.encodePubKey('a' * 64);
+
+    test('lowercases an uppercase or capitalized key', () {
+      expect(lowercaseNip19Key(npub.toUpperCase()), npub);
+      expect(lowercaseNip19Key('N${npub.substring(1)}'), npub);
+    });
+
+    test('leaves other input as typed', () {
+      expect(lowercaseNip19Key('Alice@Example.com'), 'Alice@Example.com');
+    });
+  });
+
   group('nostrEventReferenceFromString', () {
     const eventId =
         '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';

@@ -7,6 +7,7 @@ import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/models/contact.dart';
 import 'package:nmail_core/services/contacts_service.dart';
+import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/platform_helper.dart';
 
 class RecipientAutocompleteController extends ChangeNotifier {
@@ -199,7 +200,7 @@ class RecipientAutocompleteController extends ChangeNotifier {
 
   void _onTextChanged() {
     final text = textController.text;
-    final trimmedText = text.trim();
+    final trimmedText = lowercaseNip19Key(text.trim());
 
     if (trimmedText.startsWith('npub1') ||
         trimmedText.startsWith('nprofile1') ||

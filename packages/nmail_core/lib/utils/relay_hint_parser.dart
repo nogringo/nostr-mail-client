@@ -1,5 +1,6 @@
 import 'package:ndk/ndk.dart';
 
+import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/relay_utils.dart';
 
 enum RelayHintKind {
@@ -56,7 +57,9 @@ RelayHintParseResult parseRelayHint(String input) {
     return const RelayHintParseResult.failure(RelayHintError.empty);
   }
 
-  final withoutScheme = trimmed.replaceFirst(RegExp('^nostr:'), '');
+  final withoutScheme = lowercaseNip19Key(
+    trimmed.replaceFirst(RegExp('^nostr:'), ''),
+  );
 
   if (withoutScheme.startsWith('npub1')) {
     return const RelayHintParseResult.failure(RelayHintError.npubWithoutRelays);

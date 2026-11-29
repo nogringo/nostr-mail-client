@@ -280,6 +280,22 @@ END:VCARD
     expect(reimported.note, merged.note);
   });
 
+  test('normalizeNostrPubkey accepts an uppercase npub', () {
+    final pubkey = 'a' * 64;
+    final npub = Nip19.encodePubKey(pubkey);
+
+    expect(
+      AddressBookVCardMapper.normalizeNostrPubkey(npub.toUpperCase()),
+      pubkey,
+    );
+    expect(
+      AddressBookVCardMapper.normalizeNostrPubkey(
+        'NOSTR:${npub.toUpperCase()}',
+      ),
+      pubkey,
+    );
+  });
+
   test('rejects invalid forms', () {
     expect(
       () => AddressBookVCardMapper.buildVCard(
