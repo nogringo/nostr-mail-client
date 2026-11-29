@@ -1572,15 +1572,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Envoi en tant qu\'e-mail chiffré. Sans signature, donc déniable si besoin.';
+      'E-mail chiffré. Sans signature, donc déniable si besoin.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Envoi en tant qu\'e-mail chiffré. La signature prouve que vous en êtes l\'auteur.';
+      'E-mail chiffré. La signature prouve que vous en êtes l\'auteur.';
 
   @override
   String get composeModePublicDescription =>
-      'Envoi en tant qu\'événement public. Tout le monde peut lire. Aucun chiffrement.';
+      'Événement public, lisible par tout le monde. Aucun chiffrement.';
+
+  @override
+  String get composePublicSendTitle => 'Rendre ce message public ?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Il ne sera pas chiffré. Tout le monde pourra le lire, pas seulement ses destinataires.';
 
   @override
   String get composeResolvingNip05 => 'Résolution NIP-05...';

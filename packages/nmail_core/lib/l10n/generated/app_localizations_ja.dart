@@ -1452,14 +1452,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      '暗号化メールとして送信。署名なしのため、必要に応じて否認可能。';
+      '暗号化メール。署名なしのため、必要に応じて否認可能。';
 
   @override
-  String get composeModePrivateSignedDescription =>
-      '暗号化メールとして送信。署名により作者であることを証明。';
+  String get composeModePrivateSignedDescription => '暗号化メール。署名により作者であることを証明。';
 
   @override
-  String get composeModePublicDescription => '公開イベントとして送信。誰でも読めます。暗号化なし。';
+  String get composeModePublicDescription => '誰でも読める公開イベント。暗号化なし。';
+
+  @override
+  String get composePublicSendTitle => 'このメッセージを公開しますか？';
+
+  @override
+  String get composePublicSendMessage => '暗号化されません。受信者だけでなく、誰でも読むことができます。';
 
   @override
   String get composeResolvingNip05 => 'NIP-05 を解決中...';

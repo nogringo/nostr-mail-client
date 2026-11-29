@@ -1564,15 +1564,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Отправить как зашифрованное письмо. Без подписи, поэтому при необходимости авторство можно отрицать.';
+      'Зашифрованное письмо. Без подписи, поэтому при необходимости авторство можно отрицать.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Отправить как зашифрованное письмо. Подпись подтверждает авторство.';
+      'Зашифрованное письмо. Подпись подтверждает авторство.';
 
   @override
   String get composeModePublicDescription =>
-      'Отправить как публичное событие. Каждый может прочитать. Без шифрования.';
+      'Публичное событие, которое может прочитать каждый. Без шифрования.';
+
+  @override
+  String get composePublicSendTitle => 'Сделать это сообщение публичным?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Оно не будет зашифровано. Его сможет прочитать любой, а не только получатели.';
 
   @override
   String get composeResolvingNip05 => 'Разрешение NIP-05...';

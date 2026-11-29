@@ -1568,15 +1568,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Invia come email criptata. Senza firma, quindi negabile se necessario.';
+      'Email criptata. Senza firma, quindi negabile se necessario.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Invia come email criptata. La firma dimostra che sei l\'autore.';
+      'Email criptata. La firma dimostra che sei l\'autore.';
 
   @override
   String get composeModePublicDescription =>
-      'Invia come evento pubblico. Chiunque può leggere. Senza crittografia.';
+      'Evento pubblico che chiunque può leggere. Senza crittografia.';
+
+  @override
+  String get composePublicSendTitle => 'Rendere pubblico questo messaggio?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Non sarà criptato. Chiunque potrà leggerlo, non solo i destinatari.';
 
   @override
   String get composeResolvingNip05 => 'Risoluzione NIP-05...';

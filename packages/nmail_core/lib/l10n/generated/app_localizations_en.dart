@@ -1540,15 +1540,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Send as encrypted email. No signature, so it stays deniable.';
+      'Encrypted email. No signature, so it stays deniable.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Send as encrypted email. The signature proves you\'re the author.';
+      'Encrypted email. The signature proves you\'re the author.';
 
   @override
   String get composeModePublicDescription =>
-      'Send as a public event. Anyone can read this. No encryption.';
+      'Public event that anyone can read. No encryption.';
+
+  @override
+  String get composePublicSendTitle => 'Make this message public?';
+
+  @override
+  String get composePublicSendMessage =>
+      'It won\'t be encrypted. Anyone can read it, not just its recipients.';
 
   @override
   String get composeResolvingNip05 => 'Resolving NIP-05...';

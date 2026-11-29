@@ -1440,13 +1440,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get composeScheduleAsPublic => '公开定时发送';
 
   @override
-  String get composeModePrivateDeniableDescription => '作为加密邮件发送。无签名，必要时可否认。';
+  String get composeModePrivateDeniableDescription => '加密邮件。无签名，必要时可否认。';
 
   @override
-  String get composeModePrivateSignedDescription => '作为加密邮件发送。签名可证明您是作者。';
+  String get composeModePrivateSignedDescription => '加密邮件。签名可证明您是作者。';
 
   @override
-  String get composeModePublicDescription => '作为公开事件发送。任何人都能阅读。无加密。';
+  String get composeModePublicDescription => '任何人都能阅读的公开事件。无加密。';
+
+  @override
+  String get composePublicSendTitle => '将此消息公开？';
+
+  @override
+  String get composePublicSendMessage => '它不会被加密。任何人都能阅读，而不仅仅是收件人。';
 
   @override
   String get composeResolvingNip05 => '正在解析 NIP-05...';

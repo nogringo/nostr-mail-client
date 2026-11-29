@@ -1549,15 +1549,22 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Lähetä salattuna sähköpostina. Allekirjoittamaton eli viestin alkuperä on tarvittaessa kiistettävissä.';
+      'Salattu sähköposti. Allekirjoittamaton eli viestin alkuperä on tarvittaessa kiistettävissä.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Lähetä salattuna sähköpostina. Allekirjoitettu eli osoittaa sinut lähettäjäksi.';
+      'Salattu sähköposti. Allekirjoitettu eli osoittaa sinut lähettäjäksi.';
 
   @override
   String get composeModePublicDescription =>
-      'Lähetä julkisena Nostr-tapahtumana. Salaamaton viesti, jonka kuka tahansa voi lukea.';
+      'Julkinen Nostr-tapahtuma. Salaamaton viesti, jonka kuka tahansa voi lukea.';
+
+  @override
+  String get composePublicSendTitle => 'Tehdäänkö viestistä julkinen?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Viestiä ei salata. Kuka tahansa voi lukea sen, ei vain vastaanottajat.';
 
   @override
   String get composeResolvingNip05 => 'Selvitetään NIP-05...';

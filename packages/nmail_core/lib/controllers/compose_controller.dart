@@ -49,6 +49,7 @@ import 'package:nmail_core/utils/reply_quote.dart';
 import 'package:nmail_core/utils/safe_filename.dart';
 import 'package:nmail_core/utils/sender_name_helper.dart';
 import 'package:nmail_core/utils/signature_html.dart';
+import 'package:nmail_core/views/compose/widgets/public_send_dialog.dart';
 import 'auth_controller.dart';
 import 'settings_controller.dart';
 
@@ -1822,19 +1823,27 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     final defaultMode = sendMode;
     sendMode = mode ?? defaultMode;
     try {
-      await _sendOrSchedule();
+      await _sendOrSchedule(confirmPublic: mode == SendMode.public);
     } finally {
       sendMode = defaultMode;
     }
   }
 
-  Future<void> _sendOrSchedule() async {
+  Future<void> _sendOrSchedule({bool confirmPublic = false}) async {
     if (!await _flushAndValidate()) return;
 
     final at = scheduledAt;
     if (at != null && !at.isAfter(DateTime.now())) {
       final l = AppLocalizations.of(AppRouter.rootContext!);
       ToastHelper.error(AppRouter.rootContext!, l.composeScheduleTimePast);
+      return;
+    }
+
+    if (confirmPublic &&
+        !await PublicSendDialog.show(
+          AppRouter.rootContext!,
+          isScheduled: at != null,
+        )) {
       return;
     }
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:nmail_core/controllers/compose_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
@@ -36,20 +38,32 @@ class SendModeMenuItem extends StatelessWidget {
       ),
     };
 
+    // MenuItemButton centers its leadingIcon: lay the icon out here to keep it
+    // on the title, with the gap MenuItemButton leaves after an icon.
+    final iconGap = math.max(4.0, 12 + theme.visualDensity.horizontal * 2);
+
     return MenuItemButton(
-      leadingIcon: Icon(icon),
       onPressed: () => controller.firstSend(mode: mode),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
+        child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          spacing: iconGap,
           children: [
-            Text(label),
-            Text(
-              description,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            Icon(icon),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(label),
+                  Text(
+                    description,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

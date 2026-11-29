@@ -2770,20 +2770,32 @@ abstract class AppLocalizations {
   /// Description for the deniable send mode
   ///
   /// In en, this message translates to:
-  /// **'Send as encrypted email. No signature, so it stays deniable.'**
+  /// **'Encrypted email. No signature, so it stays deniable.'**
   String get composeModePrivateDeniableDescription;
 
   /// Description for the signed send mode
   ///
   /// In en, this message translates to:
-  /// **'Send as encrypted email. The signature proves you\'re the author.'**
+  /// **'Encrypted email. The signature proves you\'re the author.'**
   String get composeModePrivateSignedDescription;
 
   /// Description for the public send mode
   ///
   /// In en, this message translates to:
-  /// **'Send as a public event. Anyone can read this. No encryption.'**
+  /// **'Public event that anyone can read. No encryption.'**
   String get composeModePublicDescription;
+
+  /// Title of the dialog confirming an email goes out as a public, unencrypted event
+  ///
+  /// In en, this message translates to:
+  /// **'Make this message public?'**
+  String get composePublicSendTitle;
+
+  /// Body of the dialog confirming an email goes out as a public, unencrypted event
+  ///
+  /// In en, this message translates to:
+  /// **'It won\'t be encrypted. Anyone can read it, not just its recipients.'**
+  String get composePublicSendMessage;
 
   /// Loading text shown in the recipient autocomplete while resolving a NIP-05 identifier
   ///

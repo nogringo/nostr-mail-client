@@ -1568,15 +1568,22 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como email encriptado. Sem assinatura, por isso negável se necessário.';
+      'Email encriptado. Sem assinatura, por isso negável se necessário.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como email encriptado. A assinatura prova que é o autor.';
+      'Email encriptado. A assinatura prova que é o autor.';
 
   @override
   String get composeModePublicDescription =>
-      'Enviar como evento público. Qualquer pessoa pode ler. Sem encriptação.';
+      'Evento público que qualquer pessoa pode ler. Sem encriptação.';
+
+  @override
+  String get composePublicSendTitle => 'Tornar esta mensagem pública?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Não será encriptada. Qualquer pessoa a poderá ler, não apenas os destinatários.';
 
   @override
   String get composeResolvingNip05 => 'Resolvendo NIP-05...';
@@ -4272,15 +4279,22 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como e-mail criptografado. Sem assinatura, então negável se necessário.';
+      'E-mail criptografado. Sem assinatura, então negável se necessário.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como e-mail criptografado. A assinatura prova que você é o autor.';
+      'E-mail criptografado. A assinatura prova que você é o autor.';
 
   @override
   String get composeModePublicDescription =>
-      'Enviar como evento público. Qualquer pessoa pode ler. Sem criptografia.';
+      'Evento público que qualquer pessoa pode ler. Sem criptografia.';
+
+  @override
+  String get composePublicSendTitle => 'Tornar esta mensagem pública?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Ela não será criptografada. Qualquer pessoa poderá lê-la, não apenas os destinatários.';
 
   @override
   String get composeResolvingNip05 => 'Resolvendo NIP-05...';

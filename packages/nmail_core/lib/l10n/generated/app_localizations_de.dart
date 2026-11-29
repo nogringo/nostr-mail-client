@@ -1559,15 +1559,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Als verschlüsselte E-Mail senden. Ohne Signatur, daher bei Bedarf abstreitbar.';
+      'Verschlüsselte E-Mail. Ohne Signatur, daher bei Bedarf abstreitbar.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Als verschlüsselte E-Mail senden. Die Signatur beweist deine Urheberschaft.';
+      'Verschlüsselte E-Mail. Die Signatur beweist deine Urheberschaft.';
 
   @override
   String get composeModePublicDescription =>
-      'Als öffentliches Ereignis senden. Jeder kann es lesen. Keine Verschlüsselung.';
+      'Öffentliches Ereignis, für alle lesbar. Keine Verschlüsselung.';
+
+  @override
+  String get composePublicSendTitle => 'Diese Nachricht öffentlich machen?';
+
+  @override
+  String get composePublicSendMessage =>
+      'Sie wird nicht verschlüsselt. Jeder kann sie lesen, nicht nur die Empfänger.';
 
   @override
   String get composeResolvingNip05 => 'NIP-05 wird aufgelöst...';

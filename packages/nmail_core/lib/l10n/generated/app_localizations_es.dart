@@ -1559,15 +1559,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como correo cifrado. Sin firma, así que es negable si es necesario.';
+      'Correo cifrado. Sin firma, así que es negable si es necesario.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como correo cifrado. La firma demuestra que eres el autor.';
+      'Correo cifrado. La firma demuestra que eres el autor.';
 
   @override
   String get composeModePublicDescription =>
-      'Enviar como evento público. Cualquiera puede leerlo. Sin cifrado.';
+      'Evento público que cualquiera puede leer. Sin cifrado.';
+
+  @override
+  String get composePublicSendTitle => '¿Hacer público este mensaje?';
+
+  @override
+  String get composePublicSendMessage =>
+      'No se cifrará. Cualquiera podrá leerlo, no solo sus destinatarios.';
 
   @override
   String get composeResolvingNip05 => 'Resolviendo NIP-05...';
