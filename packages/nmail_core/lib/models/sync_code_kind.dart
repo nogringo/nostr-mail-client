@@ -9,7 +9,7 @@ enum SyncCodeKind {
   bunker;
 
   static SyncCodeKind? of(String code) {
-    final value = code.trim();
+    final value = code.trim().toLowerCase();
     if (value.startsWith('ncryptsec1')) return ncryptsec;
     if (value.startsWith('nsec1')) return nsec;
     if (value.startsWith('bunker://')) return bunker;

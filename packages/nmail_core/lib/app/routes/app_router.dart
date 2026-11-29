@@ -408,7 +408,7 @@ class AppRouter {
             path: '/:${AppRoutes.nostrIdParam}',
             builder: (_, state) {
               final id = state.pathParameters[AppRoutes.nostrIdParam]!;
-              return _dispatchNostrId(id);
+              return _dispatchNostrId(id.toLowerCase());
             },
           ),
         ],
@@ -554,7 +554,7 @@ class AppRouter {
   }
 
   static Widget _communityThemeView(Map<String, String> parameters) {
-    final npub = parameters[AppRoutes.communityThemeAuthorParam]!;
+    final npub = parameters[AppRoutes.communityThemeAuthorParam]!.toLowerCase();
     final pubkey = npub.startsWith('npub1') ? Nip19.decode(npub) : '';
     if (pubkey.isEmpty) return const NotFoundView();
     _ensureCommunityThemeController(

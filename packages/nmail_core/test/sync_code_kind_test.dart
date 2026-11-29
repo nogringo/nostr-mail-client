@@ -12,6 +12,11 @@ void main() {
       );
     });
 
+    test('detects a key pasted in uppercase', () {
+      expect(SyncCodeKind.of('NSEC1ABC'), SyncCodeKind.nsec);
+      expect(SyncCodeKind.of('NCRYPTSEC1ABC'), SyncCodeKind.ncryptsec);
+    });
+
     test('ignores surrounding whitespace', () {
       expect(SyncCodeKind.of('  ncryptsec1abc\n'), SyncCodeKind.ncryptsec);
     });

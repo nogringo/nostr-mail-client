@@ -72,8 +72,8 @@ class SyncCodeLoginController extends ChangeNotifier {
     notifyListeners();
 
     final failure = switch (kind) {
-      SyncCodeKind.nsec => _logInWithNsec(value),
-      SyncCodeKind.ncryptsec => await _logInWithNcryptsec(value),
+      SyncCodeKind.nsec => _logInWithNsec(value.toLowerCase()),
+      SyncCodeKind.ncryptsec => await _logInWithNcryptsec(value.toLowerCase()),
       SyncCodeKind.bunker => await _logInWithBunker(value),
       null => SyncCodeLoginError.invalidCode,
     };
