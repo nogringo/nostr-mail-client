@@ -153,20 +153,25 @@ class ScrollableContentView extends StatelessWidget {
         const Divider(height: 1),
         Padding(
           padding: const EdgeInsets.only(left: 16, right: 8),
-          child: TextField(
-            controller: controller.subjectController,
-            decoration: InputDecoration(
-              hintText: l.composeSubject,
-              border: InputBorder.none,
-              suffixIcon: isWide
-                  ? null
-                  : IconButton(
-                      onPressed: controller.pickAttachments,
-                      icon: const Icon(Icons.attach_file),
-                      tooltip: l.composeAttachFile,
-                    ),
-            ),
-            textCapitalization: TextCapitalization.sentences,
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller.subjectController,
+                  decoration: InputDecoration(
+                    hintText: l.composeSubject,
+                    border: InputBorder.none,
+                  ),
+                  textCapitalization: TextCapitalization.sentences,
+                ),
+              ),
+              if (!isWide)
+                IconButton(
+                  onPressed: controller.pickAttachments,
+                  icon: const Icon(Icons.attach_file),
+                  tooltip: l.composeAttachFile,
+                ),
+            ],
           ),
         ),
         const Divider(height: 1),
