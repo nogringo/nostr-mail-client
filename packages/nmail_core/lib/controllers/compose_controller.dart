@@ -220,6 +220,8 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     _followsSignature = !isEditingScheduled && editingDraft == null;
     _updateSignature();
     if (!isEditingScheduled && editingDraft == null) _openDraft();
+    subjectController.addListener(_queueDiscardableCheck);
+    quillController.addListener(_queueDiscardableCheck);
   }
 
   Future<bool> addRecipient(String input) =>
@@ -1587,6 +1589,18 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
   /// Whether discarding loses anything.
   bool get hasDraft => _draftId != null || hasDraftChanges;
 
+  /// [hasDraft] for widgets to follow. Once true it stays true, so that typing
+  /// stops comparing the whole draft.
+  late final isDiscardable = ValueNotifier(editingDraft != null);
+
+  /// Queued so that a prefill has moved [_savedDraftState] when it runs.
+  void _queueDiscardableCheck() {
+    if (isDiscardable.value) return;
+    scheduleMicrotask(() {
+      if (!_isDisposed && hasDraft) isDiscardable.value = true;
+    });
+  }
+
   /// Applies a change the user did not make, so that it alone never makes
   /// the composer a draft.
   void _prefill(VoidCallback change) {
@@ -1760,7 +1774,9 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
   /// Lookups, loads and sends outlive the page that started them.
   @override
   void notifyListeners() {
-    if (!_isDisposed) super.notifyListeners();
+    if (_isDisposed) return;
+    super.notifyListeners();
+    _queueDiscardableCheck();
   }
 
   @override
@@ -1782,6 +1798,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
       focusNode.dispose();
     }
     editorScrollController.dispose();
+    isDiscardable.dispose();
     super.dispose();
   }
 

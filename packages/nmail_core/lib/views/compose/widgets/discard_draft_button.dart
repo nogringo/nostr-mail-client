@@ -21,10 +21,15 @@ class DiscardDraftButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: () => _discard(context),
-      icon: const Icon(Icons.delete_outline),
-      tooltip: AppLocalizations.of(context).composeDiscardDraft,
+    return ValueListenableBuilder(
+      valueListenable: controller.isDiscardable,
+      builder: (context, isDiscardable, _) => isDiscardable
+          ? IconButton(
+              onPressed: () => _discard(context),
+              icon: const Icon(Icons.delete_outline),
+              tooltip: AppLocalizations.of(context).composeDiscardDraft,
+            )
+          : const SizedBox.shrink(),
     );
   }
 }
