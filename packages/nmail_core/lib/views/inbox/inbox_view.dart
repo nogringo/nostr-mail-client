@@ -173,7 +173,10 @@ class InboxView extends StatelessWidget {
                   if (controller.isSearchMode)
                     const SizedBox.shrink()
                   else if (controller.hasSelection)
-                    SelectionActionsBar(toolbarWidth: constraints.maxWidth)
+                    SelectionActionsBar(
+                      toolbarWidth: constraints.maxWidth,
+                      title: '${controller.selectedIds.length}',
+                    )
                   else
                     Row(
                       mainAxisSize: MainAxisSize.min,

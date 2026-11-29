@@ -12,10 +12,20 @@ import 'delete_permanently_dialog.dart';
 /// Adaptive widget that manages selection actions intelligently
 /// Shows actions directly if possible, otherwise puts them in a "more_vert" menu
 class SelectionActionsBar extends StatelessWidget {
-  const SelectionActionsBar({super.key, required this.toolbarWidth});
+  const SelectionActionsBar({
+    super.key,
+    required this.toolbarWidth,
+    required this.title,
+  });
 
   /// AppBar gives its actions unbounded width, so the caller measures it.
   final double toolbarWidth;
+
+  /// The AppBar title, measured so the actions leave it room.
+  final String title;
+
+  /// The `actionsPadding` both inbox app bars set.
+  static const _actionsEndPadding = 8.0;
 
   /// Determines available actions based on current folder
   List<_ActionItem> _getActions(
@@ -170,8 +180,11 @@ class SelectionActionsBar extends StatelessWidget {
         final secondaryActions = actions.where((a) => !a.isPrimary).toList();
 
         const buttonWidth = kMinInteractiveDimension;
-        const reservedWidth =
-            kToolbarHeight + NavigationToolbar.kMiddleSpacing + buttonWidth;
+        final reservedWidth =
+            kToolbarHeight +
+            NavigationToolbar.kMiddleSpacing * 2 +
+            _actionsEndPadding +
+            _titleWidth(context);
         final slots = ((toolbarWidth - reservedWidth) / buttonWidth)
             .floor()
             .clamp(1, actions.length);
@@ -194,6 +207,23 @@ class SelectionActionsBar extends StatelessWidget {
         );
       },
     );
+  }
+
+  double _titleWidth(BuildContext context) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: title,
+        style:
+            AppBarTheme.of(context).titleTextStyle ??
+            Theme.of(context).textTheme.titleLarge,
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
   }
 
   Widget _buildActionButton(_ActionItem action) {

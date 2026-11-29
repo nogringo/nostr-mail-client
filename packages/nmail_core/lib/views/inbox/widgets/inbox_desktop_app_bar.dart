@@ -44,7 +44,10 @@ class InboxDesktopAppBar extends StatelessWidget {
             actionsPadding: .only(right: 8),
             actions: [
               if (hasSelection)
-                SelectionActionsBar(toolbarWidth: constraints.maxWidth)
+                SelectionActionsBar(
+                  toolbarWidth: constraints.maxWidth,
+                  title: l.inboxSelectedCount(controller.selectedIds.length),
+                )
               else ...[
                 if (!isSearching)
                   IconButton(
