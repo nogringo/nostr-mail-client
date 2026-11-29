@@ -1422,22 +1422,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get composeMoreSendOptions => '更多发送选项';
 
   @override
-  String get composeChooseSendMode => '选择发送模式';
+  String get composeSendAsDeniable => '以私密(可否认)方式发送';
 
   @override
-  String get composeModePrivateDeniable => '私密(可否认)';
+  String get composeSendAsSigned => '以私密(已签名)方式发送';
 
   @override
-  String get composeModePrivateSigned => '私密(已签名)';
+  String get composeSendAsPublic => '公开发送';
 
   @override
-  String get composeModePublic => '公开';
+  String get composeScheduleAsDeniable => '以私密(可否认)方式定时发送';
 
   @override
-  String get composeModePrivateDeniableDescription => '作为加密邮件发送。无签名 — 必要时可否认。';
+  String get composeScheduleAsSigned => '以私密(已签名)方式定时发送';
 
   @override
-  String get composeModePrivateSignedDescription => '作为加密邮件发送。已签名 — 证明您是作者。';
+  String get composeScheduleAsPublic => '公开定时发送';
+
+  @override
+  String get composeModePrivateDeniableDescription => '作为加密邮件发送。无签名，必要时可否认。';
+
+  @override
+  String get composeModePrivateSignedDescription => '作为加密邮件发送。签名可证明您是作者。';
 
   @override
   String get composeModePublicDescription => '作为公开事件发送。任何人都能阅读。无加密。';

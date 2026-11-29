@@ -1540,24 +1540,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get composeMoreSendOptions => 'Weitere Sendeoptionen';
 
   @override
-  String get composeChooseSendMode => 'Sendemodus wählen';
+  String get composeSendAsDeniable => 'Privat & abstreitbar senden';
 
   @override
-  String get composeModePrivateDeniable => 'Privat & abstreitbar';
+  String get composeSendAsSigned => 'Privat & signiert senden';
 
   @override
-  String get composeModePrivateSigned => 'Privat & signiert';
+  String get composeSendAsPublic => 'Öffentlich senden';
 
   @override
-  String get composeModePublic => 'Öffentlich';
+  String get composeScheduleAsDeniable => 'Privat & abstreitbar planen';
+
+  @override
+  String get composeScheduleAsSigned => 'Privat & signiert planen';
+
+  @override
+  String get composeScheduleAsPublic => 'Öffentlich planen';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Als verschlüsselte E-Mail senden. Ohne Signatur – bei Bedarf abstreitbar.';
+      'Als verschlüsselte E-Mail senden. Ohne Signatur, daher bei Bedarf abstreitbar.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Als verschlüsselte E-Mail senden. Signiert – beweist deine Urheberschaft.';
+      'Als verschlüsselte E-Mail senden. Die Signatur beweist deine Urheberschaft.';
 
   @override
   String get composeModePublicDescription =>

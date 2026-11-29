@@ -1521,24 +1521,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get composeMoreSendOptions => 'More send options';
 
   @override
-  String get composeChooseSendMode => 'Choose send mode';
+  String get composeSendAsDeniable => 'Send as private deniable';
 
   @override
-  String get composeModePrivateDeniable => 'Private deniable';
+  String get composeSendAsSigned => 'Send as private signed';
 
   @override
-  String get composeModePrivateSigned => 'Private signed';
+  String get composeSendAsPublic => 'Send as public';
 
   @override
-  String get composeModePublic => 'Public';
+  String get composeScheduleAsDeniable => 'Schedule as private deniable';
+
+  @override
+  String get composeScheduleAsSigned => 'Schedule as private signed';
+
+  @override
+  String get composeScheduleAsPublic => 'Schedule as public';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Send as encrypted email. No signature - deniable if needed.';
+      'Send as encrypted email. No signature, so it stays deniable.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Send as encrypted email. Signed - proves you\'re the author.';
+      'Send as encrypted email. The signature proves you\'re the author.';
 
   @override
   String get composeModePublicDescription =>

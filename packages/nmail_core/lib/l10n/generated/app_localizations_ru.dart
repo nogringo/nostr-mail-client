@@ -1545,24 +1545,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get composeMoreSendOptions => 'Больше опций отправки';
 
   @override
-  String get composeChooseSendMode => 'Выберите режим отправки';
+  String get composeSendAsDeniable => 'Отправить приватно (отрицаемо)';
 
   @override
-  String get composeModePrivateDeniable => 'Приватный отрицаемый';
+  String get composeSendAsSigned => 'Отправить приватно (с подписью)';
 
   @override
-  String get composeModePrivateSigned => 'Приватный подписанный';
+  String get composeSendAsPublic => 'Отправить публично';
 
   @override
-  String get composeModePublic => 'Публичный';
+  String get composeScheduleAsDeniable => 'Запланировать приватно (отрицаемо)';
+
+  @override
+  String get composeScheduleAsSigned => 'Запланировать приватно (с подписью)';
+
+  @override
+  String get composeScheduleAsPublic => 'Запланировать публично';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Отправить как зашифрованное письмо. Без подписи — отрицаемое при необходимости.';
+      'Отправить как зашифрованное письмо. Без подписи, поэтому при необходимости авторство можно отрицать.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Отправить как зашифрованное письмо. Подписанное — подтверждает авторство.';
+      'Отправить как зашифрованное письмо. Подпись подтверждает авторство.';
 
   @override
   String get composeModePublicDescription =>

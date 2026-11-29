@@ -2725,46 +2725,58 @@ abstract class AppLocalizations {
   /// **'Send'**
   String get composeSend;
 
-  /// Tooltip on the arrow-down menu next to the Send button (desktop)
+  /// Tooltip on the arrow half of the split Send button, which opens the send menu
   ///
   /// In en, this message translates to:
   /// **'More send options'**
   String get composeMoreSendOptions;
 
-  /// Title of the bottom sheet that lets the user pick a send mode
+  /// Send menu item: sends now, encrypted and unsigned (deniable)
   ///
   /// In en, this message translates to:
-  /// **'Choose send mode'**
-  String get composeChooseSendMode;
+  /// **'Send as private deniable'**
+  String get composeSendAsDeniable;
 
-  /// Send mode label: encrypted, unsigned (deniable)
+  /// Send menu item: sends now, encrypted and signed
   ///
   /// In en, this message translates to:
-  /// **'Private deniable'**
-  String get composeModePrivateDeniable;
+  /// **'Send as private signed'**
+  String get composeSendAsSigned;
 
-  /// Send mode label: encrypted and signed
+  /// Send menu item: sends now as a public event, without encryption
   ///
   /// In en, this message translates to:
-  /// **'Private signed'**
-  String get composeModePrivateSigned;
+  /// **'Send as public'**
+  String get composeSendAsPublic;
 
-  /// Send mode label: public broadcast (no encryption)
+  /// Send menu item when a send time is set: schedules encrypted and unsigned (deniable)
   ///
   /// In en, this message translates to:
-  /// **'Public'**
-  String get composeModePublic;
+  /// **'Schedule as private deniable'**
+  String get composeScheduleAsDeniable;
+
+  /// Send menu item when a send time is set: schedules encrypted and signed
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule as private signed'**
+  String get composeScheduleAsSigned;
+
+  /// Send menu item when a send time is set: schedules as a public event, without encryption
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule as public'**
+  String get composeScheduleAsPublic;
 
   /// Description for the deniable send mode
   ///
   /// In en, this message translates to:
-  /// **'Send as encrypted email. No signature - deniable if needed.'**
+  /// **'Send as encrypted email. No signature, so it stays deniable.'**
   String get composeModePrivateDeniableDescription;
 
   /// Description for the signed send mode
   ///
   /// In en, this message translates to:
-  /// **'Send as encrypted email. Signed - proves you\'re the author.'**
+  /// **'Send as encrypted email. The signature proves you\'re the author.'**
   String get composeModePrivateSignedDescription;
 
   /// Description for the public send mode
@@ -3667,7 +3679,7 @@ abstract class AppLocalizations {
   /// **'Your account has no relay list. Add one in Settings to send emails.'**
   String get composeSenderUnreachable;
 
-  /// Tooltip for the button that schedules an email for later delivery
+  /// Send menu item that picks a later send time, and the Send button label once one is set
   ///
   /// In en, this message translates to:
   /// **'Schedule send'**

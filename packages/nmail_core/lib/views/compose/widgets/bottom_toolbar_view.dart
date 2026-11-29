@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:nmail_core/controllers/compose_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/views/compose/widgets/discard_draft_button.dart';
-import 'package:nmail_core/views/compose/widgets/schedule_send_button.dart';
 import 'package:nmail_core/views/compose/widgets/send_button_menu.dart';
 
 class BottomToolbarView extends StatelessWidget {
@@ -19,7 +18,6 @@ class BottomToolbarView extends StatelessWidget {
         children: [
           SendButtonMenu(controller: controller),
           const SizedBox(width: 8),
-          ScheduleSendButton(controller: controller),
           IconButton(
             onPressed: controller.pickAttachments,
             icon: const Icon(Icons.attach_file),

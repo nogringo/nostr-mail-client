@@ -1816,8 +1816,19 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
 
   /// The one send trigger: schedules for later when a send time is set,
   /// otherwise sends immediately. Picking a time only sets [scheduledAt]; it is
-  /// this action, from the send button, that actually queues or sends.
-  Future<void> firstSend() async {
+  /// this action, from the send button, that actually queues or sends. A
+  /// [mode] holds for this attempt only: a failed send leaves the default.
+  Future<void> firstSend({SendMode? mode}) async {
+    final defaultMode = sendMode;
+    sendMode = mode ?? defaultMode;
+    try {
+      await _sendOrSchedule();
+    } finally {
+      sendMode = defaultMode;
+    }
+  }
+
+  Future<void> _sendOrSchedule() async {
     if (!await _flushAndValidate()) return;
 
     final at = scheduledAt;

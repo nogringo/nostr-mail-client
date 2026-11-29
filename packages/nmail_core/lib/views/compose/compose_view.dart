@@ -5,7 +5,6 @@ import 'package:nmail_core/models/compose_mode.dart';
 import 'package:nmail_core/models/recipient.dart';
 import 'package:nmail_core/views/compose/widgets/bottom_toolbar_view.dart';
 import 'package:nmail_core/views/compose/widgets/discard_draft_button.dart';
-import 'package:nmail_core/views/compose/widgets/schedule_send_button.dart';
 import 'package:nmail_core/views/compose/widgets/scrollable_content_view.dart';
 import 'package:nmail_core/views/compose/widgets/send_button_menu.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
@@ -50,9 +49,8 @@ class ComposeView extends StatelessWidget {
             if (!isWide) ...[
               if (!controller.isEditingScheduled)
                 DiscardDraftButton(controller: controller),
-              ScheduleSendButton(controller: controller),
               const SizedBox(width: 4),
-              SendButtonMenu(controller: controller, isMobile: true),
+              SendButtonMenu(controller: controller),
             ],
           ],
         ),

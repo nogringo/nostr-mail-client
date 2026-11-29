@@ -1549,24 +1549,30 @@ class AppLocalizationsPt extends AppLocalizations {
   String get composeMoreSendOptions => 'Mais opções de envio';
 
   @override
-  String get composeChooseSendMode => 'Escolher modo de envio';
+  String get composeSendAsDeniable => 'Enviar como privado negável';
 
   @override
-  String get composeModePrivateDeniable => 'Privado negável';
+  String get composeSendAsSigned => 'Enviar como privado assinado';
 
   @override
-  String get composeModePrivateSigned => 'Privado assinado';
+  String get composeSendAsPublic => 'Enviar como público';
 
   @override
-  String get composeModePublic => 'Público';
+  String get composeScheduleAsDeniable => 'Agendar como privado negável';
+
+  @override
+  String get composeScheduleAsSigned => 'Agendar como privado assinado';
+
+  @override
+  String get composeScheduleAsPublic => 'Agendar como público';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como email encriptado. Sem assinatura — negável se necessário.';
+      'Enviar como email encriptado. Sem assinatura, por isso negável se necessário.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como email encriptado. Assinado — prova que é o autor.';
+      'Enviar como email encriptado. A assinatura prova que é o autor.';
 
   @override
   String get composeModePublicDescription =>
@@ -4247,24 +4253,30 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get composeMoreSendOptions => 'Mais opções de envio';
 
   @override
-  String get composeChooseSendMode => 'Escolher modo de envio';
+  String get composeSendAsDeniable => 'Enviar como privado negável';
 
   @override
-  String get composeModePrivateDeniable => 'Privado negável';
+  String get composeSendAsSigned => 'Enviar como privado assinado';
 
   @override
-  String get composeModePrivateSigned => 'Privado assinado';
+  String get composeSendAsPublic => 'Enviar como público';
 
   @override
-  String get composeModePublic => 'Público';
+  String get composeScheduleAsDeniable => 'Agendar como privado negável';
+
+  @override
+  String get composeScheduleAsSigned => 'Agendar como privado assinado';
+
+  @override
+  String get composeScheduleAsPublic => 'Agendar como público';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como e-mail criptografado. Sem assinatura — negável se necessário.';
+      'Enviar como e-mail criptografado. Sem assinatura, então negável se necessário.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como e-mail criptografado. Assinado — prova que você é o autor.';
+      'Enviar como e-mail criptografado. A assinatura prova que você é o autor.';
 
   @override
   String get composeModePublicDescription =>

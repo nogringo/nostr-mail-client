@@ -1528,17 +1528,24 @@ class AppLocalizationsFi extends AppLocalizations {
   String get composeMoreSendOptions => 'Lähetysvalinnat';
 
   @override
-  String get composeChooseSendMode => 'Valitse lähetystapa';
+  String get composeSendAsDeniable =>
+      'Lähetä yksityisenä, alkuperä kiistettävissä';
 
   @override
-  String get composeModePrivateDeniable =>
-      'Yksityinen, alkuperä kiistettävissä';
+  String get composeSendAsSigned => 'Lähetä yksityisenä, allekirjoitettuna';
 
   @override
-  String get composeModePrivateSigned => 'Yksityinen, allekirjoitettu';
+  String get composeSendAsPublic => 'Lähetä julkisena';
 
   @override
-  String get composeModePublic => 'Julkinen';
+  String get composeScheduleAsDeniable =>
+      'Ajasta yksityisenä, alkuperä kiistettävissä';
+
+  @override
+  String get composeScheduleAsSigned => 'Ajasta yksityisenä, allekirjoitettuna';
+
+  @override
+  String get composeScheduleAsPublic => 'Ajasta julkisena';
 
   @override
   String get composeModePrivateDeniableDescription =>

@@ -1549,24 +1549,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get composeMoreSendOptions => 'Altre opzioni di invio';
 
   @override
-  String get composeChooseSendMode => 'Scegli modalità di invio';
+  String get composeSendAsDeniable => 'Invia come privato negabile';
 
   @override
-  String get composeModePrivateDeniable => 'Privato negabile';
+  String get composeSendAsSigned => 'Invia come privato firmato';
 
   @override
-  String get composeModePrivateSigned => 'Privato firmato';
+  String get composeSendAsPublic => 'Invia come pubblico';
 
   @override
-  String get composeModePublic => 'Pubblico';
+  String get composeScheduleAsDeniable => 'Pianifica come privato negabile';
+
+  @override
+  String get composeScheduleAsSigned => 'Pianifica come privato firmato';
+
+  @override
+  String get composeScheduleAsPublic => 'Pianifica come pubblico';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Invia come email criptata. Senza firma — negabile se necessario.';
+      'Invia come email criptata. Senza firma, quindi negabile se necessario.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Invia come email criptata. Firmata — dimostra che sei l\'autore.';
+      'Invia come email criptata. La firma dimostra che sei l\'autore.';
 
   @override
   String get composeModePublicDescription =>

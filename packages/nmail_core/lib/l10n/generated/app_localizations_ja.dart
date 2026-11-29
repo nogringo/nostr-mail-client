@@ -1433,24 +1433,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get composeMoreSendOptions => 'その他の送信オプション';
 
   @override
-  String get composeChooseSendMode => '送信モードを選択';
+  String get composeSendAsDeniable => 'プライベート(否認可能)で送信';
 
   @override
-  String get composeModePrivateDeniable => 'プライベート(否認可能)';
+  String get composeSendAsSigned => 'プライベート(署名付き)で送信';
 
   @override
-  String get composeModePrivateSigned => 'プライベート(署名付き)';
+  String get composeSendAsPublic => '公開で送信';
 
   @override
-  String get composeModePublic => '公開';
+  String get composeScheduleAsDeniable => 'プライベート(否認可能)で予約送信';
+
+  @override
+  String get composeScheduleAsSigned => 'プライベート(署名付き)で予約送信';
+
+  @override
+  String get composeScheduleAsPublic => '公開で予約送信';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      '暗号化メールとして送信。署名なし — 必要に応じて否認可能。';
+      '暗号化メールとして送信。署名なしのため、必要に応じて否認可能。';
 
   @override
   String get composeModePrivateSignedDescription =>
-      '暗号化メールとして送信。署名付き — 作者であることを証明。';
+      '暗号化メールとして送信。署名により作者であることを証明。';
 
   @override
   String get composeModePublicDescription => '公開イベントとして送信。誰でも読めます。暗号化なし。';

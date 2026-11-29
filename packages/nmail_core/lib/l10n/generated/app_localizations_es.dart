@@ -1540,24 +1540,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get composeMoreSendOptions => 'Más opciones de envío';
 
   @override
-  String get composeChooseSendMode => 'Elegir modo de envío';
+  String get composeSendAsDeniable => 'Enviar como privado negable';
 
   @override
-  String get composeModePrivateDeniable => 'Privado negable';
+  String get composeSendAsSigned => 'Enviar como privado firmado';
 
   @override
-  String get composeModePrivateSigned => 'Privado firmado';
+  String get composeSendAsPublic => 'Enviar como público';
 
   @override
-  String get composeModePublic => 'Público';
+  String get composeScheduleAsDeniable => 'Programar como privado negable';
+
+  @override
+  String get composeScheduleAsSigned => 'Programar como privado firmado';
+
+  @override
+  String get composeScheduleAsPublic => 'Programar como público';
 
   @override
   String get composeModePrivateDeniableDescription =>
-      'Enviar como correo cifrado. Sin firma — negable si es necesario.';
+      'Enviar como correo cifrado. Sin firma, así que es negable si es necesario.';
 
   @override
   String get composeModePrivateSignedDescription =>
-      'Enviar como correo cifrado. Firmado — demuestra que eres el autor.';
+      'Enviar como correo cifrado. La firma demuestra que eres el autor.';
 
   @override
   String get composeModePublicDescription =>
