@@ -13,6 +13,70 @@ list of merged pull requests below it.
 Releases prior to 0.13.0 are listed on the
 [GitHub releases page](https://github.com/nogringo/nostr-mail-client/releases).
 
+## [0.20.0]
+
+### Added
+
+- Keep an unsent email as a draft, saved by itself when you leave the
+  composer or switch to another app. The new Drafts folder lists your drafts
+  to reopen or delete, on all your devices.
+- Follow the delivery of the emails you send. The email list says when one is
+  still sending, waiting for the network, or not delivered to some
+  recipients, and the email lists the relays and Blossom servers of each
+  recipient, with a button to try again. This covers the emails sent from
+  this device from this version on.
+- Send an email while offline, even to a recipient Nmail has not looked up
+  yet. It leaves once the network is back, and Nmail tells you if that
+  recipient turns out to list no relays. Scheduling an email still needs the
+  network.
+- Back up an account to a ZIP file and restore it, from Settings > Account >
+  Backup.
+- Export your emails as mbox files, one per folder, to import them into
+  Thunderbird, Apple Mail, or another mail app.
+- Step to the previous or next email from the email screen.
+- Block screenshots and screen recording on Android, and hide Nmail in the
+  recent apps, with a switch in the Messages settings. It is off by default.
+  Proposed by @mptfire in #80.
+- Show the Nmail logo on the web while the app loads.
+
+### Changed
+
+- Stop the send to a Nostr recipient who lists no relays to read emails from.
+  Their address turns red and is named under its field. Emails no longer go
+  to default relays where such a recipient may never look.
+- Give Nmail a new logo on every platform.
+- Save files with the save dialog of the system on desktop and iOS, and as a
+  download on the web. "Download all" asks for a folder once on desktop and
+  saves one zip on the web and iOS. A file whose name is taken gets a " (1)"
+  suffix instead of replacing the existing one.
+- Change your profile picture or theme background while offline: the upload
+  waits for the network.
+- Open an email from the list right away, without a loading spinner.
+- Explain the requests mailbox when it is empty, and pull to refresh any
+  empty mailbox.
+- Use the usual word for Compose in French, German, Italian, and Portuguese,
+  and call the French requests mailbox "À approuver".
+- Let the installed web app turn to landscape.
+
+### Fixed
+
+- Clean the names of received attachments before showing or saving them.
+  Right-to-left characters in a name could make an .exe file look like a
+  .pdf. Proposed by @mptfire in #76.
+- Accept an npub, nsec, ncryptsec, or Nostr link pasted in uppercase, as QR
+  codes write them, and an npub whose first letter the keyboard capitalized.
+- Open the email of a notification when another email is already open.
+- Translate the texts still in English, such as the contact form errors and
+  the Android notification channel, and show file sizes in the units of the
+  language.
+- Center the newsletters built with MJML, which sat on the left, without the
+  extra space between their sections.
+- Make the onboarding text readable in dark mode.
+- Keep the background of list tiles under their text when a list stretches
+  at the end of a scroll on Android.
+- Show the icons of the installed web app, and the favicon without its white
+  background.
+
 ## [0.19.1]
 
 ### Changed
