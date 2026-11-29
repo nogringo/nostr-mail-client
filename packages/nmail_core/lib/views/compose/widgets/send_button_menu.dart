@@ -9,12 +9,21 @@ import 'package:nmail_core/views/shared/layout_constants.dart';
 /// Material 3 split button: Send, then a menu to schedule or to send in
 /// another mode.
 class SendButtonMenu extends StatelessWidget {
-  const SendButtonMenu({super.key, required this.controller});
+  const SendButtonMenu({
+    super.key,
+    required this.controller,
+    this.alignMenuToEnd = false,
+  });
 
   final ComposeController controller;
 
+  /// Ends the menu under the arrow instead of starting it under Send.
+  final bool alignMenuToEnd;
+
   static const _outerRadius = Radius.circular(20);
   static const _innerRadius = Radius.circular(4);
+  static const _menuWidth = 320.0;
+  static const _menuGap = 4.0;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +32,14 @@ class SendButtonMenu extends StatelessWidget {
     final isSending = controller.isSending;
 
     return MenuAnchor(
+      // A fixed width lets the menu end under the arrow and wraps descriptions.
+      crossAxisUnconstrained: false,
+      alignmentOffset: Offset(alignMenuToEnd ? -_menuWidth : 0, _menuGap),
       style: MenuStyle(
+        alignment: alignMenuToEnd
+            ? AlignmentDirectional.bottomEnd
+            : AlignmentDirectional.bottomStart,
+        fixedSize: const WidgetStatePropertyAll(Size.fromWidth(_menuWidth)),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(LayoutConstants.borderRadius),

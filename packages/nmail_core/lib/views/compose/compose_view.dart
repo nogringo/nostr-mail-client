@@ -51,7 +51,7 @@ class ComposeView extends StatelessWidget {
               if (!controller.isEditingScheduled)
                 DiscardDraftButton(controller: controller),
               const SizedBox(width: 4),
-              SendButtonMenu(controller: controller),
+              SendButtonMenu(controller: controller, alignMenuToEnd: true),
             ],
           ],
         ),
