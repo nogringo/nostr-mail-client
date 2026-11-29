@@ -533,7 +533,7 @@
   "authCopySyncCode": "同期コードをコピー",
   "authContinueToInbox": "受信トレイへ",
 
-  "composeTitle": "作成",
+  "composeTitle": "新規メッセージ",
   "composeTo": "宛先",
   "composeAddMore": "さらに追加",
   "composeHideExpanded": "Cc/Bcc/送信元を隠す",

@@ -2578,7 +2578,7 @@ abstract class AppLocalizations {
   /// AppBar title of the compose screen
   ///
   /// In en, this message translates to:
-  /// **'Compose'**
+  /// **'New message'**
   String get composeTitle;
 
   /// Placeholder for the To recipients field when empty

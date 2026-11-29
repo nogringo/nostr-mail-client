@@ -1347,7 +1347,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authContinueToInbox => '受信トレイへ';
 
   @override
-  String get composeTitle => '作成';
+  String get composeTitle => '新規メッセージ';
 
   @override
   String get composeTo => '宛先';

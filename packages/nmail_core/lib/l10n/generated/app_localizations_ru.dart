@@ -1459,7 +1459,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authContinueToInbox => 'Перейти ко входящим';
 
   @override
-  String get composeTitle => 'Написать';
+  String get composeTitle => 'Новое сообщение';
 
   @override
   String get composeTo => 'Кому';

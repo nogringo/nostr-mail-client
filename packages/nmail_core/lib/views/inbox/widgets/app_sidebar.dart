@@ -22,7 +22,7 @@ class AppSidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final loc = GoRouterState.of(context).matchedLocation;
+    final router = GoRouter.of(context);
     final mailboxes = GetIt.I<MailboxesController>();
 
     return Material(
@@ -46,102 +46,109 @@ class AppSidebar extends StatelessWidget {
           Expanded(
             child: ListenableBuilder(
               listenable: Listenable.merge([
+                router.routerDelegate,
                 mailboxes,
                 mailboxes.unread,
                 mailboxes.pendingSenders,
               ]),
-              builder: (context, _) => ListView(
-                padding: const EdgeInsets.only(bottom: 12),
-                children: [
-                  SidebarFolderItem(
-                    icon: Icons.inbox_outlined,
-                    selectedIcon: Icons.inbox,
-                    label: l.folderInbox,
-                    path: AppRoutes.inbox,
-                    currentLocation: loc,
-                    unreadCount: mailboxes.unread.value[Mailbox.inbox],
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.how_to_reg_outlined,
-                    selectedIcon: Icons.how_to_reg,
-                    label: l.folderRequests,
-                    path: AppRoutes.requests,
-                    currentLocation: loc,
-                    unreadCount: mailboxes.pendingSenders.value,
-                    countLabel: l.mailboxPendingSenders(
-                      mailboxes.pendingSenders.value,
+              builder: (context, _) {
+                // Top route, unlike GoRouterState.of, which ignores pushed ones.
+                final loc = router.state.matchedLocation;
+                return ListView(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  children: [
+                    SidebarFolderItem(
+                      icon: Icons.inbox_outlined,
+                      selectedIcon: Icons.inbox,
+                      label: l.folderInbox,
+                      path: AppRoutes.inbox,
+                      currentLocation: loc,
+                      unreadCount: mailboxes.unread.value[Mailbox.inbox],
                     ),
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.send_outlined,
-                    selectedIcon: Icons.send,
-                    label: l.folderSent,
-                    path: AppRoutes.sent,
-                    currentLocation: loc,
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.insert_drive_file_outlined,
-                    selectedIcon: Icons.insert_drive_file,
-                    label: l.folderDrafts,
-                    path: AppRoutes.drafts,
-                    currentLocation: loc,
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.schedule_outlined,
-                    selectedIcon: Icons.schedule,
-                    label: l.folderScheduled,
-                    path: AppRoutes.scheduled,
-                    currentLocation: loc,
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.archive_outlined,
-                    selectedIcon: Icons.archive,
-                    label: l.folderArchive,
-                    path: AppRoutes.archive,
-                    currentLocation: loc,
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.report_outlined,
-                    selectedIcon: Icons.report,
-                    label: l.folderSpam,
-                    path: AppRoutes.spam,
-                    currentLocation: loc,
-                  ),
-                  SidebarFolderItem(
-                    icon: Icons.delete_outlined,
-                    selectedIcon: Icons.delete,
-                    label: l.folderTrash,
-                    path: AppRoutes.trash,
-                    currentLocation: loc,
-                  ),
-                  SidebarSectionHeader(
-                    title: l.mailboxFolders,
-                    addLabel: l.mailboxNewFolder,
-                    onAdd: () =>
-                        showMailEntryForm(context, kind: MailEntryKind.folder),
-                  ),
-                  for (final folder in mailboxes.folders)
-                    SidebarEntryItem(
-                      key: ValueKey(folder.id),
-                      kind: MailEntryKind.folder,
-                      entry: folder,
+                    SidebarFolderItem(
+                      icon: Icons.how_to_reg_outlined,
+                      selectedIcon: Icons.how_to_reg,
+                      label: l.folderRequests,
+                      path: AppRoutes.requests,
+                      currentLocation: loc,
+                      unreadCount: mailboxes.pendingSenders.value,
+                      countLabel: l.mailboxPendingSenders(
+                        mailboxes.pendingSenders.value,
+                      ),
+                    ),
+                    SidebarFolderItem(
+                      icon: Icons.send_outlined,
+                      selectedIcon: Icons.send,
+                      label: l.folderSent,
+                      path: AppRoutes.sent,
                       currentLocation: loc,
                     ),
-                  SidebarSectionHeader(
-                    title: l.mailboxTags,
-                    addLabel: l.mailboxNewTag,
-                    onAdd: () =>
-                        showMailEntryForm(context, kind: MailEntryKind.tag),
-                  ),
-                  for (final tag in mailboxes.tags)
-                    SidebarEntryItem(
-                      key: ValueKey(tag.id),
-                      kind: MailEntryKind.tag,
-                      entry: tag,
+                    SidebarFolderItem(
+                      icon: Icons.insert_drive_file_outlined,
+                      selectedIcon: Icons.insert_drive_file,
+                      label: l.folderDrafts,
+                      path: AppRoutes.drafts,
                       currentLocation: loc,
                     ),
-                ],
-              ),
+                    SidebarFolderItem(
+                      icon: Icons.schedule_outlined,
+                      selectedIcon: Icons.schedule,
+                      label: l.folderScheduled,
+                      path: AppRoutes.scheduled,
+                      currentLocation: loc,
+                    ),
+                    SidebarFolderItem(
+                      icon: Icons.archive_outlined,
+                      selectedIcon: Icons.archive,
+                      label: l.folderArchive,
+                      path: AppRoutes.archive,
+                      currentLocation: loc,
+                    ),
+                    SidebarFolderItem(
+                      icon: Icons.report_outlined,
+                      selectedIcon: Icons.report,
+                      label: l.folderSpam,
+                      path: AppRoutes.spam,
+                      currentLocation: loc,
+                    ),
+                    SidebarFolderItem(
+                      icon: Icons.delete_outlined,
+                      selectedIcon: Icons.delete,
+                      label: l.folderTrash,
+                      path: AppRoutes.trash,
+                      currentLocation: loc,
+                    ),
+                    SidebarSectionHeader(
+                      title: l.mailboxFolders,
+                      addLabel: l.mailboxNewFolder,
+                      onAdd: () => showMailEntryForm(
+                        context,
+                        kind: MailEntryKind.folder,
+                      ),
+                    ),
+                    for (final folder in mailboxes.folders)
+                      SidebarEntryItem(
+                        key: ValueKey(folder.id),
+                        kind: MailEntryKind.folder,
+                        entry: folder,
+                        currentLocation: loc,
+                      ),
+                    SidebarSectionHeader(
+                      title: l.mailboxTags,
+                      addLabel: l.mailboxNewTag,
+                      onAdd: () =>
+                          showMailEntryForm(context, kind: MailEntryKind.tag),
+                    ),
+                    for (final tag in mailboxes.tags)
+                      SidebarEntryItem(
+                        key: ValueKey(tag.id),
+                        kind: MailEntryKind.tag,
+                        entry: tag,
+                        currentLocation: loc,
+                      ),
+                  ],
+                );
+              },
             ),
           ),
         ],

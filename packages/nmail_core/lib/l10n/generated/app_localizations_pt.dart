@@ -1463,7 +1463,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authContinueToInbox => 'Ir para a caixa de entrada';
 
   @override
-  String get composeTitle => 'Compor';
+  String get composeTitle => 'Nova mensagem';
 
   @override
   String get composeTo => 'Para';
@@ -4167,7 +4167,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get authContinueToInbox => 'Ir para a caixa de entrada';
 
   @override
-  String get composeTitle => 'Compor';
+  String get composeTitle => 'Nova mensagem';
 
   @override
   String get composeTo => 'Para';

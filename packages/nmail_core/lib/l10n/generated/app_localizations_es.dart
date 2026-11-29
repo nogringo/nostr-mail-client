@@ -1454,7 +1454,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get authContinueToInbox => 'Ir a la bandeja de entrada';
 
   @override
-  String get composeTitle => 'Redactar';
+  String get composeTitle => 'Mensaje nuevo';
 
   @override
   String get composeTo => 'Para';

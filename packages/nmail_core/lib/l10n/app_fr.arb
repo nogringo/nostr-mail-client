@@ -533,7 +533,7 @@
   "authCopySyncCode": "Copier le code de synchronisation",
   "authContinueToInbox": "Aller à la boîte de réception",
 
-  "composeTitle": "Composer",
+  "composeTitle": "Nouveau message",
   "composeTo": "À",
   "composeAddMore": "Ajouter d'autres",
   "composeHideExpanded": "Masquer Cc/Cci/De",

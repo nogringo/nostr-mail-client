@@ -980,7 +980,7 @@
   "authContinueToInbox": "Continue to Inbox",
   "@authContinueToInbox": { "description": "Secondary button on the sync-code screen that proceeds to the inbox" },
 
-  "composeTitle": "Compose",
+  "composeTitle": "New message",
   "@composeTitle": { "description": "AppBar title of the compose screen" },
   "composeTo": "To",
   "@composeTo": { "description": "Placeholder for the To recipients field when empty" },

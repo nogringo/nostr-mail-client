@@ -1463,7 +1463,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authContinueToInbox => 'Vai alla posta in arrivo';
 
   @override
-  String get composeTitle => 'Componi';
+  String get composeTitle => 'Nuovo messaggio';
 
   @override
   String get composeTo => 'A';

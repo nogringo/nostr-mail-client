@@ -86,6 +86,8 @@ class SendButtonMenu extends StatelessWidget {
             style: IconButton.styleFrom(
               // M3 icon buttons ignore the theme density, unlike FilledButton.
               visualDensity: Theme.of(context).visualDensity,
+              // Otherwise an app bar paints it in its actions' icon color.
+              foregroundColor: colorScheme.onPrimary,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.horizontal(
                   left: _innerRadius,

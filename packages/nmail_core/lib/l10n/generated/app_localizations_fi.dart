@@ -1442,7 +1442,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get authContinueToInbox => 'Jatka Saapuneet-kansioon';
 
   @override
-  String get composeTitle => 'Luo sähköpostiviesti';
+  String get composeTitle => 'Uusi viesti';
 
   @override
   String get composeTo => 'Vastaanottaja';

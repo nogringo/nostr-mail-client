@@ -43,7 +43,8 @@ class ComposeView extends StatelessWidget {
       )..init(),
       builder: (context, controller) => Scaffold(
         appBar: AppBar(
-          title: Text(l.composeTitle),
+          // A phone's app bar leaves the title too little room beside Send.
+          title: isWide ? Text(l.composeTitle) : null,
           actionsPadding: .only(right: 8),
           actions: [
             if (!isWide) ...[

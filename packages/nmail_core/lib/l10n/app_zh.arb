@@ -533,7 +533,7 @@
   "authCopySyncCode": "复制同步码",
   "authContinueToInbox": "进入收件箱",
 
-  "composeTitle": "撰写",
+  "composeTitle": "新邮件",
   "composeTo": "收件人",
   "composeAddMore": "添加更多",
   "composeHideExpanded": "隐藏抄送/密送/发件人",

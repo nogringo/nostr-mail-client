@@ -1336,7 +1336,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authContinueToInbox => '进入收件箱';
 
   @override
-  String get composeTitle => '撰写';
+  String get composeTitle => '新邮件';
 
   @override
   String get composeTo => '收件人';

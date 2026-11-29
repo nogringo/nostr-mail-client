@@ -1467,7 +1467,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authContinueToInbox => 'Aller à la boîte de réception';
 
   @override
-  String get composeTitle => 'Composer';
+  String get composeTitle => 'Nouveau message';
 
   @override
   String get composeTo => 'À';
