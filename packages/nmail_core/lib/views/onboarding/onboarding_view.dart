@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:introduction_screen/introduction_screen.dart';
@@ -8,7 +7,11 @@ import '../../app/routes/app_routes.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/services/storage_service.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
+import 'widgets/gift_wrap_illustration.dart';
 import 'widgets/onboarding_nostr_apps.dart';
+import 'widgets/provider_switch_illustration.dart';
+import 'widgets/relay_network_illustration.dart';
+import 'widgets/roadmap_illustration.dart';
 
 class OnboardingView extends StatelessWidget {
   const OnboardingView({super.key});
@@ -52,33 +55,21 @@ class OnboardingView extends StatelessWidget {
                 body: l.onboardingPage1Body,
                 image: Image.asset(
                   'icons/original_transparent_3x.png',
-                  width: 100,
-                  height: 100,
+                  width: 160,
+                  height: 160,
                 ),
                 decoration: _getPageDecoration(context),
               ),
               PageViewModel(
                 title: l.onboardingPage2Title,
                 body: l.onboardingPage2Body,
-                image: SvgPicture.asset(
-                  'icons/nostr.svg',
-                  width: 100,
-                  height: 100,
-                  colorFilter: ColorFilter.mode(
-                    colorScheme.primary,
-                    BlendMode.srcIn,
-                  ),
-                ),
+                image: const RelayNetworkIllustration(),
                 decoration: _getPageDecoration(context),
               ),
               PageViewModel(
                 title: l.onboardingPage3Title,
                 body: l.onboardingPage3Body,
-                image: Icon(
-                  Icons.swap_horiz_rounded,
-                  size: 100,
-                  color: colorScheme.primary,
-                ),
+                image: const ProviderSwitchIllustration(),
                 decoration: _getPageDecoration(context),
               ),
               PageViewModel(
@@ -90,21 +81,13 @@ class OnboardingView extends StatelessWidget {
               PageViewModel(
                 title: l.onboardingPage5Title,
                 body: l.onboardingPage5Body,
-                image: Icon(
-                  Icons.auto_awesome_rounded,
-                  size: 100,
-                  color: colorScheme.primary,
-                ),
+                image: const GiftWrapIllustration(),
                 decoration: _getPageDecoration(context),
               ),
               PageViewModel(
                 title: l.onboardingPage6Title,
                 body: l.onboardingPage6Body,
-                image: Icon(
-                  Icons.construction_rounded,
-                  size: 100,
-                  color: colorScheme.primary,
-                ),
+                image: const RoadmapIllustration(),
                 decoration: _getPageDecoration(context),
               ),
             ],
