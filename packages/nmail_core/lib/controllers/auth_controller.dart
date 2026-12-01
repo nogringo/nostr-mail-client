@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:broadcast_queue_shim_for_ndk/broadcast_queue_shim_for_ndk.dart';
 import 'package:get_it/get_it.dart';
@@ -228,8 +229,8 @@ class AuthController {
       ),
       UrlSet.outbox(account.pubkey),
     ]);
-    // Kinds 10050 and 10063 are only ever read once the 10002 above has been
-    // found, so the outbox relays it names are enough.
+    // Kinds 10050, 10063 and 10013 are only ever read once the 10002 above has
+    // been found, so the outbox relays it names are enough.
     final outboxTargets = UrlSet.outbox(account.pubkey);
 
     // The queue resolves the outbox sets from the cache, so the list must be
@@ -285,6 +286,33 @@ class AuthController {
     await ndk.config.cache.saveEvent(signedBlossom);
     await broadcastQueue.broadcast(
       signedBlossom,
+      relaySet: outboxTargets,
+      pubkey: account.pubkey,
+    );
+
+    // Private relay list (kind 10013)
+    final privateRelaysPlaintext = jsonEncode([
+      for (final r in NostrConfig.recommendedPrivateRelays) ['relay', r],
+    ]);
+    final unsignedPrivate = Nip01Event(
+      pubKey: account.pubkey,
+      kind: privateRelayListKind,
+      tags: [],
+      content: (await account.signer.encryptNip44(
+        plaintext: privateRelaysPlaintext,
+        recipientPubKey: account.pubkey,
+      ))!,
+    );
+    final signedPrivate = await account.signer.sign(unsignedPrivate);
+    await ndk.config.cache.saveEvent(signedPrivate);
+    await ndk.decryptedEventPayloads.loadOrDecrypt(
+      event: signedPrivate,
+      viewerPubKey: account.pubkey,
+      scheme: DecryptedPayloadScheme.nip44,
+      decrypt: () async => privateRelaysPlaintext,
+    );
+    await broadcastQueue.broadcast(
+      signedPrivate,
       relaySet: outboxTargets,
       pubkey: account.pubkey,
     );
