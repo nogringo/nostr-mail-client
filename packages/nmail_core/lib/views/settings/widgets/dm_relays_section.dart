@@ -11,7 +11,7 @@ import 'hosting_empty_tile.dart';
 import 'hosting_loading_tile.dart';
 import 'hosting_resource_tile.dart';
 import 'recommendation_chips.dart';
-import 'settings_group.dart';
+import 'reorderable_settings_group.dart';
 import 'settings_section_header.dart';
 
 class DmRelaysSection extends StatelessWidget {
@@ -122,28 +122,32 @@ class DmRelaysSection extends StatelessWidget {
             if (controller.isLoading)
               const HostingLoadingTile()
             else ...[
-              SettingsGroup(
-                rows: [
+              ReorderableSettingsGroup(
+                itemCount: relays.length,
+                onReorderItem: controller.reorder,
+                itemBuilder: (index, count) {
+                  final relay = relays[index];
+                  return HostingResourceTile(
+                    key: ValueKey(relay),
+                    label: formatRelayUrl(relay),
+                    index: index,
+                    count: count,
+                    isMarkedForDeletion: controller.markedForDeletion.contains(
+                      relay,
+                    ),
+                    removeTooltip: l.relayRemoveTooltip,
+                    onToggleDeletion: () =>
+                        controller.toggleRelayDeletion(relay),
+                  );
+                },
+                footer: [
                   if (relays.isEmpty)
                     (index, count) => HostingEmptyTile(
                       icon: Icons.warning_amber_rounded,
                       message: l.dmRelayEmpty,
                       index: index,
                       count: count,
-                    )
-                  else
-                    for (final relay in relays)
-                      (index, count) => HostingResourceTile(
-                        icon: Icons.dns_outlined,
-                        label: formatRelayUrl(relay),
-                        index: index,
-                        count: count,
-                        isMarkedForDeletion: controller.markedForDeletion
-                            .contains(relay),
-                        removeTooltip: l.relayRemoveTooltip,
-                        onToggleDeletion: () =>
-                            controller.toggleRelayDeletion(relay),
-                      ),
+                    ),
                   (index, count) => HostingAddTile(
                     label: l.dmRelayAdd,
                     index: index,

@@ -22,12 +22,8 @@ class PrivateRelaysController extends ChangeNotifier {
 
   bool get hasChanges {
     if (originalPrivateRelays == null || privateRelays == null) return false;
-    if (markedForDeletion.isNotEmpty) return true;
-    if (originalPrivateRelays!.length != privateRelays!.length) return true;
-    for (final relay in originalPrivateRelays!) {
-      if (!privateRelays!.contains(relay)) return true;
-    }
-    return false;
+    return markedForDeletion.isNotEmpty ||
+        !listEquals(originalPrivateRelays, privateRelays);
   }
 
   Future<void> loadData() async {
@@ -47,6 +43,12 @@ class PrivateRelaysController extends ChangeNotifier {
   void addRelay(String relay) {
     if (privateRelays == null || privateRelays!.contains(relay)) return;
     privateRelays!.add(relay);
+    notifyListeners();
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (privateRelays == null) return;
+    privateRelays!.insert(newIndex, privateRelays!.removeAt(oldIndex));
     notifyListeners();
   }
 

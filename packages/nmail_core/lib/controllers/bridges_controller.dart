@@ -17,12 +17,8 @@ class BridgesController extends ChangeNotifier {
 
   bool get hasChanges {
     if (originalBridges == null || bridges == null) return false;
-    if (markedForDeletion.isNotEmpty) return true;
-    if (originalBridges!.length != bridges!.length) return true;
-    for (final bridge in originalBridges!) {
-      if (!bridges!.contains(bridge)) return true;
-    }
-    return false;
+    return markedForDeletion.isNotEmpty ||
+        !listEquals(originalBridges, bridges);
   }
 
   Future<void> loadData() async {
@@ -50,6 +46,12 @@ class BridgesController extends ChangeNotifier {
   void addBridge(String bridge) {
     if (bridges == null || bridges!.contains(bridge)) return;
     bridges!.add(bridge);
+    notifyListeners();
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (bridges == null) return;
+    bridges!.insert(newIndex, bridges!.removeAt(oldIndex));
     notifyListeners();
   }
 

@@ -19,12 +19,8 @@ class DmRelaysController extends ChangeNotifier {
 
   bool get hasChanges {
     if (originalDmRelays == null || dmRelays == null) return false;
-    if (markedForDeletion.isNotEmpty) return true;
-    if (originalDmRelays!.length != dmRelays!.length) return true;
-    for (final relay in originalDmRelays!) {
-      if (!dmRelays!.contains(relay)) return true;
-    }
-    return false;
+    return markedForDeletion.isNotEmpty ||
+        !listEquals(originalDmRelays, dmRelays);
   }
 
   Future<void> loadData() async {
@@ -41,6 +37,12 @@ class DmRelaysController extends ChangeNotifier {
   void addRelay(String relay) {
     if (dmRelays == null || dmRelays!.contains(relay)) return;
     dmRelays!.add(relay);
+    notifyListeners();
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (dmRelays == null) return;
+    dmRelays!.insert(newIndex, dmRelays!.removeAt(oldIndex));
     notifyListeners();
   }
 

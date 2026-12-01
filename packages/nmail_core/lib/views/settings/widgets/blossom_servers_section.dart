@@ -11,7 +11,7 @@ import 'hosting_empty_tile.dart';
 import 'hosting_loading_tile.dart';
 import 'hosting_resource_tile.dart';
 import 'recommendation_chips.dart';
-import 'settings_group.dart';
+import 'reorderable_settings_group.dart';
 import 'settings_section_header.dart';
 
 class BlossomServersSection extends StatelessWidget {
@@ -122,28 +122,32 @@ class BlossomServersSection extends StatelessWidget {
             if (controller.isLoading)
               const HostingLoadingTile()
             else ...[
-              SettingsGroup(
-                rows: [
+              ReorderableSettingsGroup(
+                itemCount: servers.length,
+                onReorderItem: controller.reorder,
+                itemBuilder: (index, count) {
+                  final server = servers[index];
+                  return HostingResourceTile(
+                    key: ValueKey(server),
+                    label: formatBlossomUrl(server),
+                    index: index,
+                    count: count,
+                    isMarkedForDeletion: controller.markedForDeletion.contains(
+                      server,
+                    ),
+                    removeTooltip: l.blossomRemoveTooltip,
+                    onToggleDeletion: () =>
+                        controller.toggleServerDeletion(server),
+                  );
+                },
+                footer: [
                   if (servers.isEmpty)
                     (index, count) => HostingEmptyTile(
                       icon: Icons.cloud_off_outlined,
                       message: l.blossomEmpty,
                       index: index,
                       count: count,
-                    )
-                  else
-                    for (final server in servers)
-                      (index, count) => HostingResourceTile(
-                        icon: Icons.cloud_outlined,
-                        label: formatBlossomUrl(server),
-                        index: index,
-                        count: count,
-                        isMarkedForDeletion: controller.markedForDeletion
-                            .contains(server),
-                        removeTooltip: l.blossomRemoveTooltip,
-                        onToggleDeletion: () =>
-                            controller.toggleServerDeletion(server),
-                      ),
+                    ),
                   (index, count) => HostingAddTile(
                     label: l.blossomAdd,
                     index: index,

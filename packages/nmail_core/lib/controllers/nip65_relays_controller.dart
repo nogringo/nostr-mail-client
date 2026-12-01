@@ -21,13 +21,9 @@ class Nip65RelaysController extends ChangeNotifier {
 
   bool get hasChanges {
     if (originalRelays == null || relays == null) return false;
-    if (markedForDeletion.isNotEmpty) return true;
-    if (originalRelays!.length != relays!.length) return true;
-    for (final entry in originalRelays!.entries) {
-      if (!relays!.containsKey(entry.key)) return true;
-      if (relays![entry.key] != entry.value) return true;
-    }
-    return false;
+    return markedForDeletion.isNotEmpty ||
+        !listEquals([...originalRelays!.keys], [...relays!.keys]) ||
+        !mapEquals(originalRelays, relays);
   }
 
   Future<void> loadData() async {
@@ -49,6 +45,14 @@ class Nip65RelaysController extends ChangeNotifier {
 
   void addRecommendedRelay(String relay) {
     addRelay(relay, ReadWriteMarker.readWrite);
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (relays == null) return;
+    final entries = relays!.entries.toList();
+    entries.insert(newIndex, entries.removeAt(oldIndex));
+    relays = Map.fromEntries(entries);
+    notifyListeners();
   }
 
   bool canToggleDeletion(String relayUrl) {

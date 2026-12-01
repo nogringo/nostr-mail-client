@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/segmented_list_shape.dart';
+import 'drag_lift.dart';
 
-/// One relay, server or bridge inside a hosting group. Removals are staged, so
-/// a row marked for deletion keeps its place struck through until the section
-/// is saved.
+/// One relay, server or bridge inside a hosting group, moved by its handle.
+/// Removals are staged, so a row marked for deletion keeps its place struck
+/// through until the section is saved.
 class HostingResourceTile extends StatelessWidget {
   const HostingResourceTile({
     super.key,
-    required this.icon,
     required this.label,
     required this.index,
     required this.count,
@@ -20,7 +20,6 @@ class HostingResourceTile extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
   final String label;
   final int index;
   final int count;
@@ -35,6 +34,12 @@ class HostingResourceTile extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final staged = isMarkedForDeletion ? theme.disabledColor : null;
+    final lift = DragLift.of(context);
+    final shape = ShapeBorder.lerp(
+      segmentedListShape(index: index, count: count),
+      segmentedListShape(index: index, count: count, isDragged: true),
+      lift,
+    );
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -42,14 +47,18 @@ class HostingResourceTile extends StatelessWidget {
         vertical: segmentedListGap / 2,
       ),
       child: Material(
-        type: MaterialType.transparency,
+        color: theme.colorScheme.surfaceContainerHigh,
+        shape: shape,
+        elevation: lift * 6,
         child: ListTile(
-          tileColor: theme.colorScheme.surfaceContainerHigh,
-          shape: segmentedListShape(index: index, count: count),
+          shape: shape,
           minTileHeight: subtitle == null ? 56 : 72,
           iconColor: staged,
           textColor: staged,
-          leading: Icon(icon),
+          leading: ReorderableDragStartListener(
+            index: index,
+            child: const Icon(Icons.drag_indicator),
+          ),
           title: Text(
             label,
             overflow: TextOverflow.ellipsis,

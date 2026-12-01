@@ -13,6 +13,7 @@ import 'hosting_loading_tile.dart';
 import 'hosting_resource_tile.dart';
 import 'recommendation_chips.dart';
 import 'relay_direction_tile.dart';
+import 'reorderable_settings_group.dart';
 import 'settings_group.dart';
 import 'settings_section_header.dart';
 
@@ -156,38 +157,39 @@ class Nip65RelaysSection extends StatelessWidget {
             if (controller.isLoading)
               const HostingLoadingTile()
             else ...[
-              SettingsGroup(
-                rows: [
+              ReorderableSettingsGroup(
+                itemCount: relays.length,
+                onReorderItem: controller.reorder,
+                itemBuilder: (index, count) {
+                  final MapEntry(key: relay, value: marker) = relays.entries
+                      .elementAt(index);
+                  final canRemove = controller.canToggleDeletion(relay);
+                  return HostingResourceTile(
+                    key: ValueKey(relay),
+                    label: formatRelayUrl(relay),
+                    subtitle: _markerLabel(l, marker),
+                    index: index,
+                    count: count,
+                    isMarkedForDeletion: controller.markedForDeletion.contains(
+                      relay,
+                    ),
+                    removeTooltip: canRemove
+                        ? l.relayRemoveTooltip
+                        : l.relayKeepOneTooltip,
+                    onToggleDeletion: canRemove
+                        ? () => controller.toggleRelayDeletion(relay)
+                        : null,
+                    onTap: () => controller.cycleMarker(relay),
+                  );
+                },
+                footer: [
                   if (relays.isEmpty)
                     (index, count) => HostingEmptyTile(
                       icon: Icons.warning_amber_rounded,
                       message: l.relayInboxOutboxEmpty,
                       index: index,
                       count: count,
-                    )
-                  else
-                    for (final entry in relays.entries)
-                      (index, count) {
-                        final canRemove = controller.canToggleDeletion(
-                          entry.key,
-                        );
-                        return HostingResourceTile(
-                          icon: Icons.dns_outlined,
-                          label: formatRelayUrl(entry.key),
-                          subtitle: _markerLabel(l, entry.value),
-                          index: index,
-                          count: count,
-                          isMarkedForDeletion: controller.markedForDeletion
-                              .contains(entry.key),
-                          removeTooltip: canRemove
-                              ? l.relayRemoveTooltip
-                              : l.relayKeepOneTooltip,
-                          onToggleDeletion: canRemove
-                              ? () => controller.toggleRelayDeletion(entry.key)
-                              : null,
-                          onTap: () => controller.cycleMarker(entry.key),
-                        );
-                      },
+                    ),
                   (index, count) => HostingAddTile(
                     label: l.relayAdd,
                     index: index,

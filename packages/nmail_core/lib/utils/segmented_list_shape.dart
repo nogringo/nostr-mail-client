@@ -8,8 +8,9 @@ const segmentedListGap = 2.0;
 /// `ListItemDefaults.segmentedShapes(index, count)`.
 ///
 /// Rows sit at `CornerExtraSmall`, and two things step up to `CornerLarge`: the
-/// outer edges of the group, and the selected row on all four corners, so the
-/// selection detaches itself from the group instead of relying on colour alone.
+/// outer edges of the group, and the selected or dragged row on all four
+/// corners, so it detaches itself from the group instead of relying on colour
+/// alone.
 ///
 /// Hand-rolled because Flutter ships no segmented-list component; 3.44 has only
 /// `DynamicSchemeVariant.expressive`, which is about colour, not shape.
@@ -17,11 +18,12 @@ RoundedRectangleBorder segmentedListShape({
   required int index,
   required int count,
   bool isSelected = false,
+  bool isDragged = false,
 }) {
   const large = Radius.circular(16);
   const extraSmall = Radius.circular(4);
 
-  if (isSelected) {
+  if (isSelected || isDragged) {
     return const RoundedRectangleBorder(borderRadius: BorderRadius.all(large));
   }
 

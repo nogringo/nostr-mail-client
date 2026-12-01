@@ -10,7 +10,7 @@ import 'hosting_empty_tile.dart';
 import 'hosting_loading_tile.dart';
 import 'hosting_resource_tile.dart';
 import 'recommendation_chips.dart';
-import 'settings_group.dart';
+import 'reorderable_settings_group.dart';
 import 'settings_section_header.dart';
 
 class BridgesSection extends StatelessWidget {
@@ -98,29 +98,33 @@ class BridgesSection extends StatelessWidget {
             if (controller.isLoading)
               const HostingLoadingTile()
             else ...[
-              SettingsGroup(
-                rows: [
+              ReorderableSettingsGroup(
+                itemCount: bridges.length,
+                onReorderItem: controller.reorder,
+                itemBuilder: (index, count) {
+                  final bridge = bridges[index];
+                  return HostingResourceTile(
+                    key: ValueKey(bridge),
+                    label: bridge,
+                    subtitle: bridge == 'uid.ovh' ? l.bridgeDefault : null,
+                    index: index,
+                    count: count,
+                    isMarkedForDeletion: controller.markedForDeletion.contains(
+                      bridge,
+                    ),
+                    removeTooltip: l.actionRemove,
+                    onToggleDeletion: () =>
+                        controller.toggleBridgeDeletion(bridge),
+                  );
+                },
+                footer: [
                   if (bridges.isEmpty)
                     (index, count) => HostingEmptyTile(
                       icon: Icons.alternate_email,
                       message: l.bridgeEmpty,
                       index: index,
                       count: count,
-                    )
-                  else
-                    for (final bridge in bridges)
-                      (index, count) => HostingResourceTile(
-                        icon: Icons.alternate_email,
-                        label: bridge,
-                        subtitle: bridge == 'uid.ovh' ? l.bridgeDefault : null,
-                        index: index,
-                        count: count,
-                        isMarkedForDeletion: controller.markedForDeletion
-                            .contains(bridge),
-                        removeTooltip: l.actionRemove,
-                        onToggleDeletion: () =>
-                            controller.toggleBridgeDeletion(bridge),
-                      ),
+                    ),
                   (index, count) => HostingAddTile(
                     label: l.bridgeAdd,
                     index: index,

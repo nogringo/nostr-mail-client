@@ -19,12 +19,8 @@ class BlossomServersController extends ChangeNotifier {
 
   bool get hasChanges {
     if (originalServers == null || servers == null) return false;
-    if (markedForDeletion.isNotEmpty) return true;
-    if (originalServers!.length != servers!.length) return true;
-    for (final server in originalServers!) {
-      if (!servers!.contains(server)) return true;
-    }
-    return false;
+    return markedForDeletion.isNotEmpty ||
+        !listEquals(originalServers, servers);
   }
 
   Future<void> loadData() async {
@@ -41,6 +37,12 @@ class BlossomServersController extends ChangeNotifier {
   void addServer(String server) {
     if (servers == null || servers!.contains(server)) return;
     servers!.add(server);
+    notifyListeners();
+  }
+
+  void reorder(int oldIndex, int newIndex) {
+    if (servers == null) return;
+    servers!.insert(newIndex, servers!.removeAt(oldIndex));
     notifyListeners();
   }
 
