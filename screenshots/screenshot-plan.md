@@ -14,3 +14,6 @@
 
 5. Profile / Nostr identity
    Show the user's Nostr identity with profile details, address or npub, and sharing controls if available.
+
+6. Dark inbox
+   Show the main inbox again in dark mode.

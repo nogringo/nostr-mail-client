@@ -1,6 +1,9 @@
-// Renders the IzzyOnDroid screenshots into fastlane/, from
+// Renders the App Store, Play Store and IzzyOnDroid screenshots from
 // screenshots/seed-data/en.json and a relay that lives in the test:
 // flutter test tool/screenshots_test.dart
+//
+// One app renders every series: iPhone 6.9" and iPad 13" (iOS), Android phone
+// (also copied to fastlane/) and Android tablet, under screenshots/store/en/.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -14,6 +17,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:crypto/crypto.dart';
 import 'package:drift/native.dart';
 import 'package:enough_mail_plus/enough_mail.dart' hide Mailbox;
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'
     show RenderRepaintBoundary, debugDisableShadows;
@@ -22,6 +27,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:idb_shim/idb_client_memory.dart';
+import 'package:image/image.dart' as img;
 import 'package:ndk/entities.dart' show Nip65, ReadWriteMarker, UserRelayList;
 import 'package:ndk/ndk.dart';
 import 'package:ndk_flutter/ndk_flutter.dart';
@@ -54,14 +60,83 @@ import 'package:nostr_mail/nostr_mail.dart' as mail;
 import 'package:sembast/sembast_memory.dart';
 import 'package:sync_engine_shim_for_ndk/sync_engine_shim_for_ndk.dart';
 
-// Fastlane screenshots are at most twice as tall as wide.
-const android = Size(412, 824);
-const store = 'fastlane/metadata/android/en-US/images/phoneScreenshots';
+import 'android_status_bar.dart';
+import 'ios_status_bar.dart';
+
 const seedDir = '../../screenshots/seed-data';
+const storeDir = '../../screenshots/store/en';
+const fastlaneDir = 'fastlane/metadata/android/en-US/images/phoneScreenshots';
+
+/// One store series: its exact pixel size, and the status bar and home
+/// indicator it reserves, in logical pixels.
+typedef _Target = ({
+  String name,
+  Size pixels,
+  double ratio,
+  TargetPlatform platform,
+  double top,
+  double bottom,
+  bool tablet,
+  bool fastlane,
+});
+
+const _targets = <_Target>[
+  (
+    name: 'iphone-6.9',
+    pixels: Size(1320, 2868),
+    ratio: 3,
+    platform: TargetPlatform.iOS,
+    top: 62,
+    bottom: 34,
+    tablet: false,
+    fastlane: false,
+  ),
+  (
+    name: 'ipad-13',
+    pixels: Size(2752, 2064),
+    ratio: 2,
+    platform: TargetPlatform.iOS,
+    top: 24,
+    bottom: 20,
+    tablet: true,
+    fastlane: false,
+  ),
+  // Play wants at most 2:1; 9:16 is its recommended phone format.
+  (
+    name: 'android-phone',
+    pixels: Size(1080, 1920),
+    ratio: 2.625,
+    platform: TargetPlatform.android,
+    top: 24,
+    bottom: 0,
+    tablet: false,
+    fastlane: true,
+  ),
+  (
+    name: 'android-tablet',
+    pixels: Size(2560, 1440),
+    ratio: 2,
+    platform: TargetPlatform.android,
+    top: 24,
+    bottom: 0,
+    tablet: true,
+    fastlane: false,
+  ),
+];
+
+const _shots = [
+  '01-inbox',
+  '02-email',
+  '03-compose',
+  '04-contacts',
+  '05-profile',
+  '06-inbox-dark',
+];
 
 void main() {
   final boundary = GlobalKey();
   final relay = _Relay();
+  final current = ValueNotifier<_Target?>(null);
   late final Map<String, dynamic> seed;
   late final Uint8List attachment;
 
@@ -79,38 +154,100 @@ void main() {
 
   tearDownAll(() => relay.stop());
 
-  Future<void> capture(WidgetTester tester, String name) async {
+  /// Writes the frame without an alpha channel, which both stores refuse.
+  Future<void> capture(WidgetTester tester, int index) async {
     await settle(tester);
+    final target = current.value!;
     final render = tester.renderObject<RenderRepaintBoundary>(
       find.byKey(boundary),
     );
     await tester.runAsync(() async {
-      final image = await render.toImage(pixelRatio: 2);
-      final png = await image.toByteData(format: ImageByteFormat.png);
-      final file = File('$store/$name.png');
-      await file.parent.create(recursive: true);
-      await file.writeAsBytes(png!.buffer.asUint8List());
+      final image = await render.toImage(pixelRatio: target.ratio);
+      final rgba = await image.toByteData(format: ImageByteFormat.rawRgba);
+      final frame = img.Image.fromBytes(
+        width: image.width,
+        height: image.height,
+        bytes: rgba!.buffer,
+        numChannels: 4,
+      );
+      // A fractional pixel ratio can round the frame one pixel past the target.
+      final png = img.encodePng(
+        img.copyCrop(
+          frame.convert(numChannels: 3),
+          x: 0,
+          y: 0,
+          width: target.pixels.width.toInt(),
+          height: target.pixels.height.toInt(),
+        ),
+      );
+      final files = [
+        File('$storeDir/${target.name}/${_shots[index]}.png'),
+        if (target.fastlane) File('$fastlaneDir/${index + 1}.png'),
+      ];
+      for (final file in files) {
+        await file.parent.create(recursive: true);
+        await file.writeAsBytes(png);
+      }
     });
   }
 
   testWidgets('store screenshots', (tester) async {
-    tester.view
-      ..physicalSize = android
-      ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     // flutter_test draws shadows as solid black outlines.
     debugDisableShadows = false;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      const MethodChannel('plugins.flutter.io/url_launcher'),
-      (_) async => false,
-    );
+    for (final channel in [
+      'plugins.flutter.io/url_launcher',
+      // ScreenSecurity on Android.
+      'app.nostrmail.client/native',
+    ]) {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        MethodChannel(channel),
+        (_) async => false,
+      );
+    }
 
     final accounts = await tester.runAsync(
       () => _publishSeed(relay, seed, attachment),
     );
     await tester.runAsync(() => _startApp(relay));
+    final settings = GetIt.I<SettingsController>();
     await tester.pumpWidget(
-      RepaintBoundary(key: boundary, child: const MainApp()),
+      RepaintBoundary(
+        key: boundary,
+        child: Stack(
+          textDirection: TextDirection.ltr,
+          children: [
+            const MainApp(),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: ListenableBuilder(
+                listenable: Listenable.merge([current, settings.themeMode]),
+                builder: (_, _) {
+                  final target = current.value;
+                  if (target == null) return const SizedBox.shrink();
+                  final color = settings.themeMode.value == ThemeMode.dark
+                      ? Colors.white
+                      : Colors.black;
+                  return target.platform == TargetPlatform.iOS
+                      ? IosStatusBar(
+                          height: target.top,
+                          color: color,
+                          tablet: target.tablet,
+                          date: DateTime.now(),
+                        )
+                      : AndroidStatusBar(
+                          height: target.top,
+                          color: color,
+                          tablet: target.tablet,
+                        );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
     );
     await tester.runAsync(() async {
       await _login(accounts!.primary);
@@ -141,44 +278,74 @@ void main() {
       }
     });
     await until(tester, () async => !GetIt.I<InboxController>().isSyncing);
-    await capture(tester, '1');
 
-    await tester.tap(find.text(inbox.first['subject'] as String));
-    await capture(tester, '2');
-
-    AppRouter.router.go(AppRoutes.compose);
-    await settle(tester);
-    final compose = tester
-        .widget<ScrollableContentView>(find.byType(ScrollableContentView))
-        .controller;
     final draft = seed['composeDraft'] as Map<String, dynamic>;
-    for (final to in (draft['to'] as List).cast<Map>()) {
-      compose.addRecipientFromContact(
-        Contact(
-          pubkey: accounts!.senders[to['key']]?.pubkey,
-          displayName: to['displayName'] as String,
-          mailAddress: to['email'] == null
-              ? null
-              : MailAddress(to['displayName'] as String, to['email'] as String),
-          source: ContactSource.addressBook,
-        ),
+    final themeMode = settings.themeMode.value;
+    for (final target in _targets) {
+      final insets = FakeViewPadding(
+        top: target.top * target.ratio,
+        bottom: target.bottom * target.ratio,
       );
+      tester.view
+        ..physicalSize = target.pixels
+        ..devicePixelRatio = target.ratio
+        ..padding = insets
+        ..viewPadding = insets;
+      debugDefaultTargetPlatformOverride = target.platform;
+      current.value = target;
+      // ThemeData takes its typography from the platform when it is built.
+      unawaited(tester.binding.reassembleApplication());
+      AppRouter.router.go(AppRoutes.inbox);
+      await capture(tester, 0);
+
+      await tester.tap(find.text(inbox.first['subject'] as String).first);
+      await capture(tester, 1);
+
+      AppRouter.router.go(AppRoutes.compose);
+      await settle(tester);
+      final compose = tester
+          .widget<ScrollableContentView>(find.byType(ScrollableContentView))
+          .controller;
+      for (final to in (draft['to'] as List).cast<Map>()) {
+        compose.addRecipientFromContact(
+          Contact(
+            pubkey: accounts!.senders[to['key']]?.pubkey,
+            displayName: to['displayName'] as String,
+            mailAddress: to['email'] == null
+                ? null
+                : MailAddress(
+                    to['displayName'] as String,
+                    to['email'] as String,
+                  ),
+            source: ContactSource.addressBook,
+          ),
+        );
+      }
+      compose.subjectController.text = draft['subject'] as String;
+      compose.quillController.document.insert(0, draft['body'] as String);
+      await capture(tester, 2);
+
+      AppRouter.router.go(AppRoutes.contacts);
+      await settle(tester);
+      // Leaving the composer saves a draft, which the next series would count.
+      await tester.runAsync(() async {
+        for (final saved in await client.getDrafts()) {
+          await client.deleteDraft(saved.draftId);
+        }
+      });
+      await capture(tester, 3);
+
+      AppRouter.router.go(AppRoutes.profile);
+      await capture(tester, 4);
+
+      AppRouter.router.go(AppRoutes.inbox);
+      await settle(tester);
+      settings.themeMode.value = ThemeMode.dark;
+      await capture(tester, 5);
+      settings.themeMode.value = themeMode;
     }
-    compose.subjectController.text = draft['subject'] as String;
-    compose.quillController.document.insert(0, draft['body'] as String);
-    await capture(tester, '3');
 
-    AppRouter.router.go(AppRoutes.contacts);
-    await capture(tester, '4');
-
-    AppRouter.router.go(AppRoutes.profile);
-    await capture(tester, '5');
-
-    AppRouter.router.go(AppRoutes.inbox);
-    await settle(tester);
-    GetIt.I<SettingsController>().themeMode.value = ThemeMode.dark;
-    await capture(tester, '6');
-
+    debugDefaultTargetPlatformOverride = null;
     await GetIt.I.reset();
     debugDisableShadows = true;
   });
@@ -225,6 +392,16 @@ Future<void> _loadFonts() async {
     }
   }
   await roboto.load();
+  // The iOS typography names these two families; SF ships with macOS.
+  for (final family in ['CupertinoSystemText', 'CupertinoSystemDisplay']) {
+    final sf = FontLoader(family)
+      ..addFont(
+        File(
+          '/System/Library/Fonts/SFNS.ttf',
+        ).readAsBytes().then((bytes) => ByteData.sublistView(bytes)),
+      );
+    await sf.load();
+  }
 }
 
 class _Account {
@@ -384,7 +561,12 @@ MimeMessage _message(
     ..to = [to]
     ..subject = email['subject'] as String
     ..date = date;
-  body.addTextPlain((email['body'] as List).join('\n\n'));
+  // The default encoding folds lines at 76 characters, and the reader shows
+  // the folds.
+  body.addTextPlain(
+    (email['body'] as List).join('\n\n'),
+    transferEncoding: TransferEncoding.base64,
+  );
   if (html != null) {
     body.addTextHtml(html, transferEncoding: TransferEncoding.base64);
   }
@@ -399,7 +581,8 @@ MimeMessage _message(
 }
 
 /// Reads the English labels of the seed data: "Today", "Yesterday", a weekday
-/// ("Mon") or a date ("Jul 12").
+/// ("Mon") or a date ("Jul 12"). formatDate buckets by whole 24-hour days: 0
+/// shows the time, 1 "Yesterday", 2 to 6 the weekday, more the date.
 DateTime _date(String? label, int index) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
@@ -412,13 +595,16 @@ DateTime _date(String? label, int index) {
   final words = (label ?? '').toLowerCase().split(' ');
   switch (words) {
     case ['today']:
-      return now.subtract(Duration(minutes: 25 + index * 11));
+      // Just before the 9:41 of the status bar, and under 24 hours old.
+      final morning = today.add(Duration(hours: 9, minutes: 16 - index * 11));
+      return morning.isAfter(now)
+          ? morning.subtract(const Duration(days: 1))
+          : morning;
     case ['yesterday']:
-      return today.subtract(const Duration(days: 1)).add(time);
+      return now.subtract(const Duration(hours: 30));
     case [final day] when weekdays.contains(day):
-      var delta = today.weekday - (weekdays.indexOf(day) + 1);
-      if (delta <= 0) delta += DateTime.daysPerWeek;
-      return today.subtract(Duration(days: delta)).add(time);
+      final delta = (today.weekday - (weekdays.indexOf(day) + 1)) % 7;
+      return now.subtract(Duration(days: delta >= 2 ? delta : 3));
     case [final month, final day] when months.contains(month):
       final date = DateTime(
         now.year,
@@ -474,7 +660,7 @@ class _SenderRuntime {
 /// The singletons of runNmailApp, kept in memory and on the test relay.
 Future<void> _startApp(_Relay relay) async {
   GetIt.I.registerSingleton(
-    const DistributionConfig(distribution: Distribution.foss),
+    const DistributionConfig(distribution: Distribution.standard),
   );
   final storage = StorageService()
     ..db = await newDatabaseFactoryMemory().openDatabase('nmail');

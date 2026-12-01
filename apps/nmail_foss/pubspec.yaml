@@ -35,6 +35,7 @@ dev_dependencies:
   nostr_mail: ^8.1.1
   sembast: ^3.8.9+1
   sync_engine_shim_for_ndk: ^0.9.1
+  image: ^4.13.1
 
 flutter_launcher_icons:
   macos:

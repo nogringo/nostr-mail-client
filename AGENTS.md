@@ -8,16 +8,18 @@ This file contains project-specific context for AI coding agents. Read it before
 
 **Nostr Mail Client** (branded as **Nmail**) is a cross-platform Flutter email client built on the [Nostr protocol](https://github.com/nostr-protocol/nips). Users own their identity (`npub`/pubkey) and local data; messages are transported through Nostr relays instead of a central mail provider.
 
-The repository is now a Dart/Flutter workspace with a shared core package and two app distributions:
+The repository is now a Dart/Flutter workspace with a shared core package, two app distributions and a command-line app:
 
 - `packages/nmail_core` - shared Nmail app, UI, routing, services, models, localization, storage, and Nostr/mail logic.
 - `apps/nmail_standard` - standard distribution with Firebase/FCM push support.
 - `apps/nmail_foss` - FOSS distribution with UnifiedPush support and no Firebase dependency.
+- `apps/nmail_cli` - pure Dart command-line app exposing the `nmail` executable. It is a skeleton: an `args` `CommandRunner` with no commands yet, and no dependency on `nmail_core`.
 
 Current package metadata:
 
 - Workspace SDK constraint: `^3.12.2`
-- App version: `0.14.2+26` in both app pubspecs
+- App version: `0.20.0+33` in both app pubspecs
+- CLI version: `0.1.0`
 - Core package version: `0.0.1`
 - Primary platforms: Android, Linux, Web
 - Also present: iOS, macOS, Windows runner folders
@@ -65,9 +67,11 @@ Current package metadata:
 |   |   |-- lib/push/fcm_push.dart       # Firebase Messaging integration
 |   |   |-- lib/firebase_options.dart    # Injected/validated by CI for release builds
 |   |   `-- firebase.json
-|   `-- nmail_foss/
-|       |-- lib/main.dart                # Calls runNmailApp(onReady: UnifiedPushHandler.init)
-|       `-- lib/push/unified_push.dart   # UnifiedPush foreground/background entry points
+|   |-- nmail_foss/
+|   |   |-- lib/main.dart                # Calls runNmailApp(onReady: UnifiedPushHandler.init)
+|   |   `-- lib/push/unified_push.dart   # UnifiedPush foreground/background entry points
+|   `-- nmail_cli/
+|       `-- bin/nmail.dart               # `nmail` executable entry point (CommandRunner)
 |-- packages/
 |   `-- nmail_core/
 |       |-- lib/app/bootstrap.dart       # Shared initialization and MainApp
@@ -129,6 +133,16 @@ flutter run -d android
 cd apps/nmail_foss
 flutter run -d linux
 flutter run -d android
+
+# Run the CLI
+cd apps/nmail_cli
+dart run bin/nmail.dart --help
+
+# Render the store screenshots (iPhone 6.9", iPad 13", Android phone and
+# tablet into screenshots/store/en/; the Android phone series also into
+# apps/nmail_foss/fastlane/ for IzzyOnDroid). Needs macOS for the SF font.
+cd apps/nmail_foss
+flutter test tool/screenshots_test.dart
 
 # Build web (standard distribution)
 cd apps/nmail_standard
