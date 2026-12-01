@@ -527,7 +527,6 @@
   "authYourSyncCode": "Votre code de synchronisation",
   "authSyncCodeIntro": "Ce code est la clé de votre compte. Il vous donne un contrôle total et vous permet de :",
   "authSyncCodeFeatureRestore": "Restaurer votre compte sur n'importe quel appareil",
-  "authSyncCodeFeatureBackup": "Sauvegarder votre identité de manière sécurisée",
   "authSyncCodeFeatureLogin": "Vous connecter à d'autres applications Nostr",
   "authSyncCodeWarning": "Ne partagez jamais ce code. Conservez-le en lieu sûr. Vous pourrez toujours le retrouver dans les Paramètres.",
   "authCopied": "Copié !",

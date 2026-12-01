@@ -527,7 +527,6 @@
   "authYourSyncCode": "Dein Sync-Code",
   "authSyncCodeIntro": "Dieser Code ist der Schlüssel zu deinem Konto. Er gibt dir volle Kontrolle und ermöglicht dir:",
   "authSyncCodeFeatureRestore": "Dein Konto auf jedem Gerät wiederherzustellen",
-  "authSyncCodeFeatureBackup": "Deine Identität sicher zu sichern",
   "authSyncCodeFeatureLogin": "Dich in andere Nostr-Apps einzuloggen",
   "authSyncCodeWarning": "Teile diesen Code niemals. Bewahre ihn an einem sicheren Ort auf. Du findest ihn jederzeit wieder in den Einstellungen.",
   "authCopied": "Kopiert!",

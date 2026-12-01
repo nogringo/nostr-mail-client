@@ -2530,7 +2530,7 @@ abstract class AppLocalizations {
   /// Title of the post-registration screen explaining the sync code
   ///
   /// In en, this message translates to:
-  /// **'Your Sync Code'**
+  /// **'Your sync code'**
   String get authYourSyncCode;
 
   /// Intro paragraph above the bullet list of sync-code features
@@ -2544,12 +2544,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore your account on any device'**
   String get authSyncCodeFeatureRestore;
-
-  /// Sync-code feature bullet: secure backup
-  ///
-  /// In en, this message translates to:
-  /// **'Back up your identity securely'**
-  String get authSyncCodeFeatureBackup;
 
   /// Sync-code feature bullet: cross-app login
   ///
@@ -2572,7 +2566,7 @@ abstract class AppLocalizations {
   /// Primary button on the sync-code screen that copies the nsec to the clipboard
   ///
   /// In en, this message translates to:
-  /// **'Copy Sync Code'**
+  /// **'Copy sync code'**
   String get authCopySyncCode;
 
   /// Secondary button on the sync-code screen that proceeds to the inbox

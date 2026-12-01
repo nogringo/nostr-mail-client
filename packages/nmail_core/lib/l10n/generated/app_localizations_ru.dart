@@ -1443,10 +1443,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Восстанавливать аккаунт на любом устройстве';
 
   @override
-  String get authSyncCodeFeatureBackup =>
-      'Безопасно резервировать вашу идентичность';
-
-  @override
   String get authSyncCodeFeatureLogin => 'Входить в другие приложения Nostr';
 
   @override

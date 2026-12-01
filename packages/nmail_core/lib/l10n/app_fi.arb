@@ -532,7 +532,6 @@
   "authYourSyncCode": "Synkronointikoodisi",
   "authSyncCodeIntro": "Koodi on salasanan kaltainen avain tilillesi. Se antaa täydet valtuudet tilillesi. Sillä voi myös:",
   "authSyncCodeFeatureRestore": "Palauttaa tilisi millä tahansa laitteella",
-  "authSyncCodeFeatureBackup": "Varmuuskopioida tietosi turvallisesti",
   "authSyncCodeFeatureLogin": "Kirjautua muihin Nostr-sovelluksiin",
   "authSyncCodeWarning": "Älä koskaan jaa tätä koodia kenenkään kanssa. Talleta se turvallisesti. Koodi löytyy Asetuksista myöhemminkin.",
   "authCopied": "Kopioitu!",

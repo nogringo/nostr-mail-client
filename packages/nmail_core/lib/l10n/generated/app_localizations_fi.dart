@@ -1426,10 +1426,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Palauttaa tilisi millä tahansa laitteella';
 
   @override
-  String get authSyncCodeFeatureBackup =>
-      'Varmuuskopioida tietosi turvallisesti';
-
-  @override
   String get authSyncCodeFeatureLogin => 'Kirjautua muihin Nostr-sovelluksiin';
 
   @override

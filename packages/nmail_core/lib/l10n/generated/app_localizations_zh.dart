@@ -1321,9 +1321,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authSyncCodeFeatureRestore => '在任何设备上恢复您的账户';
 
   @override
-  String get authSyncCodeFeatureBackup => '安全备份您的身份';
-
-  @override
   String get authSyncCodeFeatureLogin => '登录其他 Nostr 应用';
 
   @override

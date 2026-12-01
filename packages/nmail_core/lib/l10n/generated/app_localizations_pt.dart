@@ -1446,10 +1446,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Restaurar a sua conta em qualquer dispositivo';
 
   @override
-  String get authSyncCodeFeatureBackup =>
-      'Fazer uma cópia de segurança da sua identidade com segurança';
-
-  @override
   String get authSyncCodeFeatureLogin =>
       'Iniciar sessão noutras aplicações Nostr';
 
@@ -4160,10 +4156,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get authSyncCodeFeatureRestore =>
       'Restaure sua conta em qualquer dispositivo';
-
-  @override
-  String get authSyncCodeFeatureBackup =>
-      'Faça backup da sua identidade com segurança';
 
   @override
   String get authSyncCodeFeatureLogin => 'Entre em outros aplicativos Nostr';

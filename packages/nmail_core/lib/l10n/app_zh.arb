@@ -527,7 +527,6 @@
   "authYourSyncCode": "您的同步码",
   "authSyncCodeIntro": "此代码是您账户的密钥。它赋予您完全的控制权,并允许您:",
   "authSyncCodeFeatureRestore": "在任何设备上恢复您的账户",
-  "authSyncCodeFeatureBackup": "安全备份您的身份",
   "authSyncCodeFeatureLogin": "登录其他 Nostr 应用",
   "authSyncCodeWarning": "切勿与任何人分享此代码。请保存在安全的地方。您随时可以在「设置」中找到它。",
   "authCopied": "已复制!",

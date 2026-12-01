@@ -527,7 +527,6 @@
   "authYourSyncCode": "あなたの同期コード",
   "authSyncCodeIntro": "このコードはアカウントの鍵です。完全なコントロールを得られ、次のことができます:",
   "authSyncCodeFeatureRestore": "任意のデバイスでアカウントを復元",
-  "authSyncCodeFeatureBackup": "アイデンティティを安全にバックアップ",
   "authSyncCodeFeatureLogin": "他の Nostr アプリにログイン",
   "authSyncCodeWarning": "このコードを誰とも共有しないでください。安全な場所に保管してください。後から「設定」でいつでも確認できます。",
   "authCopied": "コピーしました!",

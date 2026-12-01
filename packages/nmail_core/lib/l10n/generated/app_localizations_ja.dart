@@ -1331,9 +1331,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authSyncCodeFeatureRestore => '任意のデバイスでアカウントを復元';
 
   @override
-  String get authSyncCodeFeatureBackup => 'アイデンティティを安全にバックアップ';
-
-  @override
   String get authSyncCodeFeatureLogin => '他の Nostr アプリにログイン';
 
   @override

@@ -1447,10 +1447,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ripristinare il tuo account su qualsiasi dispositivo';
 
   @override
-  String get authSyncCodeFeatureBackup =>
-      'Eseguire un backup sicuro della tua identità';
-
-  @override
   String get authSyncCodeFeatureLogin => 'Accedere ad altre app Nostr';
 
   @override

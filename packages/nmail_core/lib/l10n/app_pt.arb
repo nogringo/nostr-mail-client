@@ -536,7 +536,6 @@
   "authYourSyncCode": "Seu código de sincronização",
   "authSyncCodeIntro": "Este código é a chave da sua conta. Dá-lhe controlo total e permite-lhe:",
   "authSyncCodeFeatureRestore": "Restaurar a sua conta em qualquer dispositivo",
-  "authSyncCodeFeatureBackup": "Fazer uma cópia de segurança da sua identidade com segurança",
   "authSyncCodeFeatureLogin": "Iniciar sessão noutras aplicações Nostr",
   "authSyncCodeWarning": "Nunca partilhe este código com ninguém. Guarde-o num local seguro. Pode sempre encontrá-lo mais tarde em Definições.",
   "authCopied": "Copiado!",

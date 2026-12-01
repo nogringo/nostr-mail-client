@@ -24,7 +24,17 @@ class LoginView extends StatelessWidget {
     final scaffold = Scaffold(
       appBar: isAddingAccount
           ? AppBar(
-              title: Text(AppLocalizations.of(context).inboxAddAccount),
+              title: ValueListenableBuilder(
+                valueListenable: controller.showSyncCodeExplanation,
+                builder: (context, showSyncCodeExplanation, _) {
+                  final l = AppLocalizations.of(context);
+                  return Text(
+                    showSyncCodeExplanation
+                        ? l.authYourSyncCode
+                        : l.inboxAddAccount,
+                  );
+                },
+              ),
               // AppBar only centers a leading that is itself an IconButton,
               // so a wrapped one needs its own Center or it fills the 56px slot.
               leading: ValueListenableBuilder(
@@ -51,12 +61,8 @@ class LoginView extends StatelessWidget {
                   controller.isRegistering,
                 ]),
                 builder: (context, _) {
-                  // Show sync code explanation after registration
-                  if (controller.showSyncCodeExplanation.value) {
-                    return SyncCodeExplanationView();
-                  }
-
                   final l = AppLocalizations.of(context);
+                  final showSyncCode = controller.showSyncCodeExplanation.value;
                   final isRegistering = controller.isRegistering.value;
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -64,7 +70,9 @@ class LoginView extends StatelessWidget {
                     children: [
                       if (!isAddingAccount) ...[
                         AuthHeader(
-                          title: isRegistering
+                          title: showSyncCode
+                              ? l.authYourSyncCode
+                              : isRegistering
                               ? l.authCreateAccount
                               : l.authHeaderTitle,
                         ),
@@ -79,7 +87,9 @@ class LoginView extends StatelessWidget {
                             alignment: Alignment.topCenter,
                             children: [...previous, ?current],
                           ),
-                          child: isRegistering
+                          child: showSyncCode
+                              ? SyncCodeExplanationView()
+                              : isRegistering
                               ? const RegistrationForm()
                               : const LoginForm(),
                         ),

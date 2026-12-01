@@ -1438,9 +1438,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dein Konto auf jedem Gerät wiederherzustellen';
 
   @override
-  String get authSyncCodeFeatureBackup => 'Deine Identität sicher zu sichern';
-
-  @override
   String get authSyncCodeFeatureLogin =>
       'Dich in andere Nostr-Apps einzuloggen';
 

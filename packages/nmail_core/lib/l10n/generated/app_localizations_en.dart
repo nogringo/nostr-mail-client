@@ -1410,7 +1410,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authUnableRetrieveCode => 'Unable to retrieve sync code';
 
   @override
-  String get authYourSyncCode => 'Your Sync Code';
+  String get authYourSyncCode => 'Your sync code';
 
   @override
   String get authSyncCodeIntro =>
@@ -1418,9 +1418,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authSyncCodeFeatureRestore => 'Restore your account on any device';
-
-  @override
-  String get authSyncCodeFeatureBackup => 'Back up your identity securely';
 
   @override
   String get authSyncCodeFeatureLogin => 'Log in to other Nostr apps';
@@ -1433,7 +1430,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authCopied => 'Copied!';
 
   @override
-  String get authCopySyncCode => 'Copy Sync Code';
+  String get authCopySyncCode => 'Copy sync code';
 
   @override
   String get authContinueToInbox => 'Continue to Inbox';
