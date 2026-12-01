@@ -56,41 +56,33 @@ class LoginView extends StatelessWidget {
                     return SyncCodeExplanationView();
                   }
 
+                  final l = AppLocalizations.of(context);
+                  final isRegistering = controller.isRegistering.value;
                   return Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       if (!isAddingAccount) ...[
-                        const AuthHeader(),
+                        AuthHeader(
+                          title: isRegistering
+                              ? l.authCreateAccount
+                              : l.authHeaderTitle,
+                        ),
                         const SizedBox(height: 48),
                       ],
-                      Stack(
-                        children: [
-                          // Login Form
-                          AnimatedOpacity(
-                            opacity: controller.isRegistering.value ? 0.0 : 1.0,
-                            duration: const Duration(milliseconds: 300),
-                            child: Visibility(
-                              visible: !controller.isRegistering.value,
-                              maintainSize: true,
-                              maintainAnimation: true,
-                              maintainState: true,
-                              child: const LoginForm(),
-                            ),
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 300),
+                        alignment: Alignment.topCenter,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          layoutBuilder: (current, previous) => Stack(
+                            alignment: Alignment.topCenter,
+                            children: [...previous, ?current],
                           ),
-                          // Registration Form
-                          AnimatedOpacity(
-                            opacity: controller.isRegistering.value ? 1.0 : 0.0,
-                            duration: const Duration(milliseconds: 300),
-                            child: Visibility(
-                              visible: controller.isRegistering.value,
-                              maintainSize: true,
-                              maintainAnimation: true,
-                              maintainState: true,
-                              child: const RegistrationForm(),
-                            ),
-                          ),
-                        ],
+                          child: isRegistering
+                              ? const RegistrationForm()
+                              : const LoginForm(),
+                        ),
                       ),
                     ],
                   );

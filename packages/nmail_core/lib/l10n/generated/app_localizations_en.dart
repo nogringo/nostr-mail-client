@@ -1394,7 +1394,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authRegisterPrompt => 'What should others see?';
 
   @override
-  String get authDisplayNameLabel => 'Display Name';
+  String get authDisplayNameLabel => 'Display name';
 
   @override
   String get authDisplayNameHint => 'e.g. Alice';

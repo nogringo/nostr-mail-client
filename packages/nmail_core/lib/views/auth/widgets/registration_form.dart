@@ -37,7 +37,7 @@ class RegistrationForm extends StatelessWidget {
             decoration: InputDecoration(
               labelText: l.authDisplayNameLabel,
               hintText: l.authDisplayNameHint,
-              prefixIcon: const Icon(Icons.alternate_email),
+              prefixIcon: const Icon(Icons.person_outline),
             ),
           ),
           const SizedBox(height: 24),

@@ -2500,7 +2500,7 @@ abstract class AppLocalizations {
   /// Input label for the display name during registration
   ///
   /// In en, this message translates to:
-  /// **'Display Name'**
+  /// **'Display name'**
   String get authDisplayNameLabel;
 
   /// Placeholder example for the display name input

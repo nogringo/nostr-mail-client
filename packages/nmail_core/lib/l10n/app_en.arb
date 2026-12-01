@@ -953,7 +953,7 @@
   "@authMoreOptions": { "description": "Expandable button label that reveals additional login methods (NostrConnect)" },
   "authRegisterPrompt": "What should others see?",
   "@authRegisterPrompt": { "description": "Heading on the registration form asking for a display name" },
-  "authDisplayNameLabel": "Display Name",
+  "authDisplayNameLabel": "Display name",
   "@authDisplayNameLabel": { "description": "Input label for the display name during registration" },
   "authDisplayNameHint": "e.g. Alice",
   "@authDisplayNameHint": { "description": "Placeholder example for the display name input" },
