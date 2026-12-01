@@ -1422,6 +1422,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authDisplayNameHint => 'например, Алиса';
 
   @override
+  String get authDisplayNamePublicHelper =>
+      'Это имя видно всем, а не только тем, кому вы пишете.';
+
+  @override
   String get authBackToLogin => 'Назад ко входу';
 
   @override

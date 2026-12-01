@@ -521,6 +521,7 @@
   "authRegisterPrompt": "Was sollen andere sehen?",
   "authDisplayNameLabel": "Anzeigename",
   "authDisplayNameHint": "z. B. Alice",
+  "authDisplayNamePublicHelper": "Jeder kann diesen Namen sehen, nicht nur die Leute, denen du schreibst.",
   "authBackToLogin": "Zurück zur Anmeldung",
   "authUnableRetrieveCode": "Sync-Code konnte nicht abgerufen werden",
   "authYourSyncCode": "Dein Sync-Code",

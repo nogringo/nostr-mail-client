@@ -521,6 +521,7 @@
   "authRegisterPrompt": "Что увидят другие?",
   "authDisplayNameLabel": "Отображаемое имя",
   "authDisplayNameHint": "например, Алиса",
+  "authDisplayNamePublicHelper": "Это имя видно всем, а не только тем, кому вы пишете.",
   "authBackToLogin": "Назад ко входу",
   "authUnableRetrieveCode": "Не удалось получить код синхронизации",
   "authYourSyncCode": "Ваш код синхронизации",

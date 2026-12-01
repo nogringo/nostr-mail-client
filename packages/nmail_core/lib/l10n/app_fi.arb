@@ -526,6 +526,7 @@
   "authRegisterPrompt": "Mitä muut näkevät?",
   "authDisplayNameLabel": "Näyttönimi",
   "authDisplayNameHint": "esim. Liisa",
+  "authDisplayNamePublicHelper": "Kuka tahansa näkee tämän nimen, ei vain ne, joille kirjoitat.",
   "authBackToLogin": "Palaa kirjautumiseen",
   "authUnableRetrieveCode": "Synkronointikoodia ei voi hakea",
   "authYourSyncCode": "Synkronointikoodisi",

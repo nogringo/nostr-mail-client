@@ -37,13 +37,15 @@ class RegistrationForm extends StatelessWidget {
             decoration: InputDecoration(
               labelText: l.authDisplayNameLabel,
               hintText: l.authDisplayNameHint,
+              helperText: l.authDisplayNamePublicHelper,
+              helperMaxLines: 2,
               prefixIcon: const Icon(Icons.person_outline),
             ),
           ),
           const SizedBox(height: 24),
           OutlinedButton(
             onPressed:
-                controller.usernameController.text.isEmpty ||
+                controller.usernameController.text.trim().isEmpty ||
                     controller.isLoading.value
                 ? null
                 : controller.register,

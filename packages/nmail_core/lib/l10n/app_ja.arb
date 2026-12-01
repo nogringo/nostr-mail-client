@@ -521,6 +521,7 @@
   "authRegisterPrompt": "他の人に表示する名前は?",
   "authDisplayNameLabel": "表示名",
   "authDisplayNameHint": "例: アリス",
+  "authDisplayNamePublicHelper": "この名前は、メールの相手だけでなく誰でも見ることができます。",
   "authBackToLogin": "ログイン画面に戻る",
   "authUnableRetrieveCode": "同期コードを取得できませんでした",
   "authYourSyncCode": "あなたの同期コード",

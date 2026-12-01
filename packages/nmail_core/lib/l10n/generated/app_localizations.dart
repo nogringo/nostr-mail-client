@@ -2509,6 +2509,12 @@ abstract class AppLocalizations {
   /// **'e.g. Alice'**
   String get authDisplayNameHint;
 
+  /// Helper text under the display name field at registration: the name is published in the public Nostr profile
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone can see this name, not just the people you write to.'**
+  String get authDisplayNamePublicHelper;
+
   /// Link that returns from the registration form to the login form
   ///
   /// In en, this message translates to:

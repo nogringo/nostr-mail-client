@@ -1425,6 +1425,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get authDisplayNameHint => 'es. Alice';
 
   @override
+  String get authDisplayNamePublicHelper =>
+      'Chiunque può vedere questo nome, non solo le persone a cui scrivi.';
+
+  @override
   String get authBackToLogin => 'Torna all\'accesso';
 
   @override

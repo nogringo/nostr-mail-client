@@ -1405,6 +1405,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get authDisplayNameHint => 'esim. Liisa';
 
   @override
+  String get authDisplayNamePublicHelper =>
+      'Kuka tahansa näkee tämän nimen, ei vain ne, joille kirjoitat.';
+
+  @override
   String get authBackToLogin => 'Palaa kirjautumiseen';
 
   @override

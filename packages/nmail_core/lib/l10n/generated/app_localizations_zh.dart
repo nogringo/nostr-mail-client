@@ -1303,6 +1303,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authDisplayNameHint => '例如 Alice';
 
   @override
+  String get authDisplayNamePublicHelper => '任何人都能看到此名称，不仅限于您的收件人。';
+
+  @override
   String get authBackToLogin => '返回登录';
 
   @override

@@ -1424,6 +1424,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authDisplayNameHint => 'ex. Alice';
 
   @override
+  String get authDisplayNamePublicHelper =>
+      'Qualquer pessoa pode ver este nome, não apenas as pessoas a quem escreve.';
+
+  @override
   String get authBackToLogin => 'Voltar ao início de sessão';
 
   @override
@@ -4134,6 +4138,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get authDisplayNameHint => 'ex. Alice';
+
+  @override
+  String get authDisplayNamePublicHelper =>
+      'Qualquer pessoa pode ver este nome, não só as pessoas para quem você escreve.';
 
   @override
   String get authBackToLogin => 'Voltar para login';

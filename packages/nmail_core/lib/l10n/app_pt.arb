@@ -530,6 +530,7 @@
   "authRegisterPrompt": "O que os outros devem ver?",
   "authDisplayNameLabel": "Nome de exibição",
   "authDisplayNameHint": "ex. Alice",
+  "authDisplayNamePublicHelper": "Qualquer pessoa pode ver este nome, não apenas as pessoas a quem escreve.",
   "authBackToLogin": "Voltar ao início de sessão",
   "authUnableRetrieveCode": "Não foi possível recuperar o código de sincronização",
   "authYourSyncCode": "Seu código de sincronização",

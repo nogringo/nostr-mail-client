@@ -521,6 +521,7 @@
   "authRegisterPrompt": "¿Qué deben ver los demás?",
   "authDisplayNameLabel": "Nombre para mostrar",
   "authDisplayNameHint": "ej. Alicia",
+  "authDisplayNamePublicHelper": "Cualquiera puede ver este nombre, no solo las personas a las que escribes.",
   "authBackToLogin": "Volver a iniciar sesión",
   "authUnableRetrieveCode": "No se pudo recuperar el código de sincronización",
   "authYourSyncCode": "Tu código de sincronización",

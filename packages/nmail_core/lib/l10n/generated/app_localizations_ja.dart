@@ -1313,6 +1313,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDisplayNameHint => '例: アリス';
 
   @override
+  String get authDisplayNamePublicHelper => 'この名前は、メールの相手だけでなく誰でも見ることができます。';
+
+  @override
   String get authBackToLogin => 'ログイン画面に戻る';
 
   @override
