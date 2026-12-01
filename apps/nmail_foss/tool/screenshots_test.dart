@@ -2,7 +2,7 @@
 // screenshots/seed-data/en.json and a relay that lives in the test:
 // flutter test tool/screenshots_test.dart
 //
-// One app renders every series: iPhone 6.9" and iPad 13" (iOS), Android phone
+// One app renders every series: iPhone 6.3" and iPad 13" (iOS), Android phone
 // (also copied to fastlane/) and Android tablet, under screenshots/store/en/.
 import 'dart:async';
 import 'dart:convert';
@@ -82,8 +82,8 @@ typedef _Target = ({
 
 const _targets = <_Target>[
   (
-    name: 'iphone-6.9',
-    pixels: Size(1320, 2868),
+    name: 'iphone-6.3',
+    pixels: Size(1206, 2622),
     ratio: 3,
     platform: TargetPlatform.iOS,
     top: 62,

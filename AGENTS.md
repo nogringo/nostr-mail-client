@@ -138,7 +138,7 @@ flutter run -d android
 cd apps/nmail_cli
 dart run bin/nmail.dart --help
 
-# Render the store screenshots (iPhone 6.9", iPad 13", Android phone and
+# Render the store screenshots (iPhone 6.3", iPad 13", Android phone and
 # tablet into screenshots/store/en/; the Android phone series also into
 # apps/nmail_foss/fastlane/ for IzzyOnDroid). Needs macOS for the SF font.
 cd apps/nmail_foss
