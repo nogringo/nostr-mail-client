@@ -6,7 +6,6 @@ class NostrConfig {
   static const popularRelays = [
     'wss://relay.nmail.li',
     'wss://nostr-01.yakihonne.com',
-    'wss://nos.lol',
     'wss://purplepag.es',
     'wss://relay.primal.net',
   ];

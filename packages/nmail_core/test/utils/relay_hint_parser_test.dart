@@ -25,8 +25,8 @@ void main() {
       });
 
       test('trims surrounding whitespace', () {
-        final result = parseRelayHint('  wss://nos.lol  ');
-        expect(result.hint!.value, 'wss://nos.lol');
+        final result = parseRelayHint('  wss://relay.ditto.pub  ');
+        expect(result.hint!.value, 'wss://relay.ditto.pub');
       });
     });
 
@@ -57,11 +57,14 @@ void main() {
       test('extracts the embedded relays', () {
         final nprofile = Nip19.encodeNprofile(
           pubkey: 'a' * 64,
-          relays: ['wss://relay.damus.io', 'wss://nos.lol'],
+          relays: ['wss://relay.damus.io', 'wss://relay.ditto.pub'],
         );
         final result = parseRelayHint(nprofile);
         expect(result.hint!.kind, RelayHintKind.nprofile);
-        expect(result.hint!.relays, ['wss://relay.damus.io', 'wss://nos.lol']);
+        expect(result.hint!.relays, [
+          'wss://relay.damus.io',
+          'wss://relay.ditto.pub',
+        ]);
       });
 
       test('accepts an uppercase nprofile', () {

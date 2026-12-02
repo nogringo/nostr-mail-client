@@ -110,7 +110,7 @@ void main() {
 
       test('should return false for public relays', () {
         expect(isLocalRelayUrl('wss://relay.damus.io'), isFalse);
-        expect(isLocalRelayUrl('wss://nos.lol'), isFalse);
+        expect(isLocalRelayUrl('wss://relay.ditto.pub'), isFalse);
         expect(isLocalRelayUrl('wss://8.8.8.8'), isFalse);
       });
 
