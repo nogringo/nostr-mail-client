@@ -169,7 +169,7 @@ class AddressBookService {
     try {
       final result = await _ndk.nip05.resolve(value);
       if (result is! Nip05Found) return null;
-      return AddressBookVCardMapper.normalizeNostrPubkey(result.data.pubKey);
+      return AddressBookVCardMapper.normalizeNostrPubkey(result.data.pubKey!);
     } catch (_) {
       return null;
     }

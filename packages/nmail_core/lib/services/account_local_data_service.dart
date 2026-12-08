@@ -54,7 +54,7 @@ class AccountLocalDataService {
       cache.removeEvents(pubKeys: [pubkey], kinds: [Metadata.kKind]),
       cache.removeUserRelayList(pubkey),
       cache.removeEvents(pubKeys: [pubkey], kinds: [ContactList.kKind]),
-      cache.removeNip05(pubkey),
+      cache.removeAllNip05s(),
     ]);
 
     if (GetIt.I.isRegistered<MetadataService>()) {

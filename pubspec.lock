@@ -1026,26 +1026,26 @@ packages:
     dependency: transitive
     description:
       name: ndk
-      sha256: "256fc2f64048341444662ab6a810959f78b39553bf1e1543e9700f6dc0aad84e"
+      sha256: ec341c948759854ab4a6d933a5544e3263a77079aec1acec08cad4f762dfed89
       url: "https://pub.dev"
     source: hosted
-    version: "0.11.0-dev.2"
+    version: "0.11.0-dev.3"
   ndk_drift:
     dependency: transitive
     description:
       name: ndk_drift
-      sha256: b28bf5ee28da362f50f9349bda2d30e20901a6439d02b15f2b1aebbebe51af52
+      sha256: "81eda1c8dab8e034df42a9cb1a6492f1755edbdf640a8f275443a16cac54e016"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.1-dev.0"
+    version: "0.2.1-dev.2"
   ndk_flutter:
     dependency: transitive
     description:
       name: ndk_flutter
-      sha256: "2c1973d97a2ad399035c1751a6a5f2c7d68c807c177d26b45cf2bb8cd6a91d5b"
+      sha256: "5749b06f9b1df9758b85426cc3eafff1aa73cf5d2ddd83d9117fd3d7f75d8bd3"
       url: "https://pub.dev"
     source: hosted
-    version: "0.10.3-dev.1"
+    version: "0.10.3-dev.3"
   nm:
     dependency: transitive
     description:
@@ -1074,10 +1074,10 @@ packages:
     dependency: transitive
     description:
       name: nostr_mail
-      sha256: "4b5d9cc5cf6039d604327a2df2bc06fe18ea0c8a0a1e1d00be545a3b4ff05894"
+      sha256: "9b529660b82f0209985ce903138d59247e98e0132f43bd78aeca1688673242e0"
       url: "https://pub.dev"
     source: hosted
-    version: "8.1.1"
+    version: "9.0.0"
   objective_c:
     dependency: transitive
     description:
@@ -1262,14 +1262,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.5.2"
-  pretty_qr_code:
-    dependency: transitive
-    description:
-      name: pretty_qr_code
-      sha256: "474f8a4512113fba06f14a6ec9bbf42353b4e651d7a520e3096f2a9b6bbe7a8a"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.6.0"
   process:
     dependency: transitive
     description:
@@ -1290,10 +1282,10 @@ packages:
     dependency: transitive
     description:
       name: qr
-      sha256: "5a1d2586170e172b8a8c8470bbbffd5eb0cd38a66c0d77155ea138d3af3a4445"
+      sha256: f9461594b257c2ec882159fb8100db28408f6aacdba5b21f109708bce2e482b6
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.2"
+    version: "4.0.1"
   quill_native_bridge:
     dependency: transitive
     description:

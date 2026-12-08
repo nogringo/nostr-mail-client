@@ -86,7 +86,7 @@ void main() {
     await ndk.config.cache.saveNip05(
       Nip05(
         pubKey: resolvedPubkey,
-        nip05: identifier,
+        identifier: identifier,
         valid: true,
         networkFetchTime: DateTime.now().millisecondsSinceEpoch ~/ 1000,
       ),
