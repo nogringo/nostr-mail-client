@@ -125,10 +125,10 @@ packages:
     dependency: transitive
     description:
       name: broadcast_queue_shim_for_ndk
-      sha256: d2b19904c26568f0902536791e146afa7ce5dbe95cdd8040c36c909c3ebb65b9
+      sha256: "0096964e0370abc480fcc7cd1f72ed3663511857276fe19e2c26cce3b8cdee45"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.2"
+    version: "0.8.3"
   bs58check:
     dependency: transitive
     description:
