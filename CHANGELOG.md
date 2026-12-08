@@ -8,6 +8,12 @@ When preparing a release, write the notes for the new version under a `## [x.y.z
 
 Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github.com/nogringo/nostr-mail-client/releases).
 
+## [0.21.1]
+
+### Fixed
+
+- Send emails to regular email addresses again after a bridge changes its key. Every send failed with "Failed to send email", with no way out.
+
 ## [0.21.0]
 
 ### Added
