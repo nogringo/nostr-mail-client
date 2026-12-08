@@ -1,4 +1,5 @@
 repository: https://github.com/nogringo/nostr-mail-client
+match: 'zapstore.*\.apk$'
 summary: "Take back your inbox. Private, decentralized mail that you truly own."
 description: |
   Today, your email address belongs to a big company. They can scan your data, show you ads, or even close your account. This app changes that. It gives you a personal mailbox that belongs only to you, on a network that no one can shut down or control.
