@@ -18,7 +18,7 @@ The repository is now a Dart/Flutter workspace with a shared core package, two a
 Current package metadata:
 
 - Workspace SDK constraint: `^3.12.2`
-- App version: `0.20.0+33` in both app pubspecs
+- App version: `0.21.0+34` in both app pubspecs
 - CLI version: `0.1.0`
 - Core package version: `0.0.1`
 - Primary platforms: Android, Linux, Web

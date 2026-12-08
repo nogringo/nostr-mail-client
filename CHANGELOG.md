@@ -13,6 +13,41 @@ list of merged pull requests below it.
 Releases prior to 0.13.0 are listed on the
 [GitHub releases page](https://github.com/nogringo/nostr-mail-client/releases).
 
+## [0.21.0]
+
+### Added
+
+- Confirm before an email goes out as public, since anyone can read it.
+- Reorder your relays, file servers, and bridges by dragging them in the
+  Hosting settings.
+- Start new accounts with a private relay, which keeps their drafts.
+
+### Changed
+
+- Find "Schedule send" and the send modes in one menu, behind the arrow of the
+  Send button, on phones too. It replaces the clock button and the long press
+  on Send.
+- Illustrate the onboarding with animated drawings that follow your theme.
+  They stay still when the system asks to reduce motion.
+- Tell new users that anyone can see their display name, and simplify the
+  account creation and sync code screens.
+- Title the compose screen "New message" on wide screens, and leave the title
+  out on phones, where it was cut off.
+- Show the discard button of the composer once there is something to discard.
+
+### Fixed
+
+- Use a send mode picked from the menu for that attempt only. After a failed
+  send as public, the Send button sent the email as public again.
+- Send emails through a bridge on the web when other relays are down. They
+  could stay queued although the relay of the bridge was up.
+- Show the whole number of selected emails on phones, where it read "1...".
+- Stop highlighting a folder in the sidebar while composing.
+- Keep the onboarding compact on wide screens.
+- Ask remote signers for the permission to save your private relays, and no
+  longer for one Nmail never uses.
+- Remove a dead relay from the default ones.
+
 ## [0.20.0]
 
 ### Added
