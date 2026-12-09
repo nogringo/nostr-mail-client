@@ -23,6 +23,7 @@ Future<void> showDeliveryDetails(
   return showDialog(
     context: context,
     builder: (context) => Dialog(
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerLow,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 600, maxHeight: 700),
         child: DeliveryDetailsSheet(delivery: delivery, isDialog: true),
