@@ -917,10 +917,10 @@
   "emailDownloadSized": "Transferir ({size})",
   "emailDownloadFailed": "Não foi possível transferir este email",
   "settingsAutoDownload": "Transferência automática",
-  "settingsAutoDownloadDescription": "Os emails maiores aguardam até os transferir. Os emails de remetentes bloqueados nunca são transferidos automaticamente.",
+  "settingsAutoDownloadDescription": "Os emails acima do limite aguardam até os transferir. Dos remetentes bloqueados, só são transferidos os emails pequenos.",
   "settingsAutoDownloadAccepted": "Remetentes aceites",
-  "settingsAutoDownloadOthers": "Outros remetentes",
-  "settingsAutoDownloadNever": "Nunca",
+  "settingsAutoDownloadOthers": "Remetentes em Pedidos",
+  "settingsAutoDownloadSmallOnly": "Apenas emails pequenos",
   "settingsAutoDownloadAlways": "Sempre",
   "settingsAutoDownloadUpTo": "Até {size}"
 }

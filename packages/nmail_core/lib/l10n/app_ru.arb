@@ -913,10 +913,10 @@
   "emailDownloadSized": "Скачать ({size})",
   "emailDownloadFailed": "Не удалось скачать это письмо",
   "settingsAutoDownload": "Автоматическая загрузка",
-  "settingsAutoDownloadDescription": "Письма большего размера ждут, пока вы их скачаете. Письма от заблокированных отправителей никогда не загружаются автоматически.",
+  "settingsAutoDownloadDescription": "Письма сверх лимита ждут, пока вы их скачаете. От заблокированных отправителей загружаются только небольшие письма.",
   "settingsAutoDownloadAccepted": "Принятые отправители",
-  "settingsAutoDownloadOthers": "Другие отправители",
-  "settingsAutoDownloadNever": "Никогда",
+  "settingsAutoDownloadOthers": "Отправители в Запросах",
+  "settingsAutoDownloadSmallOnly": "Только небольшие письма",
   "settingsAutoDownloadAlways": "Всегда",
   "settingsAutoDownloadUpTo": "До {size}"
 }

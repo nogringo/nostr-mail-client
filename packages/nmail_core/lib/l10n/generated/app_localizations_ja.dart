@@ -2534,16 +2534,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'これより大きいメールは、ダウンロードするまで待機します。ブロックした差出人のメールが自動でダウンロードされることはありません。';
+      '上限を超えるメールは、ダウンロードするまで待機します。ブロックした差出人のメールは、小さいものだけがダウンロードされます。';
 
   @override
   String get settingsAutoDownloadAccepted => '承認済みの差出人';
 
   @override
-  String get settingsAutoDownloadOthers => 'その他の差出人';
+  String get settingsAutoDownloadOthers => 'リクエストの差出人';
 
   @override
-  String get settingsAutoDownloadNever => 'しない';
+  String get settingsAutoDownloadSmallOnly => '小さいメールのみ';
 
   @override
   String get settingsAutoDownloadAlways => '常に';

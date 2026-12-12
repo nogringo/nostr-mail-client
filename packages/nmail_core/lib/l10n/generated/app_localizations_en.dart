@@ -2703,16 +2703,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Larger emails wait until you download them. Emails from blocked senders are never downloaded automatically.';
+      'Emails over the limit wait until you download them. From blocked senders, only small emails are downloaded.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Accepted senders';
 
   @override
-  String get settingsAutoDownloadOthers => 'Other senders';
+  String get settingsAutoDownloadOthers => 'Senders in Requests';
 
   @override
-  String get settingsAutoDownloadNever => 'Never';
+  String get settingsAutoDownloadSmallOnly => 'Small emails only';
 
   @override
   String get settingsAutoDownloadAlways => 'Always';

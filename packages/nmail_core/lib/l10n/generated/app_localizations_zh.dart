@@ -2511,16 +2511,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      '更大的邮件会等您手动下载。已屏蔽发件人的邮件永远不会自动下载。';
+      '超出上限的邮件会等您手动下载。对于已屏蔽的发件人，只下载小邮件。';
 
   @override
   String get settingsAutoDownloadAccepted => '已接受的发件人';
 
   @override
-  String get settingsAutoDownloadOthers => '其他发件人';
+  String get settingsAutoDownloadOthers => '请求中的发件人';
 
   @override
-  String get settingsAutoDownloadNever => '从不';
+  String get settingsAutoDownloadSmallOnly => '仅限小邮件';
 
   @override
   String get settingsAutoDownloadAlways => '始终';

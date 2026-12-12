@@ -913,10 +913,10 @@
   "emailDownloadSized": "Télécharger ({size})",
   "emailDownloadFailed": "Impossible de télécharger cet e-mail",
   "settingsAutoDownload": "Téléchargement automatique",
-  "settingsAutoDownloadDescription": "Les e-mails plus lourds attendent que vous les téléchargiez. Ceux des expéditeurs bloqués ne sont jamais téléchargés automatiquement.",
+  "settingsAutoDownloadDescription": "Les e-mails au-delà de la limite attendent que vous les téléchargiez. Pour les expéditeurs bloqués, seuls les petits e-mails sont téléchargés.",
   "settingsAutoDownloadAccepted": "Expéditeurs acceptés",
-  "settingsAutoDownloadOthers": "Autres expéditeurs",
-  "settingsAutoDownloadNever": "Jamais",
+  "settingsAutoDownloadOthers": "Expéditeurs à approuver",
+  "settingsAutoDownloadSmallOnly": "Petits e-mails seulement",
   "settingsAutoDownloadAlways": "Toujours",
   "settingsAutoDownloadUpTo": "Jusqu'à {size}"
 }

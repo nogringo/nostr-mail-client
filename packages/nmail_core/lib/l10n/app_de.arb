@@ -913,10 +913,10 @@
   "emailDownloadSized": "Herunterladen ({size})",
   "emailDownloadFailed": "Diese E-Mail konnte nicht heruntergeladen werden",
   "settingsAutoDownload": "Automatischer Download",
-  "settingsAutoDownloadDescription": "Größere E-Mails warten, bis du sie herunterlädst. E-Mails von blockierten Absendern werden nie automatisch heruntergeladen.",
+  "settingsAutoDownloadDescription": "E-Mails über dem Limit warten, bis du sie herunterlädst. Von blockierten Absendern werden nur kleine E-Mails heruntergeladen.",
   "settingsAutoDownloadAccepted": "Akzeptierte Absender",
-  "settingsAutoDownloadOthers": "Andere Absender",
-  "settingsAutoDownloadNever": "Nie",
+  "settingsAutoDownloadOthers": "Absender in Anfragen",
+  "settingsAutoDownloadSmallOnly": "Nur kleine E-Mails",
   "settingsAutoDownloadAlways": "Immer",
   "settingsAutoDownloadUpTo": "Bis {size}"
 }

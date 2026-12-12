@@ -913,10 +913,10 @@
   "emailDownloadSized": "ダウンロード ({size})",
   "emailDownloadFailed": "このメールをダウンロードできませんでした",
   "settingsAutoDownload": "自動ダウンロード",
-  "settingsAutoDownloadDescription": "これより大きいメールは、ダウンロードするまで待機します。ブロックした差出人のメールが自動でダウンロードされることはありません。",
+  "settingsAutoDownloadDescription": "上限を超えるメールは、ダウンロードするまで待機します。ブロックした差出人のメールは、小さいものだけがダウンロードされます。",
   "settingsAutoDownloadAccepted": "承認済みの差出人",
-  "settingsAutoDownloadOthers": "その他の差出人",
-  "settingsAutoDownloadNever": "しない",
+  "settingsAutoDownloadOthers": "リクエストの差出人",
+  "settingsAutoDownloadSmallOnly": "小さいメールのみ",
   "settingsAutoDownloadAlways": "常に",
   "settingsAutoDownloadUpTo": "{size} まで"
 }

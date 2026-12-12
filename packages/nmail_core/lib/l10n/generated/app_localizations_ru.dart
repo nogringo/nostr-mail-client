@@ -2755,16 +2755,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Письма большего размера ждут, пока вы их скачаете. Письма от заблокированных отправителей никогда не загружаются автоматически.';
+      'Письма сверх лимита ждут, пока вы их скачаете. От заблокированных отправителей загружаются только небольшие письма.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Принятые отправители';
 
   @override
-  String get settingsAutoDownloadOthers => 'Другие отправители';
+  String get settingsAutoDownloadOthers => 'Отправители в Запросах';
 
   @override
-  String get settingsAutoDownloadNever => 'Никогда';
+  String get settingsAutoDownloadSmallOnly => 'Только небольшие письма';
 
   @override
   String get settingsAutoDownloadAlways => 'Всегда';

@@ -2719,16 +2719,16 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Suuremmat sähköpostit odottavat, kunnes lataat ne. Estettyjen lähettäjien sähköposteja ei koskaan ladata automaattisesti.';
+      'Rajan ylittävät sähköpostit odottavat, kunnes lataat ne. Estetyiltä lähettäjiltä ladataan vain pienet sähköpostit.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Hyväksytyt lähettäjät';
 
   @override
-  String get settingsAutoDownloadOthers => 'Muut lähettäjät';
+  String get settingsAutoDownloadOthers => 'Pyynnöt-kansion lähettäjät';
 
   @override
-  String get settingsAutoDownloadNever => 'Ei koskaan';
+  String get settingsAutoDownloadSmallOnly => 'Vain pienet sähköpostit';
 
   @override
   String get settingsAutoDownloadAlways => 'Aina';

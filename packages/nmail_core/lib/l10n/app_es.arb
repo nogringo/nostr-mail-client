@@ -913,10 +913,10 @@
   "emailDownloadSized": "Descargar ({size})",
   "emailDownloadFailed": "No se pudo descargar este correo",
   "settingsAutoDownload": "Descarga automática",
-  "settingsAutoDownloadDescription": "Los correos más grandes esperan a que los descargues. Los correos de remitentes bloqueados nunca se descargan automáticamente.",
+  "settingsAutoDownloadDescription": "Los correos que superan el límite esperan a que los descargues. De los remitentes bloqueados solo se descargan los correos pequeños.",
   "settingsAutoDownloadAccepted": "Remitentes aceptados",
-  "settingsAutoDownloadOthers": "Otros remitentes",
-  "settingsAutoDownloadNever": "Nunca",
+  "settingsAutoDownloadOthers": "Remitentes en Solicitudes",
+  "settingsAutoDownloadSmallOnly": "Solo correos pequeños",
   "settingsAutoDownloadAlways": "Siempre",
   "settingsAutoDownloadUpTo": "Hasta {size}"
 }

@@ -2741,16 +2741,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Os emails maiores aguardam até os transferir. Os emails de remetentes bloqueados nunca são transferidos automaticamente.';
+      'Os emails acima do limite aguardam até os transferir. Dos remetentes bloqueados, só são transferidos os emails pequenos.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Remetentes aceites';
 
   @override
-  String get settingsAutoDownloadOthers => 'Outros remetentes';
+  String get settingsAutoDownloadOthers => 'Remetentes em Pedidos';
 
   @override
-  String get settingsAutoDownloadNever => 'Nunca';
+  String get settingsAutoDownloadSmallOnly => 'Apenas emails pequenos';
 
   @override
   String get settingsAutoDownloadAlways => 'Sempre';
@@ -5496,16 +5496,16 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'E-mails maiores aguardam até você baixá-los. E-mails de remetentes bloqueados nunca são baixados automaticamente.';
+      'E-mails acima do limite aguardam até você baixá-los. De remetentes bloqueados, só e-mails pequenos são baixados.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Remetentes aceitos';
 
   @override
-  String get settingsAutoDownloadOthers => 'Outros remetentes';
+  String get settingsAutoDownloadOthers => 'Remetentes em Solicitações';
 
   @override
-  String get settingsAutoDownloadNever => 'Nunca';
+  String get settingsAutoDownloadSmallOnly => 'Apenas e-mails pequenos';
 
   @override
   String get settingsAutoDownloadAlways => 'Sempre';

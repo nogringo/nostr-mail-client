@@ -39,6 +39,7 @@ class SettingsController {
   static const _downloadLimitAllowedKey = 'download_limit_allowed';
   static const _downloadLimitUnknownKey = 'download_limit_unknown';
   static const _noDownloadLimit = -1;
+  static const defaultDownloadLimitAllowed = 100 * 1024 * 1024;
   static const defaultDownloadLimitUnknown = 1024 * 1024;
 
   final alwaysLoadImages = ValueNotifier(false);
@@ -48,7 +49,7 @@ class SettingsController {
   /// Bytes of an email's Blossom body downloaded on its own on this device,
   /// from accepted senders and from senders with no verdict. Null for any
   /// size.
-  final downloadLimitAllowed = ValueNotifier<int?>(null);
+  final downloadLimitAllowed = ValueNotifier<int?>(defaultDownloadLimitAllowed);
   final downloadLimitUnknown = ValueNotifier<int?>(defaultDownloadLimitUnknown);
   final notificationsEnabled = ValueNotifier(false);
 
@@ -252,7 +253,7 @@ class SettingsController {
     return _downloadLimits(
       allowed: decode(
         await storage.getSetting<int>(_downloadLimitAllowedKey),
-        null,
+        defaultDownloadLimitAllowed,
       ),
       unknown: decode(
         await storage.getSetting<int>(_downloadLimitUnknownKey),
@@ -611,7 +612,7 @@ class SettingsController {
     // Reset in-memory state
     alwaysLoadImages.value = false;
     dohServer.value = defaultDohServer;
-    downloadLimitAllowed.value = null;
+    downloadLimitAllowed.value = defaultDownloadLimitAllowed;
     downloadLimitUnknown.value = defaultDownloadLimitUnknown;
     _applyDownloadLimits();
     notificationsEnabled.value = false;

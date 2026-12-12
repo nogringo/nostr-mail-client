@@ -913,10 +913,10 @@
   "emailDownloadSized": "下载 ({size})",
   "emailDownloadFailed": "无法下载这封邮件",
   "settingsAutoDownload": "自动下载",
-  "settingsAutoDownloadDescription": "更大的邮件会等您手动下载。已屏蔽发件人的邮件永远不会自动下载。",
+  "settingsAutoDownloadDescription": "超出上限的邮件会等您手动下载。对于已屏蔽的发件人，只下载小邮件。",
   "settingsAutoDownloadAccepted": "已接受的发件人",
-  "settingsAutoDownloadOthers": "其他发件人",
-  "settingsAutoDownloadNever": "从不",
+  "settingsAutoDownloadOthers": "请求中的发件人",
+  "settingsAutoDownloadSmallOnly": "仅限小邮件",
   "settingsAutoDownloadAlways": "始终",
   "settingsAutoDownloadUpTo": "最多 {size}"
 }

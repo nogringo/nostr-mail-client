@@ -2747,16 +2747,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Les e-mails plus lourds attendent que vous les téléchargiez. Ceux des expéditeurs bloqués ne sont jamais téléchargés automatiquement.';
+      'Les e-mails au-delà de la limite attendent que vous les téléchargiez. Pour les expéditeurs bloqués, seuls les petits e-mails sont téléchargés.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Expéditeurs acceptés';
 
   @override
-  String get settingsAutoDownloadOthers => 'Autres expéditeurs';
+  String get settingsAutoDownloadOthers => 'Expéditeurs à approuver';
 
   @override
-  String get settingsAutoDownloadNever => 'Jamais';
+  String get settingsAutoDownloadSmallOnly => 'Petits e-mails seulement';
 
   @override
   String get settingsAutoDownloadAlways => 'Toujours';

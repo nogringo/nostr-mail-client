@@ -2727,16 +2727,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Los correos más grandes esperan a que los descargues. Los correos de remitentes bloqueados nunca se descargan automáticamente.';
+      'Los correos que superan el límite esperan a que los descargues. De los remitentes bloqueados solo se descargan los correos pequeños.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Remitentes aceptados';
 
   @override
-  String get settingsAutoDownloadOthers => 'Otros remitentes';
+  String get settingsAutoDownloadOthers => 'Remitentes en Solicitudes';
 
   @override
-  String get settingsAutoDownloadNever => 'Nunca';
+  String get settingsAutoDownloadSmallOnly => 'Solo correos pequeños';
 
   @override
   String get settingsAutoDownloadAlways => 'Siempre';

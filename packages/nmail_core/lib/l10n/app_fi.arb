@@ -918,10 +918,10 @@
   "emailDownloadSized": "Lataa ({size})",
   "emailDownloadFailed": "Sähköpostin lataaminen epäonnistui",
   "settingsAutoDownload": "Automaattinen lataus",
-  "settingsAutoDownloadDescription": "Suuremmat sähköpostit odottavat, kunnes lataat ne. Estettyjen lähettäjien sähköposteja ei koskaan ladata automaattisesti.",
+  "settingsAutoDownloadDescription": "Rajan ylittävät sähköpostit odottavat, kunnes lataat ne. Estetyiltä lähettäjiltä ladataan vain pienet sähköpostit.",
   "settingsAutoDownloadAccepted": "Hyväksytyt lähettäjät",
-  "settingsAutoDownloadOthers": "Muut lähettäjät",
-  "settingsAutoDownloadNever": "Ei koskaan",
+  "settingsAutoDownloadOthers": "Pyynnöt-kansion lähettäjät",
+  "settingsAutoDownloadSmallOnly": "Vain pienet sähköpostit",
   "settingsAutoDownloadAlways": "Aina",
   "settingsAutoDownloadUpTo": "Enintään {size}"
 }

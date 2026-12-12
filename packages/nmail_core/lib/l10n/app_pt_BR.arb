@@ -917,10 +917,10 @@
   "emailDownloadSized": "Baixar ({size})",
   "emailDownloadFailed": "Não foi possível baixar este e-mail",
   "settingsAutoDownload": "Download automático",
-  "settingsAutoDownloadDescription": "E-mails maiores aguardam até você baixá-los. E-mails de remetentes bloqueados nunca são baixados automaticamente.",
+  "settingsAutoDownloadDescription": "E-mails acima do limite aguardam até você baixá-los. De remetentes bloqueados, só e-mails pequenos são baixados.",
   "settingsAutoDownloadAccepted": "Remetentes aceitos",
-  "settingsAutoDownloadOthers": "Outros remetentes",
-  "settingsAutoDownloadNever": "Nunca",
+  "settingsAutoDownloadOthers": "Remetentes em Solicitações",
+  "settingsAutoDownloadSmallOnly": "Apenas e-mails pequenos",
   "settingsAutoDownloadAlways": "Sempre",
   "settingsAutoDownloadUpTo": "Até {size}"
 }

@@ -2741,16 +2741,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Le email più grandi restano in attesa finché non le scarichi. Le email dei mittenti bloccati non vengono mai scaricate automaticamente.';
+      'Le email oltre il limite restano in attesa finché non le scarichi. Dai mittenti bloccati vengono scaricate solo le email piccole.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Mittenti accettati';
 
   @override
-  String get settingsAutoDownloadOthers => 'Altri mittenti';
+  String get settingsAutoDownloadOthers => 'Mittenti in Richieste';
 
   @override
-  String get settingsAutoDownloadNever => 'Mai';
+  String get settingsAutoDownloadSmallOnly => 'Solo email piccole';
 
   @override
   String get settingsAutoDownloadAlways => 'Sempre';

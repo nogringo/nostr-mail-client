@@ -4615,7 +4615,7 @@ abstract class AppLocalizations {
   /// Description under the automatic download section header
   ///
   /// In en, this message translates to:
-  /// **'Larger emails wait until you download them. Emails from blocked senders are never downloaded automatically.'**
+  /// **'Emails over the limit wait until you download them. From blocked senders, only small emails are downloaded.'**
   String get settingsAutoDownloadDescription;
 
   /// Settings tile title: automatic download limit for senders the user accepted
@@ -4624,17 +4624,17 @@ abstract class AppLocalizations {
   /// **'Accepted senders'**
   String get settingsAutoDownloadAccepted;
 
-  /// Settings tile title: automatic download limit for senders the user has not accepted yet (requests)
+  /// Settings tile title: automatic download limit for senders the user has neither accepted nor blocked, whose emails land in Requests. Name the folder as folderRequests does
   ///
   /// In en, this message translates to:
-  /// **'Other senders'**
+  /// **'Senders in Requests'**
   String get settingsAutoDownloadOthers;
 
-  /// Automatic download limit choice: emails stored on Blossom are never downloaded automatically
+  /// Automatic download limit choice: only emails small enough to travel inside the Nostr event (under 32 KB) arrive; those stored on Blossom are never downloaded automatically
   ///
   /// In en, this message translates to:
-  /// **'Never'**
-  String get settingsAutoDownloadNever;
+  /// **'Small emails only'**
+  String get settingsAutoDownloadSmallOnly;
 
   /// Automatic download limit choice: emails are downloaded whatever their size
   ///
