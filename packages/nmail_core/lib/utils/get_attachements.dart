@@ -10,7 +10,8 @@ String formatFileSize(int bytes, AppLocalizations l) {
 }
 
 /// Formats [parts] and their sum in the unit the sum calls for, rounding the
-/// parts so they add up to the total as shown.
+/// parts so they add up to the total as shown. An empty part reads as a bare
+/// zero, a part too small to show as under a tenth of the unit.
 ({String total, List<String> parts}) formatFileSizes(
   List<int> parts,
   AppLocalizations l,
@@ -26,9 +27,16 @@ String formatFileSize(int bytes, AppLocalizations l) {
   for (final i in byRemainder.take(missing)) {
     rounded[i]++;
   }
+  String formatPart(int bytes, int steps) => switch ((bytes, steps)) {
+    (0, _) => unit.label('0'),
+    (_, 0) => l.fileSizeUnder(_formatSteps(1, unit, l)),
+    _ => _formatSteps(steps, unit, l),
+  };
   return (
     total: _formatSteps(total, unit, l),
-    parts: [for (final steps in rounded) _formatSteps(steps, unit, l)],
+    parts: [
+      for (var i = 0; i < parts.length; i++) formatPart(parts[i], rounded[i]),
+    ],
   );
 }
 

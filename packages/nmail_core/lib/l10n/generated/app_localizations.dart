@@ -2266,6 +2266,12 @@ abstract class AppLocalizations {
   /// **'{size} GB'**
   String fileSizeGigabytes(String size);
 
+  /// A size too small to show, under the smallest one that can be (e.g. '< 0.1 MB'). size is an already formatted size with its unit
+  ///
+  /// In en, this message translates to:
+  /// **'< {size}'**
+  String fileSizeUnder(String size);
+
   /// Button label to download every attachment of the current email
   ///
   /// In en, this message translates to:

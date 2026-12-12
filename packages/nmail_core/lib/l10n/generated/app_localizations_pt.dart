@@ -1297,6 +1297,11 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String fileSizeUnder(String size) {
+    return '< $size';
+  }
+
+  @override
   String get emailDownloadAll => 'Transferir todos';
 
   @override
@@ -4110,6 +4115,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String fileSizeGigabytes(String size) {
     return '$size GB';
+  }
+
+  @override
+  String fileSizeUnder(String size) {
+    return '< $size';
   }
 
   @override

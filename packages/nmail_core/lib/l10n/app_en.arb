@@ -866,6 +866,13 @@
       "size": { "type": "String" }
     }
   },
+  "fileSizeUnder": "< {size}",
+  "@fileSizeUnder": {
+    "description": "A size too small to show, under the smallest one that can be (e.g. '< 0.1 MB'). size is an already formatted size with its unit",
+    "placeholders": {
+      "size": { "type": "String" }
+    }
+  },
   "emailDownloadAll": "Download all",
   "@emailDownloadAll": { "description": "Button label to download every attachment of the current email" },
   "emailDeliverySending": "Sending",

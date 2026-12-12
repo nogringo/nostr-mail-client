@@ -475,6 +475,7 @@
   "fileSizeKilobytes": "{size} KB",
   "fileSizeMegabytes": "{size} MB",
   "fileSizeGigabytes": "{size} GB",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "全部下载",
   "emailDeliverySending": "正在发送",
   "emailDeliveryWaitingForNetwork": "等待网络连接",

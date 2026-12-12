@@ -1301,6 +1301,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String fileSizeUnder(String size) {
+    return '< $size';
+  }
+
+  @override
   String get emailDownloadAll => 'Tout télécharger';
 
   @override

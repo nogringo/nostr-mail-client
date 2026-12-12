@@ -36,8 +36,16 @@ void main() {
       final l = lookupAppLocalizations(const Locale('fr'));
       final sizes = formatFileSizes([0, 300 * 1024, 2 * 1024 * 1024], l);
       expect(sizes.total, '2,3 Mo');
-      expect(sizes.parts, ['0,0 Mo', '0,3 Mo', '2,0 Mo']);
-      expect(formatFileSizes([100, 200], l).parts, ['100 o', '200 o']);
+      expect(sizes.parts, ['0 Mo', '0,3 Mo', '2,0 Mo']);
+      expect(formatFileSizes([0, 200], l).parts, ['0 o', '200 o']);
+    });
+
+    test('formatFileSizes shows a part too small to round up as under a '
+        'tenth', () {
+      final l = lookupAppLocalizations(const Locale('fr'));
+      final sizes = formatFileSizes([40 * 1024, 2 * 1024 * 1024], l);
+      expect(sizes.total, '2,0 Mo');
+      expect(sizes.parts, ['< 0,1 Mo', '2,0 Mo']);
     });
 
     test(

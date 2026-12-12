@@ -475,6 +475,7 @@
   "fileSizeKilobytes": "{size} КБ",
   "fileSizeMegabytes": "{size} МБ",
   "fileSizeGigabytes": "{size} ГБ",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "Скачать всё",
   "emailDeliverySending": "Отправляется",
   "emailDeliveryWaitingForNetwork": "Ожидание сети",

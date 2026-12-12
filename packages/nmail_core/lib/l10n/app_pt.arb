@@ -483,6 +483,7 @@
   "fileSizeKilobytes": "{size} KB",
   "fileSizeMegabytes": "{size} MB",
   "fileSizeGigabytes": "{size} GB",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "Transferir todos",
   "emailDeliverySending": "A enviar",
   "emailDeliveryWaitingForNetwork": "A aguardar ligação de rede",

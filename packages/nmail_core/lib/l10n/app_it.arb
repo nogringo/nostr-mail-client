@@ -475,6 +475,7 @@
   "fileSizeKilobytes": "{size} KB",
   "fileSizeMegabytes": "{size} MB",
   "fileSizeGigabytes": "{size} GB",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "Scarica tutto",
   "emailDeliverySending": "Invio in corso",
   "emailDeliveryWaitingForNetwork": "In attesa di rete",

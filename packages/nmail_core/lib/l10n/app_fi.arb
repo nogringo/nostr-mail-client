@@ -480,6 +480,7 @@
   "fileSizeKilobytes": "{size} kt",
   "fileSizeMegabytes": "{size} Mt",
   "fileSizeGigabytes": "{size} Gt",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "Lataa kaikki",
   "emailDeliverySending": "Lähetetään",
   "emailDeliveryWaitingForNetwork": "Odottaa verkkoyhteyttä",

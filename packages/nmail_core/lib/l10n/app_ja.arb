@@ -475,6 +475,7 @@
   "fileSizeKilobytes": "{size} KB",
   "fileSizeMegabytes": "{size} MB",
   "fileSizeGigabytes": "{size} GB",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "すべてダウンロード",
   "emailDeliverySending": "送信中",
   "emailDeliveryWaitingForNetwork": "ネットワーク接続待ち",

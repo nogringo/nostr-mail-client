@@ -475,6 +475,7 @@
   "fileSizeKilobytes": "{size} Ko",
   "fileSizeMegabytes": "{size} Mo",
   "fileSizeGigabytes": "{size} Go",
+  "fileSizeUnder": "< {size}",
   "emailDownloadAll": "Tout télécharger",
   "emailDeliverySending": "Envoi en cours",
   "emailDeliveryWaitingForNetwork": "En attente de réseau",

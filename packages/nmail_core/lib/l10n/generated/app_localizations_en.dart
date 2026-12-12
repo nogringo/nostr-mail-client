@@ -1276,6 +1276,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String fileSizeUnder(String size) {
+    return '< $size';
+  }
+
+  @override
   String get emailDownloadAll => 'Download all';
 
   @override
