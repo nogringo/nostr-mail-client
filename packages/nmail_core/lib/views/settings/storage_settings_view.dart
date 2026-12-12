@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nmail_core/app/routes/app_routes.dart';
 import 'package:nmail_core/controllers/storage_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/utils/extra_accent.dart';
 import 'package:nmail_core/utils/get_attachements.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
@@ -24,7 +25,7 @@ class StorageSettingsView extends StatelessWidget {
     final mailColor = colors.primary;
     final nostrEventsColor = colors.secondary;
     final largeEmailsColor = colors.tertiary;
-    final attachmentsColor = colors.outline;
+    final attachmentsColor = extraAccent(colors);
 
     return ControllerBuilder(
       create: StorageController.new,
