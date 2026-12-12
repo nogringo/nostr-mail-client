@@ -91,7 +91,7 @@ class StorageSettingsView extends StatelessWidget {
                           count: count,
                         ),
                         (index, count) => StorageUsageTile(
-                          icon: Icons.hub_outlined,
+                          icon: Icons.data_object_outlined,
                           color: nostrEventsColor,
                           title: l.storageNostrEvents,
                           subtitle: l.storageNostrEventsSubtitle,
