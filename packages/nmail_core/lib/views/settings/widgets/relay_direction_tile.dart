@@ -50,6 +50,7 @@ class RelayDirectionTile extends StatelessWidget {
             ReadWriteMarker.readOnly => l.relayReadDescription,
             ReadWriteMarker.writeOnly => l.relayWriteDescription,
           }),
+          trailing: isSelected ? const Icon(Icons.check) : null,
           onTap: isSelected ? null : onSelected,
         ),
       ),

@@ -4,8 +4,8 @@ import 'package:get_it/get_it.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/utils/segmented_list_shape.dart';
 
-/// One language choice. The picked row detaches from the group with its own
-/// full rounding, so the selection reads without relying on colour alone.
+/// One language choice. The check marks the picked row without relying on
+/// colour alone.
 class LanguageOptionTile extends StatelessWidget {
   const LanguageOptionTile({
     super.key,
@@ -54,6 +54,7 @@ class LanguageOptionTile extends StatelessWidget {
                   : null,
               minTileHeight: 56,
               title: Text(label),
+              trailing: isSelected ? const Icon(Icons.check) : null,
               onTap: () {
                 if (!isSelected) controller.setLocale(locale);
                 Navigator.pop(context);

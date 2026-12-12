@@ -5,8 +5,8 @@ import '../../../controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/segmented_list_shape.dart';
 
-/// One theme mode choice. The picked row detaches from the group with its own
-/// full rounding, so the selection reads without relying on colour alone.
+/// One theme mode choice. The check marks the picked row without relying on
+/// colour alone.
 class ThemeModeTile extends StatelessWidget {
   const ThemeModeTile({
     super.key,
@@ -57,6 +57,7 @@ class ThemeModeTile extends StatelessWidget {
                 ThemeMode.light => l.settingsThemeLight,
                 ThemeMode.dark => l.settingsThemeDark,
               }),
+              trailing: isSelected ? const Icon(Icons.check) : null,
               onTap: isSelected ? null : () => controller.setThemeMode(mode),
             ),
           );

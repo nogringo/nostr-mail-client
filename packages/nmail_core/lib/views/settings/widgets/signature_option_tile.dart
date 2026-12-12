@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:nmail_core/utils/segmented_list_shape.dart';
 
-/// One choice of the signature picker. The picked row detaches from the group
-/// with its own full rounding, as the language picker does.
+/// One choice of the signature picker. The check marks the picked row, as in
+/// the language picker.
 class SignatureOptionTile extends StatelessWidget {
   const SignatureOptionTile({
     super.key,
@@ -49,6 +49,7 @@ class SignatureOptionTile extends StatelessWidget {
               : null,
           minTileHeight: 56,
           title: Text(label, overflow: TextOverflow.ellipsis),
+          trailing: isSelected ? const Icon(Icons.check) : null,
           onTap: () => Navigator.pop(context, (id: id)),
         ),
       ),

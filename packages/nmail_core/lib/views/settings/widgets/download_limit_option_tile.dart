@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:nmail_core/utils/segmented_list_shape.dart';
 
-/// One limit choice. The picked row detaches from the group with its own
-/// full rounding, so the selection reads without relying on colour alone.
+/// One limit choice. The check marks the picked row without relying on colour
+/// alone.
 class DownloadLimitOptionTile extends StatelessWidget {
   const DownloadLimitOptionTile({
     super.key,
@@ -49,6 +49,7 @@ class DownloadLimitOptionTile extends StatelessWidget {
               ),
               minTileHeight: 56,
               title: Text(label),
+              trailing: isSelected ? const Icon(Icons.check) : null,
               onTap: () {
                 if (!isSelected) onSelected(bytes);
                 Navigator.pop(context);
