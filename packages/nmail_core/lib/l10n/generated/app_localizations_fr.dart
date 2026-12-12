@@ -712,6 +712,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get blossomEmpty => 'Aucun serveur Blossom configuré';
 
   @override
+  String get blossomInboxSectionTitle => 'Serveurs de réception';
+
+  @override
+  String get blossomInboxDescription =>
+      'Serveurs qui reçoivent les gros e-mails qu\'on vous envoie.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Aucun serveur de réception, les expéditeurs utilisent votre hébergement de fichiers';
+
+  @override
   String get connectivitySectionTitle => 'Connexion en temps réel';
 
   @override

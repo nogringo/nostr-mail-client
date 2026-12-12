@@ -1372,6 +1372,24 @@ abstract class AppLocalizations {
   /// **'No Blossom servers configured'**
   String get blossomEmpty;
 
+  /// Section header for Blossom inbox servers (kind 11708), where others send the account large emails
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox Servers'**
+  String get blossomInboxSectionTitle;
+
+  /// One-line explanation under the inbox servers section header
+  ///
+  /// In en, this message translates to:
+  /// **'Servers that receive the large emails sent to you.'**
+  String get blossomInboxDescription;
+
+  /// Empty-state message of the inbox servers section: senders then upload to the file hosting servers
+  ///
+  /// In en, this message translates to:
+  /// **'No inbox servers, senders use your file hosting'**
+  String get blossomInboxEmpty;
+
   /// Section header for the live relay connectivity status block
   ///
   /// In en, this message translates to:

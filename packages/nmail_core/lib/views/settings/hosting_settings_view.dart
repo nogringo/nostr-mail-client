@@ -36,6 +36,7 @@ class HostingSettingsView extends StatelessWidget {
                 DmRelaysSection(),
                 PrivateRelaysSection(),
                 BlossomServersSection(),
+                BlossomServersSection.inbox(),
                 BridgesSection(),
                 RelayConnectivitySection(),
                 SyncStatusSection(),

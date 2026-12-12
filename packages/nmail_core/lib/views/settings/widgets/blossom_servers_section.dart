@@ -15,7 +15,12 @@ import 'reorderable_settings_group.dart';
 import 'settings_section_header.dart';
 
 class BlossomServersSection extends StatelessWidget {
-  const BlossomServersSection({super.key});
+  const BlossomServersSection({super.key}) : inbox = false;
+
+  /// The inbox servers (kind 11708), where others send the account blobs.
+  const BlossomServersSection.inbox({super.key}) : inbox = true;
+
+  final bool inbox;
 
   Future<void> _addServer(
     BuildContext context,
@@ -105,7 +110,9 @@ class BlossomServersSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
 
-    final controller = GetIt.I<BlossomServersController>();
+    final controller = inbox
+        ? GetIt.I<BlossomInboxServersController>()
+        : GetIt.I<BlossomServersController>();
 
     return ListenableBuilder(
       listenable: controller,
@@ -116,8 +123,10 @@ class BlossomServersSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SettingsSectionHeader(
-              title: l.blossomSectionTitle,
-              description: l.blossomDescription,
+              title: inbox ? l.blossomInboxSectionTitle : l.blossomSectionTitle,
+              description: inbox
+                  ? l.blossomInboxDescription
+                  : l.blossomDescription,
             ),
             if (controller.isLoading)
               const HostingLoadingTile()
@@ -144,7 +153,7 @@ class BlossomServersSection extends StatelessWidget {
                   if (servers.isEmpty)
                     (index, count) => HostingEmptyTile(
                       icon: Icons.cloud_off_outlined,
-                      message: l.blossomEmpty,
+                      message: inbox ? l.blossomInboxEmpty : l.blossomEmpty,
                       index: index,
                       count: count,
                     ),
@@ -157,7 +166,9 @@ class BlossomServersSection extends StatelessWidget {
                 ],
               ),
               RecommendationChips(
-                recommendations: NostrConfig.recommendedBlossomServers,
+                recommendations: inbox
+                    ? NostrConfig.recommendedBlossomInboxServers
+                    : NostrConfig.recommendedBlossomServers,
                 isAlreadyAdded: servers.contains,
                 onAdd: controller.addServer,
                 formatLabel: formatBlossomUrl,

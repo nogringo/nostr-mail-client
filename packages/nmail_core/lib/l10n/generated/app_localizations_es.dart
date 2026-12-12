@@ -707,6 +707,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get blossomEmpty => 'No hay servidores Blossom configurados';
 
   @override
+  String get blossomInboxSectionTitle => 'Servidores de entrada';
+
+  @override
+  String get blossomInboxDescription =>
+      'Servidores que reciben los correos grandes que te envían.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'No hay servidores de entrada, los remitentes usan tu alojamiento de archivos';
+
+  @override
   String get connectivitySectionTitle => 'Conexión en tiempo real';
 
   @override

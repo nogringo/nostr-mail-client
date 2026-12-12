@@ -448,6 +448,12 @@
   "@blossomRemoveTooltip": { "description": "Tooltip on the X icon used to mark a Blossom server for deletion" },
   "blossomEmpty": "No Blossom servers configured",
   "@blossomEmpty": { "description": "Empty-state message shown when no Blossom servers are configured" },
+  "blossomInboxSectionTitle": "Inbox Servers",
+  "@blossomInboxSectionTitle": { "description": "Section header for Blossom inbox servers (kind 11708), where others send the account large emails" },
+  "blossomInboxDescription": "Servers that receive the large emails sent to you.",
+  "@blossomInboxDescription": { "description": "One-line explanation under the inbox servers section header" },
+  "blossomInboxEmpty": "No inbox servers, senders use your file hosting",
+  "@blossomInboxEmpty": { "description": "Empty-state message of the inbox servers section: senders then upload to the file hosting servers" },
 
   "connectivitySectionTitle": "Realtime Connection",
   "@connectivitySectionTitle": { "description": "Section header for the live relay connectivity status block" },

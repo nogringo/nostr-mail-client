@@ -682,6 +682,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get blossomEmpty => 'Blossom サーバーが設定されていません';
 
   @override
+  String get blossomInboxSectionTitle => '受信サーバー';
+
+  @override
+  String get blossomInboxDescription => 'あなた宛ての大きなメールを受け取るサーバーです。';
+
+  @override
+  String get blossomInboxEmpty => '受信サーバーがないため、送信者はあなたのファイルホスティングを使います';
+
+  @override
   String get connectivitySectionTitle => 'リアルタイム接続';
 
   @override

@@ -712,6 +712,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get blossomEmpty => 'Nenhum servidor Blossom configurado';
 
   @override
+  String get blossomInboxSectionTitle => 'Servidores de receção';
+
+  @override
+  String get blossomInboxDescription =>
+      'Servidores que recebem os emails grandes que lhe enviam.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Nenhum servidor de receção, os remetentes usam a sua hospedagem de ficheiros';
+
+  @override
   String get connectivitySectionTitle => 'Conexão em tempo real';
 
   @override
@@ -3531,6 +3542,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get blossomEmpty => 'Nenhum servidor Blossom configurado';
+
+  @override
+  String get blossomInboxSectionTitle => 'Servidores de recebimento';
+
+  @override
+  String get blossomInboxDescription =>
+      'Servidores que recebem os e-mails grandes enviados para você.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Nenhum servidor de recebimento, os remetentes usam sua hospedagem de arquivos';
 
   @override
   String get connectivitySectionTitle => 'Conexão em tempo real';

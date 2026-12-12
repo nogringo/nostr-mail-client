@@ -238,6 +238,9 @@
   "blossomAdd": "添加服务器",
   "blossomRemoveTooltip": "移除服务器",
   "blossomEmpty": "未配置 Blossom 服务器",
+  "blossomInboxSectionTitle": "收件服务器",
+  "blossomInboxDescription": "接收发给你的大邮件的服务器。",
+  "blossomInboxEmpty": "没有收件服务器，发件人会使用你的文件托管",
 
   "connectivitySectionTitle": "实时连接",
   "connectivityConnectedCount": "已连接 {total} 个中继中的 {connected} 个",

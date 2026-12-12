@@ -708,6 +708,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get blossomEmpty => 'Blossom-palvelimia ei asetettu';
 
   @override
+  String get blossomInboxSectionTitle => 'Vastaanottopalvelimet';
+
+  @override
+  String get blossomInboxDescription =>
+      'Palvelimet, jotka vastaanottavat sinulle lähetetyt suuret viestit.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Ei vastaanottopalvelimia, lähettäjät käyttävät tiedostojen ylläpitoasi';
+
+  @override
   String get connectivitySectionTitle => 'Reaaliaikainen yhteys';
 
   @override

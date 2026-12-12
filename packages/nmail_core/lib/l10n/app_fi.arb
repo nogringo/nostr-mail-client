@@ -238,6 +238,9 @@
   "blossomAdd": "Lisää palvelin",
   "blossomRemoveTooltip": "Poista palvelin",
   "blossomEmpty": "Blossom-palvelimia ei asetettu",
+  "blossomInboxSectionTitle": "Vastaanottopalvelimet",
+  "blossomInboxDescription": "Palvelimet, jotka vastaanottavat sinulle lähetetyt suuret viestit.",
+  "blossomInboxEmpty": "Ei vastaanottopalvelimia, lähettäjät käyttävät tiedostojen ylläpitoasi",
 
   "connectivitySectionTitle": "Reaaliaikainen yhteys",
   "connectivityConnectedCount": "{connected}/{total} palvelinta yhdistetty",

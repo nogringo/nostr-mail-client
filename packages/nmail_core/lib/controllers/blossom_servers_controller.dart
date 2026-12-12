@@ -10,6 +10,11 @@ class BlossomServersController extends ChangeNotifier {
     loadData();
   }
 
+  int get listKind => blossomServerListKind;
+
+  Future<List<String>> fetchServers() =>
+      GetIt.I<NostrMailService>().getBlossomServers();
+
   List<String>? originalServers;
   List<String>? servers;
   final Set<String> markedForDeletion = {};
@@ -24,8 +29,7 @@ class BlossomServersController extends ChangeNotifier {
   }
 
   Future<void> loadData() async {
-    final nostrMailService = GetIt.I<NostrMailService>();
-    final blossomServers = await nostrMailService.getBlossomServers();
+    final blossomServers = await fetchServers();
     if (_isDisposed) return;
 
     originalServers = List.from(blossomServers);
@@ -75,7 +79,7 @@ class BlossomServersController extends ChangeNotifier {
       final account = ndk.accounts.getLoggedAccount()!;
       final unsigned = Nip01Event(
         pubKey: account.pubkey,
-        kind: blossomServerListKind,
+        kind: listKind,
         tags: [
           for (final server in serversToSave) ['server', server],
         ],
@@ -108,4 +112,14 @@ class BlossomServersController extends ChangeNotifier {
     _isDisposed = true;
     super.dispose();
   }
+}
+
+/// The account's inbox servers (kind 11708), where others send it blobs.
+class BlossomInboxServersController extends BlossomServersController {
+  @override
+  int get listKind => blossomInboxServerListKind;
+
+  @override
+  Future<List<String>> fetchServers() =>
+      GetIt.I<NostrMailService>().getBlossomInboxServers();
 }

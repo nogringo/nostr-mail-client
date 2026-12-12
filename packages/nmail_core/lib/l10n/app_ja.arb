@@ -238,6 +238,9 @@
   "blossomAdd": "サーバーを追加",
   "blossomRemoveTooltip": "サーバーを削除",
   "blossomEmpty": "Blossom サーバーが設定されていません",
+  "blossomInboxSectionTitle": "受信サーバー",
+  "blossomInboxDescription": "あなた宛ての大きなメールを受け取るサーバーです。",
+  "blossomInboxEmpty": "受信サーバーがないため、送信者はあなたのファイルホスティングを使います",
 
   "connectivitySectionTitle": "リアルタイム接続",
   "connectivityConnectedCount": "{total} 件中 {connected} 件のリレーに接続中",

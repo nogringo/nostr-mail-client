@@ -20,6 +20,7 @@ Future<bool> confirmDiscardHostingChanges(BuildContext context) async {
   final dmRelays = GetIt.I<DmRelaysController>();
   final privateRelays = GetIt.I<PrivateRelaysController>();
   final blossomServers = GetIt.I<BlossomServersController>();
+  final blossomInboxServers = GetIt.I<BlossomInboxServersController>();
   final bridges = GetIt.I<BridgesController>();
 
   final discards = <VoidCallback>[
@@ -27,6 +28,7 @@ Future<bool> confirmDiscardHostingChanges(BuildContext context) async {
     if (dmRelays.hasChanges) dmRelays.discardChanges,
     if (privateRelays.hasChanges) privateRelays.discardChanges,
     if (blossomServers.hasChanges) blossomServers.discardChanges,
+    if (blossomInboxServers.hasChanges) blossomInboxServers.discardChanges,
     if (bridges.hasChanges) bridges.discardChanges,
   ];
   if (discards.isEmpty) return true;

@@ -485,6 +485,10 @@ class AppRouter {
         dispose: (controller) => controller.dispose(),
       )
       ..registerLazySingleton(
+        BlossomInboxServersController.new,
+        dispose: (controller) => controller.dispose(),
+      )
+      ..registerLazySingleton(
         BridgesController.new,
         dispose: (controller) => controller.dispose(),
       );
@@ -496,6 +500,7 @@ class AppRouter {
       ..unregister<DmRelaysController>()
       ..unregister<PrivateRelaysController>()
       ..unregister<BlossomServersController>()
+      ..unregister<BlossomInboxServersController>()
       ..unregister<BridgesController>();
   }
 

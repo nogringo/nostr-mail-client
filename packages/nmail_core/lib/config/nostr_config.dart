@@ -84,6 +84,10 @@ class NostrConfig {
     'https://blossom.primal.net',
   ];
 
+  static const recommendedBlossomInboxServers = [
+    'https://blossom-inbox.nmail.li',
+  ];
+
   static const recommendedBridges = ['uid.ovh'];
 
   /// Scheduler DVM that runs kind:5905 jobs to deliver scheduled emails.

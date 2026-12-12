@@ -238,6 +238,9 @@
   "blossomAdd": "Добавить сервер",
   "blossomRemoveTooltip": "Удалить сервер",
   "blossomEmpty": "Серверы Blossom не настроены",
+  "blossomInboxSectionTitle": "Серверы входящих",
+  "blossomInboxDescription": "Серверы, которые принимают отправленные вам большие письма.",
+  "blossomInboxEmpty": "Серверов входящих нет, отправители используют ваш хостинг файлов",
 
   "connectivitySectionTitle": "Подключение в реальном времени",
   "connectivityConnectedCount": "Подключено реле: {connected} из {total}",

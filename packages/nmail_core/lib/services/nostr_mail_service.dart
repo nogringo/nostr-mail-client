@@ -17,6 +17,9 @@ import 'package:nmail_core/services/storage_service.dart';
 const dmRelayListKind = 10050;
 const blossomServerListKind = 10063;
 
+/// Blossom servers where others send the account blobs (BUD: Inbox servers).
+const blossomInboxServerListKind = 11708;
+
 /// NIP-37 relays for private content, listed encrypted in the content.
 const privateRelayListKind = 10013;
 
@@ -223,6 +226,26 @@ class NostrMailService {
     );
 
     return servers ?? [];
+  }
+
+  /// Get the user's Blossom inbox server list (kind 11708) from local cache
+  Future<List<String>> getBlossomInboxServers() async {
+    final pubkey = _ndk.accounts.getPublicKey();
+    if (pubkey == null) return [];
+
+    final events = await _ndk.config.cache.loadEvents(
+      pubKeys: [pubkey],
+      kinds: [blossomInboxServerListKind],
+    );
+    if (events.isEmpty) return [];
+
+    final latestEvent = events.reduce(
+      (a, b) => a.createdAt > b.createdAt ? a : b,
+    );
+    return [
+      for (final tag in latestEvent.tags)
+        if (tag.length > 1 && tag[0] == 'server') tag[1],
+    ];
   }
 
   /// Get the user's NIP-65 relay list (kind 10002)

@@ -710,6 +710,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get blossomEmpty => 'Серверы Blossom не настроены';
 
   @override
+  String get blossomInboxSectionTitle => 'Серверы входящих';
+
+  @override
+  String get blossomInboxDescription =>
+      'Серверы, которые принимают отправленные вам большие письма.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Серверов входящих нет, отправители используют ваш хостинг файлов';
+
+  @override
   String get connectivitySectionTitle => 'Подключение в реальном времени';
 
   @override

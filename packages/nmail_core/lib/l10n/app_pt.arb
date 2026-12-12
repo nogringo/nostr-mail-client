@@ -229,6 +229,9 @@
   "blossomAdd": "Adicionar servidor",
   "blossomRemoveTooltip": "Remover servidor",
   "blossomEmpty": "Nenhum servidor Blossom configurado",
+  "blossomInboxSectionTitle": "Servidores de receção",
+  "blossomInboxDescription": "Servidores que recebem os emails grandes que lhe enviam.",
+  "blossomInboxEmpty": "Nenhum servidor de receção, os remetentes usam a sua hospedagem de ficheiros",
   "connectivitySectionTitle": "Conexão em tempo real",
   "connectivityConnectedCount": "{connected} de {total} relays ligados",
   "@connectivityConnectedCount": {

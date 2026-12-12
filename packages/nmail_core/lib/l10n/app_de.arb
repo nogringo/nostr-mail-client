@@ -238,6 +238,9 @@
   "blossomAdd": "Server hinzufügen",
   "blossomRemoveTooltip": "Server entfernen",
   "blossomEmpty": "Keine Blossom-Server konfiguriert",
+  "blossomInboxSectionTitle": "Posteingangs-Server",
+  "blossomInboxDescription": "Server, die große E-Mails an dich empfangen.",
+  "blossomInboxEmpty": "Keine Posteingangs-Server, Absender nutzen dein Datei-Hosting",
 
   "connectivitySectionTitle": "Echtzeit-Verbindung",
   "connectivityConnectedCount": "{connected} von {total} Relays verbunden",

@@ -675,6 +675,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get blossomEmpty => '未配置 Blossom 服务器';
 
   @override
+  String get blossomInboxSectionTitle => '收件服务器';
+
+  @override
+  String get blossomInboxDescription => '接收发给你的大邮件的服务器。';
+
+  @override
+  String get blossomInboxEmpty => '没有收件服务器，发件人会使用你的文件托管';
+
+  @override
   String get connectivitySectionTitle => '实时连接';
 
   @override

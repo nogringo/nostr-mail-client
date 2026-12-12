@@ -238,6 +238,9 @@
   "blossomAdd": "Aggiungi server",
   "blossomRemoveTooltip": "Rimuovi server",
   "blossomEmpty": "Nessun server Blossom configurato",
+  "blossomInboxSectionTitle": "Server in arrivo",
+  "blossomInboxDescription": "Server che ricevono le email grandi che ti vengono inviate.",
+  "blossomInboxEmpty": "Nessun server in arrivo, i mittenti usano il tuo hosting file",
 
   "connectivitySectionTitle": "Connessione in tempo reale",
   "connectivityConnectedCount": "{connected} di {total} relay connessi",

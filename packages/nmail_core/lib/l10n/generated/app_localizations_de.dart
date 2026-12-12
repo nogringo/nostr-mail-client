@@ -714,6 +714,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get blossomEmpty => 'Keine Blossom-Server konfiguriert';
 
   @override
+  String get blossomInboxSectionTitle => 'Posteingangs-Server';
+
+  @override
+  String get blossomInboxDescription =>
+      'Server, die große E-Mails an dich empfangen.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Keine Posteingangs-Server, Absender nutzen dein Datei-Hosting';
+
+  @override
   String get connectivitySectionTitle => 'Echtzeit-Verbindung';
 
   @override

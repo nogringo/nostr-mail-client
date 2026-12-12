@@ -22,6 +22,7 @@ class HostingSaveButton extends StatelessWidget {
     final dmRelays = GetIt.I<DmRelaysController>();
     final privateRelays = GetIt.I<PrivateRelaysController>();
     final blossomServers = GetIt.I<BlossomServersController>();
+    final blossomInboxServers = GetIt.I<BlossomInboxServersController>();
     final bridges = GetIt.I<BridgesController>();
 
     return ListenableBuilder(
@@ -30,6 +31,7 @@ class HostingSaveButton extends StatelessWidget {
         dmRelays,
         privateRelays,
         blossomServers,
+        blossomInboxServers,
         bridges,
       ]),
       builder: (context, _) {
@@ -38,6 +40,7 @@ class HostingSaveButton extends StatelessWidget {
           if (dmRelays.hasChanges) dmRelays.saveChanges,
           if (privateRelays.hasChanges) privateRelays.saveChanges,
           if (blossomServers.hasChanges) blossomServers.saveChanges,
+          if (blossomInboxServers.hasChanges) blossomInboxServers.saveChanges,
           if (bridges.hasChanges) bridges.saveChanges,
         ];
         final isSaving =
@@ -45,6 +48,7 @@ class HostingSaveButton extends StatelessWidget {
             dmRelays.isSaving ||
             privateRelays.isSaving ||
             blossomServers.isSaving ||
+            blossomInboxServers.isSaving ||
             bridges.isSaving;
         if (pending.isEmpty && !isSaving) return const SizedBox.shrink();
 

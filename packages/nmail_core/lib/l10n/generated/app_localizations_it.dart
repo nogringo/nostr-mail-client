@@ -711,6 +711,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get blossomEmpty => 'Nessun server Blossom configurato';
 
   @override
+  String get blossomInboxSectionTitle => 'Server in arrivo';
+
+  @override
+  String get blossomInboxDescription =>
+      'Server che ricevono le email grandi che ti vengono inviate.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'Nessun server in arrivo, i mittenti usano il tuo hosting file';
+
+  @override
   String get connectivitySectionTitle => 'Connessione in tempo reale';
 
   @override

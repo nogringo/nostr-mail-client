@@ -705,6 +705,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blossomEmpty => 'No Blossom servers configured';
 
   @override
+  String get blossomInboxSectionTitle => 'Inbox Servers';
+
+  @override
+  String get blossomInboxDescription =>
+      'Servers that receive the large emails sent to you.';
+
+  @override
+  String get blossomInboxEmpty =>
+      'No inbox servers, senders use your file hosting';
+
+  @override
   String get connectivitySectionTitle => 'Realtime Connection';
 
   @override
