@@ -26,9 +26,11 @@ class HeaderView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: SelectableText(
-            (email.subject?.isEmpty ?? true)
+            (email.subject?.isNotEmpty ?? false)
+                ? email.subject!
+                : email.isDownloaded
                 ? l.emailNoSubject
-                : email.subject!,
+                : l.emailNotDownloaded,
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
           ),
         ),

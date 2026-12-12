@@ -911,5 +911,17 @@
   "backupExportMail": "Vie viestit",
   "backupExportMailSaved": "Viestit viety: {path}",
   "backupExportMailMissing": "{count, plural, one{1 viestiä ei voitu sisällyttää: sen sisältö ei ole saatavilla} other{{count} viestiä ei voitu sisällyttää: niiden sisältö ei ole saatavilla}}",
-  "backupExportMailFailed": "Viestien vienti epäonnistui: {error}"
+  "backupExportMailFailed": "Viestien vienti epäonnistui: {error}",
+  "emailNotDownloaded": "Sähköpostia ei ladattu",
+  "emailNotDownloadedSized": "Sähköpostia ei ladattu ({size})",
+  "emailNotDownloadedDescription": "Tämä sähköposti ylittää lähettäjälleen asetetun automaattisen latauksen rajan.",
+  "emailDownloadSized": "Lataa ({size})",
+  "emailDownloadFailed": "Sähköpostin lataaminen epäonnistui",
+  "settingsAutoDownload": "Automaattinen lataus",
+  "settingsAutoDownloadDescription": "Suuremmat sähköpostit odottavat, kunnes lataat ne. Estettyjen lähettäjien sähköposteja ei koskaan ladata automaattisesti.",
+  "settingsAutoDownloadAccepted": "Hyväksytyt lähettäjät",
+  "settingsAutoDownloadOthers": "Muut lähettäjät",
+  "settingsAutoDownloadNever": "Ei koskaan",
+  "settingsAutoDownloadAlways": "Aina",
+  "settingsAutoDownloadUpTo": "Enintään {size}"
 }

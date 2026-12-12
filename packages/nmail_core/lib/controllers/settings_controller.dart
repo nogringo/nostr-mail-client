@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ndk/ndk.dart';
+import 'package:nostr_mail/nostr_mail.dart' show DownloadLimits;
 import 'package:system_theme/system_theme.dart';
 
 import '../app/routes/app_router.dart';
@@ -35,10 +36,20 @@ class SettingsController {
   static const localeKey = 'locale';
   static const _debugToolsUnlockedKey = 'debug_tools_unlocked';
   static const _screenSecurityKey = 'screen_security';
+  static const _downloadLimitAllowedKey = 'download_limit_allowed';
+  static const _downloadLimitUnknownKey = 'download_limit_unknown';
+  static const _noDownloadLimit = -1;
+  static const defaultDownloadLimitUnknown = 1024 * 1024;
 
   final alwaysLoadImages = ValueNotifier(false);
   final screenSecurity = ValueNotifier(false);
   final dohServer = ValueNotifier(defaultDohServer);
+
+  /// Bytes of an email's Blossom body downloaded on its own on this device,
+  /// from accepted senders and from senders with no verdict. Null for any
+  /// size.
+  final downloadLimitAllowed = ValueNotifier<int?>(null);
+  final downloadLimitUnknown = ValueNotifier<int?>(defaultDownloadLimitUnknown);
   final notificationsEnabled = ValueNotifier(false);
 
   /// Notification setting of every account on this device, keyed by pubkey.
@@ -100,6 +111,8 @@ class SettingsController {
       alwaysLoadImages,
       screenSecurity,
       dohServer,
+      downloadLimitAllowed,
+      downloadLimitUnknown,
       notificationsEnabled,
       notificationsByAccount,
       emailSignature,
@@ -156,6 +169,9 @@ class SettingsController {
     locale.value = _localeFromStorage(savedLocale);
     dohServer.value = (results[7] as String?) ?? defaultDohServer;
     debugToolsUnlocked.value = (results[8] as bool?) ?? false;
+    final limits = await storedDownloadLimits(_storageService);
+    downloadLimitAllowed.value = limits.allowed;
+    downloadLimitUnknown.value = limits.unknown;
 
     await _loadNotificationSettings();
 
@@ -223,6 +239,59 @@ class SettingsController {
   Future<void> setAlwaysLoadImages(bool value) async {
     alwaysLoadImages.value = value;
     await _storageService.saveSetting(_alwaysLoadImagesKey, value);
+  }
+
+  /// What [setDownloadLimitAllowed] and [setDownloadLimitUnknown] saved on
+  /// this device. Read before the mail client exists, which needs them from
+  /// its first sync.
+  static Future<DownloadLimits> storedDownloadLimits(
+    StorageService storage,
+  ) async {
+    int? decode(int? stored, int? orElse) =>
+        stored == null ? orElse : (stored == _noDownloadLimit ? null : stored);
+    return _downloadLimits(
+      allowed: decode(
+        await storage.getSetting<int>(_downloadLimitAllowedKey),
+        null,
+      ),
+      unknown: decode(
+        await storage.getSetting<int>(_downloadLimitUnknownKey),
+        defaultDownloadLimitUnknown,
+      ),
+    );
+  }
+
+  /// Blocked senders' bodies are never downloaded on their own.
+  static DownloadLimits _downloadLimits({int? allowed, int? unknown}) =>
+      DownloadLimits(allowed: allowed, unknown: unknown, blocked: 0);
+
+  Future<void> setDownloadLimitAllowed(int? bytes) =>
+      _setDownloadLimit(downloadLimitAllowed, _downloadLimitAllowedKey, bytes);
+
+  Future<void> setDownloadLimitUnknown(int? bytes) =>
+      _setDownloadLimit(downloadLimitUnknown, _downloadLimitUnknownKey, bytes);
+
+  Future<void> _setDownloadLimit(
+    ValueNotifier<int?> limit,
+    String key,
+    int? bytes,
+  ) async {
+    limit.value = bytes;
+    await _storageService.saveSetting(key, bytes ?? _noDownloadLimit);
+    _applyDownloadLimits();
+  }
+
+  /// A higher limit downloads the bodies it now lets through, which the
+  /// settings screen has no reason to wait for.
+  void _applyDownloadLimits() {
+    _nostrMailService.client
+        .setDownloadLimits(
+          _downloadLimits(
+            allowed: downloadLimitAllowed.value,
+            unknown: downloadLimitUnknown.value,
+          ),
+        )
+        .ignore();
   }
 
   Future<void> setScreenSecurity(bool value) async {
@@ -542,6 +611,9 @@ class SettingsController {
     // Reset in-memory state
     alwaysLoadImages.value = false;
     dohServer.value = defaultDohServer;
+    downloadLimitAllowed.value = null;
+    downloadLimitUnknown.value = defaultDownloadLimitUnknown;
+    _applyDownloadLimits();
     notificationsEnabled.value = false;
     notificationsByAccount.value = const {};
     emailSignature.value = null;

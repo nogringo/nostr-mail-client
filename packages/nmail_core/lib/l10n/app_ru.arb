@@ -906,5 +906,17 @@
   "backupExportMail": "Экспортировать письма",
   "backupExportMailSaved": "Письма экспортированы: {path}",
   "backupExportMailMissing": "{count, plural, one{Не удалось включить {count} письмо: его содержимое недоступно} few{Не удалось включить {count} письма: их содержимое недоступно} many{Не удалось включить {count} писем: их содержимое недоступно} other{Не удалось включить {count} письма: их содержимое недоступно}}",
-  "backupExportMailFailed": "Не удалось экспортировать письма: {error}"
+  "backupExportMailFailed": "Не удалось экспортировать письма: {error}",
+  "emailNotDownloaded": "Письмо не загружено",
+  "emailNotDownloadedSized": "Письмо не загружено ({size})",
+  "emailNotDownloadedDescription": "Это письмо превышает лимит автоматической загрузки для его отправителя.",
+  "emailDownloadSized": "Скачать ({size})",
+  "emailDownloadFailed": "Не удалось скачать это письмо",
+  "settingsAutoDownload": "Автоматическая загрузка",
+  "settingsAutoDownloadDescription": "Письма большего размера ждут, пока вы их скачаете. Письма от заблокированных отправителей никогда не загружаются автоматически.",
+  "settingsAutoDownloadAccepted": "Принятые отправители",
+  "settingsAutoDownloadOthers": "Другие отправители",
+  "settingsAutoDownloadNever": "Никогда",
+  "settingsAutoDownloadAlways": "Всегда",
+  "settingsAutoDownloadUpTo": "До {size}"
 }

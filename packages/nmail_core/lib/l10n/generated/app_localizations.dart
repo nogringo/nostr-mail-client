@@ -86,8 +86,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -95,9 +94,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -4578,6 +4575,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to export the emails: {error}'**
   String backupExportMailFailed(String error);
+
+  /// Shown in place of the subject of an email whose content was held back by the automatic download limit and whose subject is unknown, in the list, the email view and notifications
+  ///
+  /// In en, this message translates to:
+  /// **'Email not downloaded'**
+  String get emailNotDownloaded;
+
+  /// List preview of an email held back by the automatic download limit whose subject is known. size is already formatted, e.g. 4.2 MB
+  ///
+  /// In en, this message translates to:
+  /// **'Email not downloaded ({size})'**
+  String emailNotDownloadedSized(String size);
+
+  /// Explanation in the email view of an email whose content was not downloaded automatically
+  ///
+  /// In en, this message translates to:
+  /// **'This email is larger than the automatic download limit for its sender.'**
+  String get emailNotDownloadedDescription;
+
+  /// Button downloading the content of an email held back by the automatic download limit. size is already formatted, e.g. 4.2 MB
+  ///
+  /// In en, this message translates to:
+  /// **'Download ({size})'**
+  String emailDownloadSized(String size);
+
+  /// Error toast when the content of an email held back cannot be downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download this email'**
+  String get emailDownloadFailed;
+
+  /// Settings section header for the size limits under which emails are downloaded automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic download'**
+  String get settingsAutoDownload;
+
+  /// Description under the automatic download section header
+  ///
+  /// In en, this message translates to:
+  /// **'Larger emails wait until you download them. Emails from blocked senders are never downloaded automatically.'**
+  String get settingsAutoDownloadDescription;
+
+  /// Settings tile title: automatic download limit for senders the user accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted senders'**
+  String get settingsAutoDownloadAccepted;
+
+  /// Settings tile title: automatic download limit for senders the user has not accepted yet (requests)
+  ///
+  /// In en, this message translates to:
+  /// **'Other senders'**
+  String get settingsAutoDownloadOthers;
+
+  /// Automatic download limit choice: emails stored on Blossom are never downloaded automatically
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get settingsAutoDownloadNever;
+
+  /// Automatic download limit choice: emails are downloaded whatever their size
+  ///
+  /// In en, this message translates to:
+  /// **'Always'**
+  String get settingsAutoDownloadAlways;
+
+  /// Automatic download limit choice: emails are downloaded up to this size. size is already formatted, e.g. 1 MB
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {size}'**
+  String settingsAutoDownloadUpTo(String size);
 }
 
 class _AppLocalizationsDelegate

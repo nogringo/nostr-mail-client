@@ -2729,4 +2729,48 @@ class AppLocalizationsRu extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return 'Не удалось экспортировать письма: $error';
   }
+
+  @override
+  String get emailNotDownloaded => 'Письмо не загружено';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return 'Письмо не загружено ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'Это письмо превышает лимит автоматической загрузки для его отправителя.';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'Скачать ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'Не удалось скачать это письмо';
+
+  @override
+  String get settingsAutoDownload => 'Автоматическая загрузка';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'Письма большего размера ждут, пока вы их скачаете. Письма от заблокированных отправителей никогда не загружаются автоматически.';
+
+  @override
+  String get settingsAutoDownloadAccepted => 'Принятые отправители';
+
+  @override
+  String get settingsAutoDownloadOthers => 'Другие отправители';
+
+  @override
+  String get settingsAutoDownloadNever => 'Никогда';
+
+  @override
+  String get settingsAutoDownloadAlways => 'Всегда';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return 'До $size';
+  }
 }

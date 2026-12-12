@@ -2486,4 +2486,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return '导出邮件失败：$error';
   }
+
+  @override
+  String get emailNotDownloaded => '邮件未下载';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return '邮件未下载 ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription => '这封邮件超过了为其发件人设置的自动下载上限。';
+
+  @override
+  String emailDownloadSized(String size) {
+    return '下载 ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => '无法下载这封邮件';
+
+  @override
+  String get settingsAutoDownload => '自动下载';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      '更大的邮件会等您手动下载。已屏蔽发件人的邮件永远不会自动下载。';
+
+  @override
+  String get settingsAutoDownloadAccepted => '已接受的发件人';
+
+  @override
+  String get settingsAutoDownloadOthers => '其他发件人';
+
+  @override
+  String get settingsAutoDownloadNever => '从不';
+
+  @override
+  String get settingsAutoDownloadAlways => '始终';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return '最多 $size';
+  }
 }

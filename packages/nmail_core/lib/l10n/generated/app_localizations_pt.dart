@@ -2715,6 +2715,50 @@ class AppLocalizationsPt extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return 'Falha ao exportar os emails: $error';
   }
+
+  @override
+  String get emailNotDownloaded => 'Email não transferido';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return 'Email não transferido ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'Este email excede o limite de transferência automática do respetivo remetente.';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'Transferir ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'Não foi possível transferir este email';
+
+  @override
+  String get settingsAutoDownload => 'Transferência automática';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'Os emails maiores aguardam até os transferir. Os emails de remetentes bloqueados nunca são transferidos automaticamente.';
+
+  @override
+  String get settingsAutoDownloadAccepted => 'Remetentes aceites';
+
+  @override
+  String get settingsAutoDownloadOthers => 'Outros remetentes';
+
+  @override
+  String get settingsAutoDownloadNever => 'Nunca';
+
+  @override
+  String get settingsAutoDownloadAlways => 'Sempre';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return 'Até $size';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5425,5 +5469,49 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String backupExportMailFailed(String error) {
     return 'Falha ao exportar os e-mails: $error';
+  }
+
+  @override
+  String get emailNotDownloaded => 'E-mail não baixado';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return 'E-mail não baixado ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'Este e-mail excede o limite de download automático do remetente.';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'Baixar ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'Não foi possível baixar este e-mail';
+
+  @override
+  String get settingsAutoDownload => 'Download automático';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'E-mails maiores aguardam até você baixá-los. E-mails de remetentes bloqueados nunca são baixados automaticamente.';
+
+  @override
+  String get settingsAutoDownloadAccepted => 'Remetentes aceitos';
+
+  @override
+  String get settingsAutoDownloadOthers => 'Outros remetentes';
+
+  @override
+  String get settingsAutoDownloadNever => 'Nunca';
+
+  @override
+  String get settingsAutoDownloadAlways => 'Sempre';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return 'Até $size';
   }
 }

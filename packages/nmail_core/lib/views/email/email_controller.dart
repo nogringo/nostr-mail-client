@@ -63,6 +63,7 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
   bool showRecipients = false;
   String? rawContent;
   bool isLoadingRawContent = false;
+  bool isDownloadingBody = false;
   EmailHtml? emailHtml;
 
   /// Null unless this account sent [email].
@@ -345,6 +346,32 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
       GetIt.I<InboxController>().markAsRead(loaded.id).then((_) {
         if (!_isDisposed) notifyListeners();
       });
+    }
+    await _loadSummary();
+  }
+
+  /// Fetches the body the size limits held back, whatever its size.
+  Future<void> downloadBody() async {
+    final id = email?.id;
+    if (id == null || isDownloadingBody) return;
+    final l = AppLocalizations.of(AppRouter.rootContext!);
+    isDownloadingBody = true;
+    notifyListeners();
+    try {
+      final downloaded = await GetIt.I<NostrMailService>().client.downloadEmail(
+        id,
+      );
+      if (_isDisposed) return;
+      email = downloaded;
+      _buildEmailHtml();
+    } catch (_) {
+      if (_isDisposed) return;
+      ToastHelper.error(AppRouter.rootContext!, l.emailDownloadFailed);
+    } finally {
+      if (!_isDisposed) {
+        isDownloadingBody = false;
+        notifyListeners();
+      }
     }
     await _loadSummary();
   }

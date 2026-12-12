@@ -906,5 +906,17 @@
   "backupExportMail": "Exportar correos",
   "backupExportMailSaved": "Correos exportados: {path}",
   "backupExportMailMissing": "{count, plural, one{No se pudo incluir 1 correo: su contenido no está disponible} other{No se pudieron incluir {count} correos: su contenido no está disponible}}",
-  "backupExportMailFailed": "Error al exportar los correos: {error}"
+  "backupExportMailFailed": "Error al exportar los correos: {error}",
+  "emailNotDownloaded": "Correo no descargado",
+  "emailNotDownloadedSized": "Correo no descargado ({size})",
+  "emailNotDownloadedDescription": "Este correo supera el límite de descarga automática de su remitente.",
+  "emailDownloadSized": "Descargar ({size})",
+  "emailDownloadFailed": "No se pudo descargar este correo",
+  "settingsAutoDownload": "Descarga automática",
+  "settingsAutoDownloadDescription": "Los correos más grandes esperan a que los descargues. Los correos de remitentes bloqueados nunca se descargan automáticamente.",
+  "settingsAutoDownloadAccepted": "Remitentes aceptados",
+  "settingsAutoDownloadOthers": "Otros remitentes",
+  "settingsAutoDownloadNever": "Nunca",
+  "settingsAutoDownloadAlways": "Siempre",
+  "settingsAutoDownloadUpTo": "Hasta {size}"
 }

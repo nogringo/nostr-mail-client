@@ -906,5 +906,17 @@
   "backupExportMail": "メールをエクスポート",
   "backupExportMailSaved": "メールをエクスポートしました: {path}",
   "backupExportMailMissing": "メール {count} 件を含められませんでした: 内容を取得できません",
-  "backupExportMailFailed": "メールのエクスポートに失敗しました: {error}"
+  "backupExportMailFailed": "メールのエクスポートに失敗しました: {error}",
+  "emailNotDownloaded": "未ダウンロードのメール",
+  "emailNotDownloadedSized": "未ダウンロードのメール ({size})",
+  "emailNotDownloadedDescription": "このメールは、差出人に設定された自動ダウンロードの上限を超えています。",
+  "emailDownloadSized": "ダウンロード ({size})",
+  "emailDownloadFailed": "このメールをダウンロードできませんでした",
+  "settingsAutoDownload": "自動ダウンロード",
+  "settingsAutoDownloadDescription": "これより大きいメールは、ダウンロードするまで待機します。ブロックした差出人のメールが自動でダウンロードされることはありません。",
+  "settingsAutoDownloadAccepted": "承認済みの差出人",
+  "settingsAutoDownloadOthers": "その他の差出人",
+  "settingsAutoDownloadNever": "しない",
+  "settingsAutoDownloadAlways": "常に",
+  "settingsAutoDownloadUpTo": "{size} まで"
 }

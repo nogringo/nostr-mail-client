@@ -11,6 +11,7 @@ import 'package:nostr_mail/nostr_mail.dart';
 import 'package:sync_engine_shim_for_ndk/sync_engine_shim_for_ndk.dart';
 
 import 'package:nmail_core/config/nostr_config.dart';
+import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/services/storage_service.dart';
 
 const dmRelayListKind = 10050;
@@ -67,6 +68,9 @@ class NostrMailService {
       blossomUploadQueue: GetIt.I<OfflineBlossomUpload>(),
       schedulerDvm: NostrConfig.schedulerDvm,
       defaultNip65Relays: NostrConfig.recommendedInboxOutboxRelays,
+      downloadLimits: await SettingsController.storedDownloadLimits(
+        _storageService,
+      ),
     );
     return this;
   }

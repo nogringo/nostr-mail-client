@@ -11,6 +11,7 @@ import 'widgets/delivery_banner.dart';
 import 'widgets/desktop_actions_bar.dart';
 import 'widgets/email_body_view.dart';
 import 'widgets/email_navigation_buttons.dart';
+import 'widgets/email_not_downloaded_view.dart';
 import 'widgets/header_view.dart';
 import 'widgets/mobile_actions_bar.dart';
 import 'widgets/sender_verdict_banner.dart';
@@ -113,7 +114,9 @@ class EmailView extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 16,
                                   ),
-                                  child: EmailBodyView(email: email),
+                                  child: email.isDownloaded
+                                      ? EmailBodyView(email: email)
+                                      : const EmailNotDownloadedView(),
                                 ),
                               ],
                             ),

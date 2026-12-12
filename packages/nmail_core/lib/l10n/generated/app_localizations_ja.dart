@@ -2508,4 +2508,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return 'メールのエクスポートに失敗しました: $error';
   }
+
+  @override
+  String get emailNotDownloaded => '未ダウンロードのメール';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return '未ダウンロードのメール ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'このメールは、差出人に設定された自動ダウンロードの上限を超えています。';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'ダウンロード ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'このメールをダウンロードできませんでした';
+
+  @override
+  String get settingsAutoDownload => '自動ダウンロード';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'これより大きいメールは、ダウンロードするまで待機します。ブロックした差出人のメールが自動でダウンロードされることはありません。';
+
+  @override
+  String get settingsAutoDownloadAccepted => '承認済みの差出人';
+
+  @override
+  String get settingsAutoDownloadOthers => 'その他の差出人';
+
+  @override
+  String get settingsAutoDownloadNever => 'しない';
+
+  @override
+  String get settingsAutoDownloadAlways => '常に';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return '$size まで';
+  }
 }

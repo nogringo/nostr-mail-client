@@ -2693,4 +2693,48 @@ class AppLocalizationsFi extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return 'Viestien vienti epäonnistui: $error';
   }
+
+  @override
+  String get emailNotDownloaded => 'Sähköpostia ei ladattu';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return 'Sähköpostia ei ladattu ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'Tämä sähköposti ylittää lähettäjälleen asetetun automaattisen latauksen rajan.';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'Lataa ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'Sähköpostin lataaminen epäonnistui';
+
+  @override
+  String get settingsAutoDownload => 'Automaattinen lataus';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'Suuremmat sähköpostit odottavat, kunnes lataat ne. Estettyjen lähettäjien sähköposteja ei koskaan ladata automaattisesti.';
+
+  @override
+  String get settingsAutoDownloadAccepted => 'Hyväksytyt lähettäjät';
+
+  @override
+  String get settingsAutoDownloadOthers => 'Muut lähettäjät';
+
+  @override
+  String get settingsAutoDownloadNever => 'Ei koskaan';
+
+  @override
+  String get settingsAutoDownloadAlways => 'Aina';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return 'Enintään $size';
+  }
 }

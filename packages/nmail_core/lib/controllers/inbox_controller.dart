@@ -9,10 +9,13 @@ import '../app/config/app_config.dart';
 import 'mailboxes_controller.dart';
 import 'settings_controller.dart';
 import 'package:nmail_core/app/routes/app_routes.dart';
+import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/models/mailbox.dart';
 import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/notification_service.dart';
+import 'package:nmail_core/utils/email_person_utils.dart';
 import 'package:nmail_core/utils/selection_range.dart';
+import 'package:nmail_core/utils/system_app_localizations.dart';
 
 class InboxController extends ChangeNotifier with WidgetsBindingObserver {
   InboxController() {
@@ -438,7 +441,12 @@ class InboxController extends ChangeNotifier with WidgetsBindingObserver {
     // waiting for silence would leave the list empty until the very end.
     // leading gives an immediate first paint, trailing the final state.
     _reloadSubscription =
-        MergeStream<Object>([client.onEmail, client.onLabel, client.onSender])
+        MergeStream<Object>([
+              client.onEmail,
+              client.onDownloaded,
+              client.onLabel,
+              client.onSender,
+            ])
             .throttleTime(
               AppConfig.watchReloadThrottle,
               leading: true,
@@ -476,19 +484,27 @@ class InboxController extends ChangeNotifier with WidgetsBindingObserver {
     if (generation != _accountGeneration) return;
 
     final from = email.sender;
-    final title = (from?.personalName?.trim().isNotEmpty ?? false)
-        ? from!.personalName!.trim()
-        : (from?.email ?? '');
+    final title = from == null
+        ? emailPersonName(EmailPerson.nostr(email.senderPubkey))
+        : (from.personalName?.trim().isNotEmpty ?? false)
+        ? from.personalName!.trim()
+        : from.email;
 
     _notifications.show(
       id: email.id.hashCode & 0x7fffffff,
       title: title,
-      body: email.subject?.trim() ?? '',
+      body: _notificationBody(email),
       payload: AppRoutes.emailPath(
         isRequest ? Mailbox.requests : Mailbox.inbox,
         email.id,
       ),
     );
+  }
+
+  String _notificationBody(Email email) {
+    final subject = email.subject?.trim() ?? '';
+    if (subject.isNotEmpty || email.isDownloaded) return subject;
+    return systemAppLocalizations().emailNotDownloaded;
   }
 
   Future<void> sync() async {

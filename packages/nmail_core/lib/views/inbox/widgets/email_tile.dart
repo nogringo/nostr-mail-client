@@ -18,6 +18,7 @@ import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/models/mailbox.dart';
 import 'package:nmail_core/utils/email_delivery_summary.dart';
 import 'package:nmail_core/utils/email_person_utils.dart';
+import 'package:nmail_core/utils/get_attachements.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/utils/run_sender_verdict.dart';
@@ -186,6 +187,22 @@ class EmailTile extends StatelessWidget {
     );
   }
 
+  String _subject(AppLocalizations l) {
+    if (email.subject.isNotEmpty) return email.subject;
+    return email.isDownloaded ? l.emailNoSubject : l.emailNotDownloaded;
+  }
+
+  /// A held-back email says so here when its subject took the title.
+  String _preview(AppLocalizations l) {
+    if (email.isDownloaded) return email.preview;
+    final size = email.blobSize;
+    final formatted = size == null ? null : formatFileSize(size, l);
+    if (email.subject.isEmpty) return formatted ?? '';
+    return formatted == null
+        ? l.emailNotDownloaded
+        : l.emailNotDownloadedSized(formatted);
+  }
+
   /// The row as one sentence, for screen readers. The visual tile spreads the
   /// same facts over an avatar, a dot, four text runs and a chip, none of
   /// which announce their role on their own.
@@ -199,8 +216,8 @@ class EmailTile extends StatelessWidget {
     return [
       if (isUnread) l.emailUnread,
       _displayName,
-      email.subject.isEmpty ? l.emailNoSubject : email.subject,
-      email.preview,
+      _subject(l),
+      _preview(l),
       formatDate(context, email.date),
       if (attachmentCount > 0) l.emailAttachmentCount(attachmentCount),
       if (delivery != null) ?emailDeliverySummary(l, delivery),
@@ -458,13 +475,13 @@ class EmailTile extends StatelessWidget {
         _MenuAction(
           Icons.reply_outlined,
           l.emailReply,
-          ofSelection ? null : onReply,
+          ofSelection || !email.isDownloaded ? null : onReply,
           startsGroup: true,
         ),
         _MenuAction(
           Icons.forward_outlined,
           l.emailForward,
-          ofSelection ? null : onForward,
+          ofSelection || !email.isDownloaded ? null : onForward,
         ),
         ?readToggle,
         moveToTrash,
@@ -484,12 +501,12 @@ class EmailTile extends StatelessWidget {
       _MenuAction(
         Icons.reply_outlined,
         l.emailReply,
-        ofSelection ? null : onReply,
+        ofSelection || !email.isDownloaded ? null : onReply,
       ),
       _MenuAction(
         Icons.forward_outlined,
         l.emailForward,
-        ofSelection ? null : onForward,
+        ofSelection || !email.isDownloaded ? null : onForward,
       ),
       if (mailbox.isArchive)
         _MenuAction(
@@ -544,7 +561,8 @@ class EmailTile extends StatelessWidget {
   ) {
     final l = AppLocalizations.of(context);
     final isUnread = this.isUnread;
-    final subject = email.subject.isEmpty ? l.emailNoSubject : email.subject;
+    final subject = _subject(l);
+    final preview = _preview(l);
     final attachments = email.attachmentRefs;
     final tagIds = _visibleTagIds;
 
@@ -622,7 +640,7 @@ class EmailTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (email.preview.isNotEmpty) ...[
+                      if (preview.isNotEmpty) ...[
                         const SizedBox(width: 8),
                         Text(
                           '—',
@@ -632,7 +650,7 @@ class EmailTile extends StatelessWidget {
                         Flexible(
                           flex: 3,
                           child: Text(
-                            email.preview,
+                            preview,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -674,8 +692,9 @@ class EmailTile extends StatelessWidget {
     final attachments = email.attachmentRefs;
     final controller = GetIt.I<InboxController>();
     final isSelectionMode = controller.hasSelection;
-    final subject = email.subject.isEmpty ? l.emailNoSubject : email.subject;
-    final hasPreview = email.preview.isNotEmpty;
+    final subject = _subject(l);
+    final preview = _preview(l);
+    final hasPreview = preview.isNotEmpty;
     final tagIds = _visibleTagIds;
     final hasDeliveryLine =
         delivery != null && emailDeliverySummary(l, delivery) != null;
@@ -750,7 +769,7 @@ class EmailTile extends StatelessWidget {
             if (hasPreview) ...[
               const SizedBox(height: 2),
               Text(
-                email.preview,
+                preview,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

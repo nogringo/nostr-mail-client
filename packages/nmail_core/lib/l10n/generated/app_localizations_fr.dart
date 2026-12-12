@@ -2721,4 +2721,48 @@ class AppLocalizationsFr extends AppLocalizations {
   String backupExportMailFailed(String error) {
     return 'Échec de l\'export des e-mails : $error';
   }
+
+  @override
+  String get emailNotDownloaded => 'E-mail non téléchargé';
+
+  @override
+  String emailNotDownloadedSized(String size) {
+    return 'E-mail non téléchargé ($size)';
+  }
+
+  @override
+  String get emailNotDownloadedDescription =>
+      'Cet e-mail dépasse la limite de téléchargement automatique fixée pour son expéditeur.';
+
+  @override
+  String emailDownloadSized(String size) {
+    return 'Télécharger ($size)';
+  }
+
+  @override
+  String get emailDownloadFailed => 'Impossible de télécharger cet e-mail';
+
+  @override
+  String get settingsAutoDownload => 'Téléchargement automatique';
+
+  @override
+  String get settingsAutoDownloadDescription =>
+      'Les e-mails plus lourds attendent que vous les téléchargiez. Ceux des expéditeurs bloqués ne sont jamais téléchargés automatiquement.';
+
+  @override
+  String get settingsAutoDownloadAccepted => 'Expéditeurs acceptés';
+
+  @override
+  String get settingsAutoDownloadOthers => 'Autres expéditeurs';
+
+  @override
+  String get settingsAutoDownloadNever => 'Jamais';
+
+  @override
+  String get settingsAutoDownloadAlways => 'Toujours';
+
+  @override
+  String settingsAutoDownloadUpTo(String size) {
+    return 'Jusqu\'à $size';
+  }
 }

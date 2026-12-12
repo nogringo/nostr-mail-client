@@ -44,6 +44,11 @@ EmailActions buildEmailActions(
   final canFile = !isInTrash && !isScreened && controller.summary != null;
   final canBlockSender = !isUnknown && !isScreened && !controller.isFromMe;
   final delivery = controller.delivery;
+  // Replies, forwards and the source are made of the body.
+  final hasBody =
+      controller.email?.isDownloaded ??
+      controller.summary?.isDownloaded ??
+      true;
 
   return EmailActions(
     primary: [
@@ -59,22 +64,24 @@ EmailActions buildEmailActions(
           label: l.emailActionUnarchive,
           onPressed: controller.unarchiveEmail,
         ),
-      EmailAction(
-        icon: Icons.reply,
-        label: l.emailActionReply,
-        onPressed: controller.replyEmail,
-      ),
-      if (controller.shouldShowReplyAll)
+      if (hasBody) ...[
         EmailAction(
-          icon: Icons.reply_all,
-          label: l.emailActionReplyAll,
-          onPressed: controller.replyAllEmail,
+          icon: Icons.reply,
+          label: l.emailActionReply,
+          onPressed: controller.replyEmail,
         ),
-      EmailAction(
-        icon: Icons.forward,
-        label: l.emailActionForward,
-        onPressed: controller.forwardEmail,
-      ),
+        if (controller.shouldShowReplyAll)
+          EmailAction(
+            icon: Icons.reply_all,
+            label: l.emailActionReplyAll,
+            onPressed: controller.replyAllEmail,
+          ),
+        EmailAction(
+          icon: Icons.forward,
+          label: l.emailActionForward,
+          onPressed: controller.forwardEmail,
+        ),
+      ],
       if (!isInTrash && !isInArchive && !isUnknown && !isScreened)
         EmailAction(
           icon: Icons.archive,
@@ -126,16 +133,18 @@ EmailActions buildEmailActions(
         label: l.emailActionRepost,
         onPressed: controller.repostEmail,
       ),
-      EmailAction(
-        icon: Icons.download,
-        label: l.emailActionDownload,
-        onPressed: controller.downloadEmail,
-      ),
-      EmailAction(
-        icon: Icons.code,
-        label: l.emailActionViewSource,
-        onPressed: controller.showEmailSource,
-      ),
+      if (hasBody) ...[
+        EmailAction(
+          icon: Icons.download,
+          label: l.emailActionDownload,
+          onPressed: controller.downloadEmail,
+        ),
+        EmailAction(
+          icon: Icons.code,
+          label: l.emailActionViewSource,
+          onPressed: controller.showEmailSource,
+        ),
+      ],
     ],
     delete: EmailAction(
       icon: Icons.delete_outline,

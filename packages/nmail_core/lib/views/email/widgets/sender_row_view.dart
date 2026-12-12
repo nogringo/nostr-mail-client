@@ -50,35 +50,37 @@ class SenderRowView extends StatelessWidget {
                           fontSize: 13,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      IconButton(
-                        onPressed: controller.toggleRecipients,
-                        icon: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              controller.showRecipients
-                                  ? Icons.expand_less
-                                  : Icons.expand_more,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '$recipientCount',
-                              style: const TextStyle(fontSize: 13),
-                            ),
-                          ],
+                      if (recipientCount > 0 || email.isDownloaded) ...[
+                        const SizedBox(width: 12),
+                        IconButton(
+                          onPressed: controller.toggleRecipients,
+                          icon: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                controller.showRecipients
+                                    ? Icons.expand_less
+                                    : Icons.expand_more,
+                                size: 18,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '$recipientCount',
+                                style: const TextStyle(fontSize: 13),
+                              ),
+                            ],
+                          ),
+                          tooltip: l.emailShowRecipients,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 4,
+                          ),
+                          constraints: const BoxConstraints(),
+                          style: IconButton.styleFrom(
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
                         ),
-                        tooltip: l.emailShowRecipients,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        constraints: const BoxConstraints(),
-                        style: IconButton.styleFrom(
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                      ),
+                      ],
                     ],
                   ),
                 ],
