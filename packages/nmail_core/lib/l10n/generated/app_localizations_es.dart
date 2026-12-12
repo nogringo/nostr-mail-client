@@ -2713,15 +2713,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get storageOnDevice => 'En este dispositivo';
 
   @override
-  String storageTotal(String size) {
-    return '$size en total';
-  }
-
-  @override
   String get storageMail => 'Correos';
 
   @override
-  String get storageMailSubtitle => 'Tu buzón y lo que tu clave ha descifrado';
+  String get storageMailSubtitle => 'Tus correos descifrados, listos para leer';
 
   @override
   String get storageNostrEvents => 'Eventos de Nostr';
@@ -2731,29 +2726,36 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los eventos recibidos de tus relays, tal como llegaron';
 
   @override
-  String get storageBlobs => 'Correos grandes y adjuntos';
+  String get storageLargeEmails => 'Correos grandes';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Contenido de correos grandes, adjuntos e imágenes';
+  String get storageLargeEmailsSubtitle =>
+      'Demasiado pesados para un evento de Nostr, guardados cifrados';
+
+  @override
+  String get storageAttachments => 'Adjuntos';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Copias extraídas de tus correos, se recrean cuando hace falta';
 
   @override
   String get storageCleanUp => 'Limpieza';
 
   @override
   String get storageCleanUpDescription =>
-      'Elimina las copias de los adjuntos, que su correo recupera cuando los abres, y compacta las bases de datos. Tus correos se quedan en este dispositivo.';
+      'Elimina las copias de los adjuntos: Nmail las vuelve a crear a partir de su correo cuando los abres. También compacta las bases de datos. Tus correos se quedan en este dispositivo.';
 
   @override
   String get storageFreeSpace => 'Liberar espacio';
 
   @override
   String storageFreeSpaceSubtitle(String size) {
-    return '$size recuperables sin perder nada';
+    return '$size para liberar sin perder nada';
   }
 
   @override
-  String get storageNothingToFree => 'Nada que recuperar';
+  String get storageNothingToFree => 'Nada que liberar por ahora';
 
   @override
   String storageFreeSpaceFailed(String error) {

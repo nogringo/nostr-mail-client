@@ -2720,16 +2720,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get storageOnDevice => 'Auf diesem Gerät';
 
   @override
-  String storageTotal(String size) {
-    return '$size insgesamt';
-  }
-
-  @override
   String get storageMail => 'E-Mails';
 
   @override
   String get storageMailSubtitle =>
-      'Dein Postfach und was dein Schlüssel entschlüsselt hat';
+      'Deine entschlüsselten E-Mails, bereit zum Lesen';
 
   @override
   String get storageNostrEvents => 'Nostr-Events';
@@ -2739,18 +2734,25 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Events deiner Relays, so wie sie ankamen';
 
   @override
-  String get storageBlobs => 'Große E-Mails und Anhänge';
+  String get storageLargeEmails => 'Große E-Mails';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Inhalte großer E-Mails, Anhänge und Bilder';
+  String get storageLargeEmailsSubtitle =>
+      'Zu groß für ein Nostr-Event, verschlüsselt aufbewahrt';
+
+  @override
+  String get storageAttachments => 'Anhänge';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Aus deinen E-Mails kopiert, bei Bedarf neu erstellt';
 
   @override
   String get storageCleanUp => 'Aufräumen';
 
   @override
   String get storageCleanUpDescription =>
-      'Entfernt die Kopien der Anhänge, die ihre E-Mail beim Öffnen wiederherstellt, und komprimiert die Datenbanken. Deine E-Mails bleiben auf diesem Gerät.';
+      'Löscht die Kopien der Anhänge: Nmail erstellt sie beim Öffnen aus ihrer E-Mail neu. Komprimiert außerdem die Datenbanken. Deine E-Mails bleiben auf diesem Gerät.';
 
   @override
   String get storageFreeSpace => 'Speicher freigeben';
@@ -2761,7 +2763,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get storageNothingToFree => 'Nichts freizugeben';
+  String get storageNothingToFree => 'Im Moment nichts freizugeben';
 
   @override
   String storageFreeSpaceFailed(String error) {

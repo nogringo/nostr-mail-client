@@ -20,22 +20,23 @@ class StorageUsage {
   const StorageUsage({
     required this.mail,
     required this.nostrEvents,
-    required this.blobBytes,
-    required this.extractedAttachmentBytes,
+    required this.largeEmailBytes,
+    required this.attachmentBytes,
   });
 
   final StoreSize mail;
   final StoreSize nostrEvents;
-  final int blobBytes;
+
+  /// Pinned blobs: the encrypted bodies of large emails, which a rebuild
+  /// reads again.
+  final int largeEmailBytes;
 
   /// Unpinned blobs: attachments copied out of an email, which the email
   /// gives back on demand.
-  final int extractedAttachmentBytes;
-
-  int get totalBytes => mail.bytes + nostrEvents.bytes + blobBytes;
+  final int attachmentBytes;
 
   int get freeableBytes =>
-      mail.freeBytes + nostrEvents.freeBytes + extractedAttachmentBytes;
+      mail.freeBytes + nostrEvents.freeBytes + attachmentBytes;
 }
 
 /// Measures the local stores and gives back the space nothing needs.
@@ -55,8 +56,10 @@ class StorageUsageService {
     return StorageUsage(
       mail: mail,
       nostrEvents: nostrEvents,
-      blobBytes: blobs.fold(0, (sum, blob) => sum + blob.size),
-      extractedAttachmentBytes: blobs
+      largeEmailBytes: blobs
+          .where((blob) => blob.pinned)
+          .fold(0, (sum, blob) => sum + blob.size),
+      attachmentBytes: blobs
           .where((blob) => !blob.pinned)
           .fold(0, (sum, blob) => sum + blob.size),
     );

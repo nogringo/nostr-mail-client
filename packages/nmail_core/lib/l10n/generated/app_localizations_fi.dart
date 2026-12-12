@@ -2705,16 +2705,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get storageOnDevice => 'Tällä laitteella';
 
   @override
-  String storageTotal(String size) {
-    return 'Yhteensä $size';
-  }
-
-  @override
   String get storageMail => 'Viestit';
 
   @override
-  String get storageMailSubtitle =>
-      'Postilaatikkosi ja se, minkä avaimesi purki';
+  String get storageMailSubtitle => 'Puretut viestisi, valmiina luettaviksi';
 
   @override
   String get storageNostrEvents => 'Nostr-tapahtumat';
@@ -2724,18 +2718,25 @@ class AppLocalizationsFi extends AppLocalizations {
       'Palvelimiltasi saadut tapahtumat sellaisinaan';
 
   @override
-  String get storageBlobs => 'Suuret viestit ja liitteet';
+  String get storageLargeEmails => 'Suuret viestit';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Suurten viestien sisällöt, liitteet ja kuvat';
+  String get storageLargeEmailsSubtitle =>
+      'Liian suuria Nostr-tapahtumaan, säilytetään salattuina';
+
+  @override
+  String get storageAttachments => 'Liitteet';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Viesteistäsi poimitut kopiot, luodaan tarvittaessa uudelleen';
 
   @override
   String get storageCleanUp => 'Siivous';
 
   @override
   String get storageCleanUpDescription =>
-      'Poistaa liitteiden kopiot, jotka viesti palauttaa, kun avaat ne, ja tiivistää tietokannat. Viestisi pysyvät tällä laitteella.';
+      'Poistaa liitteiden kopiot: Nmail luo ne viestistä uudelleen, kun avaat ne. Tiivistää myös tietokannat. Viestisi pysyvät tällä laitteella.';
 
   @override
   String get storageFreeSpace => 'Vapauta tilaa';
@@ -2746,7 +2747,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get storageNothingToFree => 'Ei vapautettavaa';
+  String get storageNothingToFree => 'Ei vapautettavaa juuri nyt';
 
   @override
   String storageFreeSpaceFailed(String error) {

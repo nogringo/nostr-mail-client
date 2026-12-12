@@ -2498,15 +2498,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageOnDevice => '本设备';
 
   @override
-  String storageTotal(String size) {
-    return '共 $size';
-  }
-
-  @override
   String get storageMail => '邮件';
 
   @override
-  String get storageMailSubtitle => '您的邮箱，以及您的密钥解密的内容';
+  String get storageMailSubtitle => '已解密、可直接阅读的邮件';
 
   @override
   String get storageNostrEvents => 'Nostr 事件';
@@ -2515,17 +2510,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get storageNostrEventsSubtitle => '从您的中继收到的原始事件';
 
   @override
-  String get storageBlobs => '大邮件和附件';
+  String get storageLargeEmails => '大邮件';
 
   @override
-  String get storageBlobsSubtitle => '大邮件的正文、附件和图片';
+  String get storageLargeEmailsSubtitle => '超出 Nostr 事件容量，以加密形式保存';
+
+  @override
+  String get storageAttachments => '附件';
+
+  @override
+  String get storageAttachmentsSubtitle => '从邮件中提取的副本，需要时会重新生成';
 
   @override
   String get storageCleanUp => '清理';
 
   @override
   String get storageCleanUpDescription =>
-      '删除附件副本（打开时会从邮件中恢复），并压缩数据库。您的邮件仍保留在本设备上。';
+      '删除附件副本，打开时 Nmail 会从邮件中重新生成。同时压缩数据库。您的邮件仍保留在本设备上。';
 
   @override
   String get storageFreeSpace => '释放空间';
@@ -2536,7 +2537,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get storageNothingToFree => '没有可释放的空间';
+  String get storageNothingToFree => '暂无可释放的空间';
 
   @override
   String storageFreeSpaceFailed(String error) {

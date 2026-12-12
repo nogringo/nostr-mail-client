@@ -1,33 +1,36 @@
 import 'package:flutter/material.dart';
 
-import 'package:nmail_core/l10n/generated/app_localizations.dart';
-import 'package:nmail_core/utils/get_attachements.dart';
 import 'package:nmail_core/utils/segmented_list_shape.dart';
 
 /// Settings row showing the space one kind of data takes, a spinner while
-/// [bytes] is still being measured.
+/// [size] is still being measured. Its icon takes the [color] of its segment
+/// in the usage bar.
 class StorageUsageTile extends StatelessWidget {
   const StorageUsageTile({
     super.key,
     required this.icon,
+    required this.color,
     required this.title,
     required this.subtitle,
-    required this.bytes,
+    required this.size,
     required this.index,
     required this.count,
+    this.onTap,
   });
 
   final IconData icon;
+  final Color color;
   final String title;
   final String subtitle;
-  final int? bytes;
+  final String? size;
   final int index;
   final int count;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final bytes = this.bytes;
+    final size = this.size;
 
     return Padding(
       padding: const EdgeInsets.symmetric(
@@ -40,21 +43,33 @@ class StorageUsageTile extends StatelessWidget {
           tileColor: theme.colorScheme.surfaceContainerHigh,
           shape: segmentedListShape(index: index, count: count),
           minTileHeight: 56,
-          leading: Icon(icon),
+          leading: Icon(icon, color: color),
           title: Text(title),
           subtitle: Text(subtitle),
-          trailing: bytes == null
-              ? const SizedBox(
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (size == null)
+                const SizedBox(
                   width: 16,
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : Text(
-                  formatFileSize(bytes, AppLocalizations.of(context)),
+              else
+                Text(
+                  size,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
+              if (onTap != null)
+                const Padding(
+                  padding: EdgeInsets.only(left: 8),
+                  child: Icon(Icons.chevron_right),
+                ),
+            ],
+          ),
+          onTap: onTap,
         ),
       ),
     );

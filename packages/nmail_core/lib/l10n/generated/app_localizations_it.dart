@@ -2727,16 +2727,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get storageOnDevice => 'Su questo dispositivo';
 
   @override
-  String storageTotal(String size) {
-    return '$size in totale';
-  }
-
-  @override
   String get storageMail => 'Email';
 
   @override
-  String get storageMailSubtitle =>
-      'La tua casella e ciò che la tua chiave ha decifrato';
+  String get storageMailSubtitle => 'Le tue email decifrate, pronte da leggere';
 
   @override
   String get storageNostrEvents => 'Eventi Nostr';
@@ -2746,29 +2740,36 @@ class AppLocalizationsIt extends AppLocalizations {
       'Gli eventi ricevuti dai tuoi relay, così come sono arrivati';
 
   @override
-  String get storageBlobs => 'Email grandi e allegati';
+  String get storageLargeEmails => 'Email grandi';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Contenuto delle email grandi, allegati e immagini';
+  String get storageLargeEmailsSubtitle =>
+      'Troppo pesanti per un evento Nostr, conservate cifrate';
+
+  @override
+  String get storageAttachments => 'Allegati';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Copie estratte dalle tue email, ricreate quando servono';
 
   @override
   String get storageCleanUp => 'Pulizia';
 
   @override
   String get storageCleanUpDescription =>
-      'Rimuove le copie degli allegati, che la loro email restituisce quando li apri, e compatta i database. Le tue email restano su questo dispositivo.';
+      'Elimina le copie degli allegati: Nmail le ricrea dalla loro email quando li apri. Compatta anche i database. Le tue email restano su questo dispositivo.';
 
   @override
   String get storageFreeSpace => 'Libera spazio';
 
   @override
   String storageFreeSpaceSubtitle(String size) {
-    return '$size recuperabili senza perdere nulla';
+    return '$size da liberare senza perdere nulla';
   }
 
   @override
-  String get storageNothingToFree => 'Niente da recuperare';
+  String get storageNothingToFree => 'Niente da liberare per ora';
 
   @override
   String storageFreeSpaceFailed(String error) {

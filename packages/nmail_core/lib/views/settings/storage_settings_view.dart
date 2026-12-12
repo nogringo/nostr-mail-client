@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import 'package:nmail_core/app/routes/app_routes.dart';
 import 'package:nmail_core/controllers/storage_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/get_attachements.dart';
@@ -8,6 +10,7 @@ import 'package:nmail_core/widgets/controller_builder.dart';
 import 'widgets/settings_action_tile.dart';
 import 'widgets/settings_group.dart';
 import 'widgets/settings_section_header.dart';
+import 'widgets/storage_usage_summary.dart';
 import 'widgets/storage_usage_tile.dart';
 
 class StorageSettingsView extends StatelessWidget {
@@ -17,12 +20,25 @@ class StorageSettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final mailColor = colors.primary;
+    final nostrEventsColor = colors.secondary;
+    final largeEmailsColor = colors.tertiary;
+    final attachmentsColor = colors.outline;
 
     return ControllerBuilder(
       create: StorageController.new,
       builder: (context, controller) {
         final usage = controller.usage;
         final freeable = usage?.freeableBytes;
+        final sizes = usage == null
+            ? null
+            : formatFileSizes([
+                usage.mail.bytes,
+                usage.nostrEvents.bytes,
+                usage.largeEmailBytes,
+                usage.attachmentBytes,
+              ], l);
 
         return Scaffold(
           appBar: AppBar(title: Text(l.settingsStorage)),
@@ -43,35 +59,61 @@ class StorageSettingsView extends StatelessWidget {
                         ),
                       ),
                     ),
-                    SettingsSectionHeader(
-                      title: l.storageOnDevice,
-                      description: usage == null
-                          ? null
-                          : l.storageTotal(formatFileSize(usage.totalBytes, l)),
+                    SettingsSectionHeader(title: l.storageOnDevice),
+                    StorageUsageSummary(
+                      total: sizes?.total,
+                      segments: [
+                        (bytes: usage?.mail.bytes ?? 0, color: mailColor),
+                        (
+                          bytes: usage?.nostrEvents.bytes ?? 0,
+                          color: nostrEventsColor,
+                        ),
+                        (
+                          bytes: usage?.largeEmailBytes ?? 0,
+                          color: largeEmailsColor,
+                        ),
+                        (
+                          bytes: usage?.attachmentBytes ?? 0,
+                          color: attachmentsColor,
+                        ),
+                      ],
                     ),
                     SettingsGroup(
                       rows: [
                         (index, count) => StorageUsageTile(
                           icon: Icons.mail_outline,
+                          color: mailColor,
                           title: l.storageMail,
                           subtitle: l.storageMailSubtitle,
-                          bytes: usage?.mail.bytes,
+                          size: sizes?.parts[0],
                           index: index,
                           count: count,
                         ),
                         (index, count) => StorageUsageTile(
                           icon: Icons.hub_outlined,
+                          color: nostrEventsColor,
                           title: l.storageNostrEvents,
                           subtitle: l.storageNostrEventsSubtitle,
-                          bytes: usage?.nostrEvents.bytes,
+                          size: sizes?.parts[1],
                           index: index,
                           count: count,
                         ),
                         (index, count) => StorageUsageTile(
+                          icon: Icons.mail_lock_outlined,
+                          color: largeEmailsColor,
+                          title: l.storageLargeEmails,
+                          subtitle: l.storageLargeEmailsSubtitle,
+                          size: sizes?.parts[2],
+                          index: index,
+                          count: count,
+                          onTap: () => context.push(AppRoutes.settingsMessages),
+                        ),
+                        (index, count) => StorageUsageTile(
                           icon: Icons.attach_file,
-                          title: l.storageBlobs,
-                          subtitle: l.storageBlobsSubtitle,
-                          bytes: usage?.blobBytes,
+                          color: attachmentsColor,
+                          title: l.storageAttachments,
+                          subtitle: l.storageAttachmentsSubtitle,
+                          size: sizes?.parts[3],
                           index: index,
                           count: count,
                         ),

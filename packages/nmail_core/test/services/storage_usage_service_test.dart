@@ -49,17 +49,20 @@ void main() {
     await ndkCacheDatabase.customStatement('DELETE FROM key_values');
   }
 
-  test('counts unpinned blobs as attachments it can free', () async {
-    await blossomCache.put(Uint8List(100), pinBy: 'nostr_mail:alice');
-    await blossomCache.put(Uint8List(30));
+  test(
+    'counts pinned blobs as large emails, the rest as attachments',
+    () async {
+      await blossomCache.put(Uint8List(100), pinBy: 'nostr_mail:alice');
+      await blossomCache.put(Uint8List(30));
 
-    final usage = await service.measure();
+      final usage = await service.measure();
 
-    expect(usage.blobBytes, 130);
-    expect(usage.extractedAttachmentBytes, 30);
-    expect(usage.mail.bytes, greaterThan(0));
-    expect(usage.nostrEvents.bytes, greaterThan(0));
-  });
+      expect(usage.largeEmailBytes, 100);
+      expect(usage.attachmentBytes, 30);
+      expect(usage.mail.bytes, greaterThan(0));
+      expect(usage.nostrEvents.bytes, greaterThan(0));
+    },
+  );
 
   test('leaves a store with little free space alone', () async {
     await leaveFreePages(_mebibyte);

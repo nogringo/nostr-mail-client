@@ -4594,12 +4594,6 @@ abstract class AppLocalizations {
   /// **'On this device'**
   String get storageOnDevice;
 
-  /// Line under the storage section header giving the space taken in total, e.g. '290 MB in total'
-  ///
-  /// In en, this message translates to:
-  /// **'{size} in total'**
-  String storageTotal(String size);
-
   /// Storage page row for the mail database
   ///
   /// In en, this message translates to:
@@ -4609,7 +4603,7 @@ abstract class AppLocalizations {
   /// Subtitle of the emails row of the storage page
   ///
   /// In en, this message translates to:
-  /// **'Your mailbox, and what your key decrypted'**
+  /// **'Your decrypted emails, ready to read'**
   String get storageMailSubtitle;
 
   /// Storage page row for the cache of raw Nostr events
@@ -4624,17 +4618,29 @@ abstract class AppLocalizations {
   /// **'The events received from your relays, as they came'**
   String get storageNostrEventsSubtitle;
 
-  /// Storage page row for the Blossom cache: bodies of large emails, attachments and images
+  /// Storage page row for the encrypted bodies of large emails, which stay on the device. Opens the automatic download settings
   ///
   /// In en, this message translates to:
-  /// **'Large emails and attachments'**
-  String get storageBlobs;
+  /// **'Large emails'**
+  String get storageLargeEmails;
 
-  /// Subtitle of the large emails and attachments row of the storage page
+  /// Subtitle of the large emails row of the storage page
   ///
   /// In en, this message translates to:
-  /// **'Bodies of large emails, attachments and images'**
-  String get storageBlobsSubtitle;
+  /// **'Too heavy for a Nostr event, kept encrypted'**
+  String get storageLargeEmailsSubtitle;
+
+  /// Storage page row for the attachments copied out of emails, which freeing up space removes
+  ///
+  /// In en, this message translates to:
+  /// **'Attachments'**
+  String get storageAttachments;
+
+  /// Subtitle of the attachments row of the storage page
+  ///
+  /// In en, this message translates to:
+  /// **'Copies taken out of your emails, made again when needed'**
+  String get storageAttachmentsSubtitle;
 
   /// Storage page section header above the free up space row
   ///
@@ -4645,7 +4651,7 @@ abstract class AppLocalizations {
   /// Line under the clean up header saying what freeing up space removes
   ///
   /// In en, this message translates to:
-  /// **'Removes the copies of attachments, which their email gives back when you open them, and compacts the databases. Your emails stay on this device.'**
+  /// **'Removes the copies of attachments: Nmail makes them again from their email when you open them. Also compacts the databases. Your emails stay on this device.'**
   String get storageCleanUpDescription;
 
   /// Storage page row that removes extracted attachments and compacts the databases
@@ -4654,16 +4660,16 @@ abstract class AppLocalizations {
   /// **'Free up space'**
   String get storageFreeSpace;
 
-  /// Subtitle of the free up space row, with the space it would recover
+  /// Subtitle of the free up space row, with the space it would free up
   ///
   /// In en, this message translates to:
-  /// **'{size} to recover without losing anything'**
+  /// **'{size} to free up without losing anything'**
   String storageFreeSpaceSubtitle(String size);
 
-  /// Subtitle of the free up space row when there is nothing to recover
+  /// Subtitle of the free up space row when there is nothing to free up
   ///
   /// In en, this message translates to:
-  /// **'Nothing to recover'**
+  /// **'Nothing to free up for now'**
   String get storageNothingToFree;
 
   /// Error toast shown when freeing up space fails

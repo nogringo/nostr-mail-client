@@ -2520,15 +2520,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storageOnDevice => 'このデバイス';
 
   @override
-  String storageTotal(String size) {
-    return '合計 $size';
-  }
-
-  @override
   String get storageMail => 'メール';
 
   @override
-  String get storageMailSubtitle => 'メールボックスと、あなたの鍵で復号した内容';
+  String get storageMailSubtitle => 'すぐに読める、復号済みのメール';
 
   @override
   String get storageNostrEvents => 'Nostr イベント';
@@ -2537,17 +2532,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get storageNostrEventsSubtitle => 'リレーから受け取ったままのイベント';
 
   @override
-  String get storageBlobs => '大きなメールと添付ファイル';
+  String get storageLargeEmails => '大きなメール';
 
   @override
-  String get storageBlobsSubtitle => '大きなメールの本文、添付ファイル、画像';
+  String get storageLargeEmailsSubtitle => 'Nostr イベントに収まらず、暗号化したまま保存';
+
+  @override
+  String get storageAttachments => '添付ファイル';
+
+  @override
+  String get storageAttachmentsSubtitle => 'メールから取り出したコピー。必要なときに再作成されます';
 
   @override
   String get storageCleanUp => 'クリーンアップ';
 
   @override
   String get storageCleanUpDescription =>
-      '添付ファイルのコピーを削除し（開くとメールから復元されます）、データベースを圧縮します。メールはこのデバイスに残ります。';
+      '添付ファイルのコピーを削除します。開くとメールから再作成されます。データベースも圧縮します。メールはこのデバイスに残ります。';
 
   @override
   String get storageFreeSpace => '空き容量を増やす';
@@ -2558,7 +2559,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get storageNothingToFree => '解放できる容量はありません';
+  String get storageNothingToFree => '今のところ解放できる容量はありません';
 
   @override
   String storageFreeSpaceFailed(String error) {

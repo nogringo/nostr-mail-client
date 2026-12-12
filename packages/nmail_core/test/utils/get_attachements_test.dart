@@ -20,6 +20,26 @@ void main() {
       expect(formatFileSize(3 * 1024 * 1024 * 1024, l), '3,0 Go');
     });
 
+    test('formatFileSizes rounds the parts to add up to the total', () {
+      final l = lookupAppLocalizations(const Locale('en'));
+      const tenth = 1024 * 1024 / 10;
+      final sizes = formatFileSizes([
+        (29.4 * tenth).round(),
+        (73.3 * tenth).round(),
+        (358.45 * tenth).round(),
+      ], l);
+      expect(sizes.total, '46.1 MB');
+      expect(sizes.parts, ['2.9 MB', '7.3 MB', '35.9 MB']);
+    });
+
+    test('formatFileSizes shows every part in the unit of the total', () {
+      final l = lookupAppLocalizations(const Locale('fr'));
+      final sizes = formatFileSizes([0, 300 * 1024, 2 * 1024 * 1024], l);
+      expect(sizes.total, '2,3 Mo');
+      expect(sizes.parts, ['0,0 Mo', '0,3 Mo', '2,0 Mo']);
+      expect(formatFileSizes([100, 200], l).parts, ['100 o', '200 o']);
+    });
+
     test(
       'isImageFile detects supported image extensions case-insensitively',
       () {

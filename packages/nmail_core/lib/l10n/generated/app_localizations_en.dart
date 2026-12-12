@@ -2689,15 +2689,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get storageOnDevice => 'On this device';
 
   @override
-  String storageTotal(String size) {
-    return '$size in total';
-  }
-
-  @override
   String get storageMail => 'Emails';
 
   @override
-  String get storageMailSubtitle => 'Your mailbox, and what your key decrypted';
+  String get storageMailSubtitle => 'Your decrypted emails, ready to read';
 
   @override
   String get storageNostrEvents => 'Nostr events';
@@ -2707,29 +2702,36 @@ class AppLocalizationsEn extends AppLocalizations {
       'The events received from your relays, as they came';
 
   @override
-  String get storageBlobs => 'Large emails and attachments';
+  String get storageLargeEmails => 'Large emails';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Bodies of large emails, attachments and images';
+  String get storageLargeEmailsSubtitle =>
+      'Too heavy for a Nostr event, kept encrypted';
+
+  @override
+  String get storageAttachments => 'Attachments';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Copies taken out of your emails, made again when needed';
 
   @override
   String get storageCleanUp => 'Clean up';
 
   @override
   String get storageCleanUpDescription =>
-      'Removes the copies of attachments, which their email gives back when you open them, and compacts the databases. Your emails stay on this device.';
+      'Removes the copies of attachments: Nmail makes them again from their email when you open them. Also compacts the databases. Your emails stay on this device.';
 
   @override
   String get storageFreeSpace => 'Free up space';
 
   @override
   String storageFreeSpaceSubtitle(String size) {
-    return '$size to recover without losing anything';
+    return '$size to free up without losing anything';
   }
 
   @override
-  String get storageNothingToFree => 'Nothing to recover';
+  String get storageNothingToFree => 'Nothing to free up for now';
 
   @override
   String storageFreeSpaceFailed(String error) {

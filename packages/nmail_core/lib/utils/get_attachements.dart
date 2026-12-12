@@ -5,17 +5,50 @@ import 'package:path/path.dart' as p;
 
 /// Format file size in human-readable format
 String formatFileSize(int bytes, AppLocalizations l) {
-  final format = NumberFormat('0.0', l.localeName);
-  if (bytes < 1024) {
-    return l.fileSizeBytes('$bytes');
-  } else if (bytes < 1024 * 1024) {
-    return l.fileSizeKilobytes(format.format(bytes / 1024));
-  } else if (bytes < 1024 * 1024 * 1024) {
-    return l.fileSizeMegabytes(format.format(bytes / (1024 * 1024)));
-  } else {
-    return l.fileSizeGigabytes(format.format(bytes / (1024 * 1024 * 1024)));
-  }
+  final unit = _unitFor(bytes, l);
+  return _formatSteps(_stepsIn(bytes, unit).round(), unit, l);
 }
+
+/// Formats [parts] and their sum in the unit the sum calls for, rounding the
+/// parts so they add up to the total as shown.
+({String total, List<String> parts}) formatFileSizes(
+  List<int> parts,
+  AppLocalizations l,
+) {
+  final totalBytes = parts.fold(0, (sum, bytes) => sum + bytes);
+  final unit = _unitFor(totalBytes, l);
+  final total = _stepsIn(totalBytes, unit).round();
+  final exact = [for (final bytes in parts) _stepsIn(bytes, unit)];
+  final rounded = [for (final steps in exact) steps.floor()];
+  final missing = total - rounded.fold<int>(0, (sum, steps) => sum + steps);
+  final byRemainder = [for (var i = 0; i < parts.length; i++) i]
+    ..sort((a, b) => (exact[b] - rounded[b]).compareTo(exact[a] - rounded[a]));
+  for (final i in byRemainder.take(missing)) {
+    rounded[i]++;
+  }
+  return (
+    total: _formatSteps(total, unit, l),
+    parts: [for (final steps in rounded) _formatSteps(steps, unit, l)],
+  );
+}
+
+typedef _SizeUnit = ({int bytes, String Function(String size) label});
+
+_SizeUnit _unitFor(int bytes, AppLocalizations l) => switch (bytes) {
+  < 1024 => (bytes: 1, label: l.fileSizeBytes),
+  < 1024 * 1024 => (bytes: 1024, label: l.fileSizeKilobytes),
+  < 1024 * 1024 * 1024 => (bytes: 1024 * 1024, label: l.fileSizeMegabytes),
+  _ => (bytes: 1024 * 1024 * 1024, label: l.fileSizeGigabytes),
+};
+
+/// Bytes are shown whole, larger units to a tenth.
+double _stepsIn(int bytes, _SizeUnit unit) =>
+    unit.bytes == 1 ? bytes.toDouble() : bytes * 10 / unit.bytes;
+
+String _formatSteps(int steps, _SizeUnit unit, AppLocalizations l) =>
+    unit.bytes == 1
+    ? unit.label('$steps')
+    : unit.label(NumberFormat('0.0', l.localeName).format(steps / 10));
 
 /// Check if a file is an image based on its extension
 bool isImageFile(String filename) {

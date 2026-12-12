@@ -2741,16 +2741,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get storageOnDevice => 'На этом устройстве';
 
   @override
-  String storageTotal(String size) {
-    return 'Всего $size';
-  }
-
-  @override
   String get storageMail => 'Письма';
 
   @override
   String get storageMailSubtitle =>
-      'Ваш почтовый ящик и то, что расшифровал ваш ключ';
+      'Ваши расшифрованные письма, готовые к чтению';
 
   @override
   String get storageNostrEvents => 'События Nostr';
@@ -2760,18 +2755,25 @@ class AppLocalizationsRu extends AppLocalizations {
       'События от ваших реле в том виде, в каком они пришли';
 
   @override
-  String get storageBlobs => 'Большие письма и вложения';
+  String get storageLargeEmails => 'Большие письма';
 
   @override
-  String get storageBlobsSubtitle =>
-      'Содержимое больших писем, вложения и изображения';
+  String get storageLargeEmailsSubtitle =>
+      'Слишком велики для события Nostr, хранятся зашифрованными';
+
+  @override
+  String get storageAttachments => 'Вложения';
+
+  @override
+  String get storageAttachmentsSubtitle =>
+      'Копии из ваших писем, создаются заново при необходимости';
 
   @override
   String get storageCleanUp => 'Очистка';
 
   @override
   String get storageCleanUpDescription =>
-      'Удаляет копии вложений, которые письмо восстановит при открытии, и сжимает базы данных. Ваши письма остаются на этом устройстве.';
+      'Удаляет копии вложений: Nmail создаст их заново из письма, когда вы их откроете. Также сжимает базы данных. Ваши письма остаются на этом устройстве.';
 
   @override
   String get storageFreeSpace => 'Освободить место';
@@ -2782,7 +2784,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get storageNothingToFree => 'Освобождать нечего';
+  String get storageNothingToFree => 'Пока освобождать нечего';
 
   @override
   String storageFreeSpaceFailed(String error) {
