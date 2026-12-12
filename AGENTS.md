@@ -178,10 +178,11 @@ The shared entry point is `packages/nmail_core/lib/app/bootstrap.dart`.
 - Initializes `window_manager` on desktop with hidden title bar style.
 - Loads `system_theme` accent color.
 - Initializes `StorageService`.
-- Creates `Ndk` with `NdkEventVerifier`, `NdkEventSignerFactory`, and cache. It gets no bootstrap relays: every request names its relays.
+- Creates `Ndk` with `NdkEventVerifier`, `NdkEventSignerFactory`, and a `DriftCacheManager` over an `NdkCacheDatabase` it registers too. It gets no bootstrap relays: every request names its relays.
 - Registers `Ndk`, `NdkFlutter`, `MetadataService`, `NostrMailService`, `DeliveryAlertService`, `AuthController`, `ThemeService`, `SettingsController`, `NotificationService`, and `PushRegistrationService`.
 - Initializes Blossom cache plus offline broadcast/upload queues as singletons.
 - Registers `DeviceConnectivityService`, which forces NDK relays past their connect backoff when the OS regains a network.
+- Registers `StorageUsageService` once the mail store is open. It measures the mail store, the NDK cache and the Blossom cache for the storage page, and runs a `VACUUM` at startup on either database whose free pages make up a fifth of it.
 - Registers `AddressBookService`, `ContactsService` (lazily) and `MailboxesController`.
 - Calls the distribution-specific `onReady` hook.
 - Starts `MainApp`.
@@ -216,7 +217,7 @@ Current route model:
 - Drafts: `/drafts`; a draft reopens in `/compose`.
 - Contacts: `/contacts`, `/contacts/form`.
 - Compose: `/compose`; `ComposeView` owns its `ComposeController` through `ControllerBuilder`, which disposes it with the page.
-- Settings tree: `/settings`, `/settings/identities`, `/settings/identities/new`, `/settings/hosting`, `/settings/debug-tools`.
+- Settings tree: `/settings`, `/settings/identities`, `/settings/identities/new`, `/settings/hosting`, `/settings/backup`, `/settings/storage`, `/settings/debug-tools`.
 - Legacy `/email/:id` redirects through the root NIP-19 dispatcher.
 - Root `/:nostrId` dispatches `npub`, `nprofile`, `nevent`, and note/event references.
 

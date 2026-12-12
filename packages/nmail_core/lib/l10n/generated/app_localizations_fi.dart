@@ -2695,6 +2695,65 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Tallennustila';
+
+  @override
+  String get storageIntro =>
+      'Nmail säilyttää tällä laitteella viestisi ja Nostr-tapahtumat, joissa ne saapuivat. Siksi se toimii offline-tilassa ja voi rakentaa postilaatikkosi uudelleen ilman verkkoa.';
+
+  @override
+  String get storageOnDevice => 'Tällä laitteella';
+
+  @override
+  String storageTotal(String size) {
+    return 'Yhteensä $size';
+  }
+
+  @override
+  String get storageMail => 'Viestit';
+
+  @override
+  String get storageMailSubtitle =>
+      'Postilaatikkosi ja se, minkä avaimesi purki';
+
+  @override
+  String get storageNostrEvents => 'Nostr-tapahtumat';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'Palvelimiltasi saadut tapahtumat sellaisinaan';
+
+  @override
+  String get storageBlobs => 'Suuret viestit ja liitteet';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Suurten viestien sisällöt, liitteet ja kuvat';
+
+  @override
+  String get storageCleanUp => 'Siivous';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Poistaa liitteiden kopiot, jotka viesti palauttaa, kun avaat ne, ja tiivistää tietokannat. Viestisi pysyvät tällä laitteella.';
+
+  @override
+  String get storageFreeSpace => 'Vapauta tilaa';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '$size vapautettavissa menettämättä mitään';
+  }
+
+  @override
+  String get storageNothingToFree => 'Ei vapautettavaa';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Tilan vapauttaminen epäonnistui: $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'Sähköpostia ei ladattu';
 
   @override

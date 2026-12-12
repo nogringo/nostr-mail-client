@@ -2710,6 +2710,65 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Speicher';
+
+  @override
+  String get storageIntro =>
+      'Nmail speichert deine E-Mails und die Nostr-Events, die sie gebracht haben, auf diesem Gerät. So funktioniert es offline und kann dein Postfach ohne Netzwerk wiederherstellen.';
+
+  @override
+  String get storageOnDevice => 'Auf diesem Gerät';
+
+  @override
+  String storageTotal(String size) {
+    return '$size insgesamt';
+  }
+
+  @override
+  String get storageMail => 'E-Mails';
+
+  @override
+  String get storageMailSubtitle =>
+      'Dein Postfach und was dein Schlüssel entschlüsselt hat';
+
+  @override
+  String get storageNostrEvents => 'Nostr-Events';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'Die Events deiner Relays, so wie sie ankamen';
+
+  @override
+  String get storageBlobs => 'Große E-Mails und Anhänge';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Inhalte großer E-Mails, Anhänge und Bilder';
+
+  @override
+  String get storageCleanUp => 'Aufräumen';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Entfernt die Kopien der Anhänge, die ihre E-Mail beim Öffnen wiederherstellt, und komprimiert die Datenbanken. Deine E-Mails bleiben auf diesem Gerät.';
+
+  @override
+  String get storageFreeSpace => 'Speicher freigeben';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '$size lassen sich ohne Verlust freigeben';
+  }
+
+  @override
+  String get storageNothingToFree => 'Nichts freizugeben';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Speicher konnte nicht freigegeben werden: $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'E-Mail nicht heruntergeladen';
 
   @override

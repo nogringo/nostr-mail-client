@@ -49,6 +49,13 @@ class AccountSection extends StatelessWidget {
             count: count,
             onTap: () => context.go(AppRoutes.settingsBackup),
           ),
+          (index, count) => SettingsNavTile(
+            icon: Icons.storage_outlined,
+            title: l.settingsStorage,
+            index: index,
+            count: count,
+            onTap: () => context.go(AppRoutes.settingsStorage),
+          ),
           if (kDebugMode || debugToolsUnlocked)
             (index, count) => SettingsNavTile(
               icon: Icons.bug_report_outlined,

@@ -4576,6 +4576,102 @@ abstract class AppLocalizations {
   /// **'Failed to export the emails: {error}'**
   String backupExportMailFailed(String error);
 
+  /// Settings row and page title showing how much space the app takes on this device
+  ///
+  /// In en, this message translates to:
+  /// **'Storage'**
+  String get settingsStorage;
+
+  /// Paragraph at the top of the storage page saying why the app keeps data on the device
+  ///
+  /// In en, this message translates to:
+  /// **'Nmail keeps your emails and the Nostr events that brought them on this device, so it works offline and can rebuild your mailbox without the network.'**
+  String get storageIntro;
+
+  /// Storage page section header above the space each kind of data takes
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get storageOnDevice;
+
+  /// Line under the storage section header giving the space taken in total, e.g. '290 MB in total'
+  ///
+  /// In en, this message translates to:
+  /// **'{size} in total'**
+  String storageTotal(String size);
+
+  /// Storage page row for the mail database
+  ///
+  /// In en, this message translates to:
+  /// **'Emails'**
+  String get storageMail;
+
+  /// Subtitle of the emails row of the storage page
+  ///
+  /// In en, this message translates to:
+  /// **'Your mailbox, and what your key decrypted'**
+  String get storageMailSubtitle;
+
+  /// Storage page row for the cache of raw Nostr events
+  ///
+  /// In en, this message translates to:
+  /// **'Nostr events'**
+  String get storageNostrEvents;
+
+  /// Subtitle of the Nostr events row of the storage page
+  ///
+  /// In en, this message translates to:
+  /// **'The events received from your relays, as they came'**
+  String get storageNostrEventsSubtitle;
+
+  /// Storage page row for the Blossom cache: bodies of large emails, attachments and images
+  ///
+  /// In en, this message translates to:
+  /// **'Large emails and attachments'**
+  String get storageBlobs;
+
+  /// Subtitle of the large emails and attachments row of the storage page
+  ///
+  /// In en, this message translates to:
+  /// **'Bodies of large emails, attachments and images'**
+  String get storageBlobsSubtitle;
+
+  /// Storage page section header above the free up space row
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up'**
+  String get storageCleanUp;
+
+  /// Line under the clean up header saying what freeing up space removes
+  ///
+  /// In en, this message translates to:
+  /// **'Removes the copies of attachments, which their email gives back when you open them, and compacts the databases. Your emails stay on this device.'**
+  String get storageCleanUpDescription;
+
+  /// Storage page row that removes extracted attachments and compacts the databases
+  ///
+  /// In en, this message translates to:
+  /// **'Free up space'**
+  String get storageFreeSpace;
+
+  /// Subtitle of the free up space row, with the space it would recover
+  ///
+  /// In en, this message translates to:
+  /// **'{size} to recover without losing anything'**
+  String storageFreeSpaceSubtitle(String size);
+
+  /// Subtitle of the free up space row when there is nothing to recover
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to recover'**
+  String get storageNothingToFree;
+
+  /// Error toast shown when freeing up space fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to free up space: {error}'**
+  String storageFreeSpaceFailed(String error);
+
   /// Shown in place of the subject of an email whose content was held back by the automatic download limit and whose subject is unknown, in the list, the email view and notifications
   ///
   /// In en, this message translates to:

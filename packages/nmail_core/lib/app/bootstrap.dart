@@ -12,6 +12,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ndk/ndk.dart';
+import 'package:ndk_drift/ndk_drift.dart';
 import 'package:ndk_flutter/ndk_flutter.dart';
 import 'package:ndk_flutter/l10n/app_localizations.dart' as ndk_flutter;
 import 'package:nmail_core/utils/responsive_helper.dart';
@@ -47,6 +48,7 @@ import 'package:nmail_core/services/notification_service.dart';
 import 'package:nmail_core/services/push_registration_service.dart';
 import 'package:nmail_core/services/push_subscription_service.dart';
 import 'package:nmail_core/services/storage_service.dart';
+import 'package:nmail_core/services/storage_usage_service.dart';
 import 'package:nmail_core/services/theme_service.dart';
 import 'package:nmail_core/utils/app_color_schemes.dart';
 import 'package:nmail_core/utils/platform_helper.dart';
@@ -125,7 +127,12 @@ Future<void> _initApp({
   GetIt.I.registerSingleton(storageService);
 
   // Initialize NDK with event verification enabled.
-  final cacheManager = await NdkCacheService.createCacheManager(storageService);
+  final ndkCacheDatabase = NdkCacheDatabase();
+  GetIt.I.registerSingleton(ndkCacheDatabase);
+  final cacheManager = await NdkCacheService.createCacheManager(
+    storageService,
+    ndkCacheDatabase,
+  );
   final ndk = Ndk(
     NdkConfig(
       eventVerifier: NdkEventVerifier(),
@@ -197,6 +204,10 @@ Future<void> _initApp({
   GetIt.I.registerSingleton(pushSubscriptions);
   unawaited(pushSubscriptions.flushPendingDisables());
   GetIt.I.registerSingleton(await NostrMailService().init());
+  final storageUsage = StorageUsageService();
+  GetIt.I.registerSingleton(storageUsage);
+  // After the mail store's migration, which may have just dropped its tables.
+  unawaited(storageUsage.compactIfWasteful());
   GetIt.I.registerSingleton(
     DeliveryAlertService()..start(),
     dispose: (service) => service.dispose(),

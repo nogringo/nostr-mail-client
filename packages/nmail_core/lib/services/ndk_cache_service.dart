@@ -29,9 +29,10 @@ const legacySembastCacheStores = [
 class NdkCacheService {
   static Future<CacheManager> createCacheManager(
     StorageService storageService,
+    NdkCacheDatabase database,
   ) async {
     await dropLegacySembastCacheStores(storageService.db);
-    return DriftCacheManager.create();
+    return DriftCacheManager(database);
   }
 
   /// Idempotent.

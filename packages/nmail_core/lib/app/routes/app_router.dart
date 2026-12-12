@@ -50,6 +50,7 @@ import '../../views/relay_setup/relay_setup_view.dart';
 import '../../views/scheduled/scheduled_view.dart';
 import '../../views/settings/about_settings_view.dart';
 import '../../views/settings/backup_settings_view.dart';
+import '../../views/settings/storage_settings_view.dart';
 import '../../views/settings/appearance_settings_view.dart';
 import '../../views/settings/community_theme_view.dart';
 import '../../views/settings/community_themes_view.dart';
@@ -363,6 +364,10 @@ class AppRouter {
               GoRoute(
                 path: 'backup',
                 builder: (_, _) => const BackupSettingsView(),
+              ),
+              GoRoute(
+                path: 'storage',
+                builder: (_, _) => const StorageSettingsView(),
               ),
               GoRoute(
                 path: 'hosting',

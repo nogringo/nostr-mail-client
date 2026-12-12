@@ -2723,6 +2723,65 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Stockage';
+
+  @override
+  String get storageIntro =>
+      'Nmail garde sur cet appareil vos e-mails et les événements Nostr qui les ont apportés : il fonctionne hors ligne et peut reconstruire votre boîte sans réseau.';
+
+  @override
+  String get storageOnDevice => 'Sur cet appareil';
+
+  @override
+  String storageTotal(String size) {
+    return '$size au total';
+  }
+
+  @override
+  String get storageMail => 'E-mails';
+
+  @override
+  String get storageMailSubtitle =>
+      'Votre boîte, et ce que votre clé a déchiffré';
+
+  @override
+  String get storageNostrEvents => 'Événements Nostr';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'Les événements reçus de vos relais, tels quels';
+
+  @override
+  String get storageBlobs => 'Gros e-mails et pièces jointes';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Corps des gros e-mails, pièces jointes et images';
+
+  @override
+  String get storageCleanUp => 'Nettoyage';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Retire les copies des pièces jointes, que leur e-mail redonne quand vous les ouvrez, et compacte les bases de données. Vos e-mails restent sur cet appareil.';
+
+  @override
+  String get storageFreeSpace => 'Libérer de l\'espace';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '$size à récupérer sans rien perdre';
+  }
+
+  @override
+  String get storageNothingToFree => 'Rien à récupérer';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Impossible de libérer de l\'espace : $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'E-mail non téléchargé';
 
   @override

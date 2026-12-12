@@ -2510,6 +2510,62 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'ストレージ';
+
+  @override
+  String get storageIntro =>
+      'Nmail はメールと、それを運んできた Nostr イベントをこのデバイスに保存します。そのためオフラインでも動作し、ネットワークなしでメールボックスを再構築できます。';
+
+  @override
+  String get storageOnDevice => 'このデバイス';
+
+  @override
+  String storageTotal(String size) {
+    return '合計 $size';
+  }
+
+  @override
+  String get storageMail => 'メール';
+
+  @override
+  String get storageMailSubtitle => 'メールボックスと、あなたの鍵で復号した内容';
+
+  @override
+  String get storageNostrEvents => 'Nostr イベント';
+
+  @override
+  String get storageNostrEventsSubtitle => 'リレーから受け取ったままのイベント';
+
+  @override
+  String get storageBlobs => '大きなメールと添付ファイル';
+
+  @override
+  String get storageBlobsSubtitle => '大きなメールの本文、添付ファイル、画像';
+
+  @override
+  String get storageCleanUp => 'クリーンアップ';
+
+  @override
+  String get storageCleanUpDescription =>
+      '添付ファイルのコピーを削除し（開くとメールから復元されます）、データベースを圧縮します。メールはこのデバイスに残ります。';
+
+  @override
+  String get storageFreeSpace => '空き容量を増やす';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '何も失わずに $size を解放できます';
+  }
+
+  @override
+  String get storageNothingToFree => '解放できる容量はありません';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return '容量を解放できませんでした: $error';
+  }
+
+  @override
   String get emailNotDownloaded => '未ダウンロードのメール';
 
   @override

@@ -2488,6 +2488,62 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => '存储空间';
+
+  @override
+  String get storageIntro =>
+      'Nmail 会在本设备上保存您的邮件以及传送它们的 Nostr 事件，因此可以离线使用，并且无需网络即可重建邮箱。';
+
+  @override
+  String get storageOnDevice => '本设备';
+
+  @override
+  String storageTotal(String size) {
+    return '共 $size';
+  }
+
+  @override
+  String get storageMail => '邮件';
+
+  @override
+  String get storageMailSubtitle => '您的邮箱，以及您的密钥解密的内容';
+
+  @override
+  String get storageNostrEvents => 'Nostr 事件';
+
+  @override
+  String get storageNostrEventsSubtitle => '从您的中继收到的原始事件';
+
+  @override
+  String get storageBlobs => '大邮件和附件';
+
+  @override
+  String get storageBlobsSubtitle => '大邮件的正文、附件和图片';
+
+  @override
+  String get storageCleanUp => '清理';
+
+  @override
+  String get storageCleanUpDescription =>
+      '删除附件副本（打开时会从邮件中恢复），并压缩数据库。您的邮件仍保留在本设备上。';
+
+  @override
+  String get storageFreeSpace => '释放空间';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '可无损释放 $size';
+  }
+
+  @override
+  String get storageNothingToFree => '没有可释放的空间';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return '释放空间失败：$error';
+  }
+
+  @override
   String get emailNotDownloaded => '邮件未下载';
 
   @override

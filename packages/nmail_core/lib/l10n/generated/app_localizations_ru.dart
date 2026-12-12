@@ -2731,6 +2731,65 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Хранилище';
+
+  @override
+  String get storageIntro =>
+      'Nmail хранит на этом устройстве ваши письма и события Nostr, в которых они пришли: так он работает офлайн и может восстановить почту без сети.';
+
+  @override
+  String get storageOnDevice => 'На этом устройстве';
+
+  @override
+  String storageTotal(String size) {
+    return 'Всего $size';
+  }
+
+  @override
+  String get storageMail => 'Письма';
+
+  @override
+  String get storageMailSubtitle =>
+      'Ваш почтовый ящик и то, что расшифровал ваш ключ';
+
+  @override
+  String get storageNostrEvents => 'События Nostr';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'События от ваших реле в том виде, в каком они пришли';
+
+  @override
+  String get storageBlobs => 'Большие письма и вложения';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Содержимое больших писем, вложения и изображения';
+
+  @override
+  String get storageCleanUp => 'Очистка';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Удаляет копии вложений, которые письмо восстановит при открытии, и сжимает базы данных. Ваши письма остаются на этом устройстве.';
+
+  @override
+  String get storageFreeSpace => 'Освободить место';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return 'Можно освободить $size без потерь';
+  }
+
+  @override
+  String get storageNothingToFree => 'Освобождать нечего';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Не удалось освободить место: $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'Письмо не загружено';
 
   @override

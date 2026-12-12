@@ -2679,6 +2679,64 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Storage';
+
+  @override
+  String get storageIntro =>
+      'Nmail keeps your emails and the Nostr events that brought them on this device, so it works offline and can rebuild your mailbox without the network.';
+
+  @override
+  String get storageOnDevice => 'On this device';
+
+  @override
+  String storageTotal(String size) {
+    return '$size in total';
+  }
+
+  @override
+  String get storageMail => 'Emails';
+
+  @override
+  String get storageMailSubtitle => 'Your mailbox, and what your key decrypted';
+
+  @override
+  String get storageNostrEvents => 'Nostr events';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'The events received from your relays, as they came';
+
+  @override
+  String get storageBlobs => 'Large emails and attachments';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Bodies of large emails, attachments and images';
+
+  @override
+  String get storageCleanUp => 'Clean up';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Removes the copies of attachments, which their email gives back when you open them, and compacts the databases. Your emails stay on this device.';
+
+  @override
+  String get storageFreeSpace => 'Free up space';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '$size to recover without losing anything';
+  }
+
+  @override
+  String get storageNothingToFree => 'Nothing to recover';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Failed to free up space: $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'Email not downloaded';
 
   @override

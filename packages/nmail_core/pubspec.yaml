@@ -19,6 +19,7 @@ dependencies:
   connectivity_plus: ^7.3.1
   crypto: ^3.0.7
   csslib: ^1.0.2
+  drift: ^2.35.3
   drift_flutter: ^0.3.1
   enough_mail_plus: ^2.2.4
   file_picker: ^13.2.0

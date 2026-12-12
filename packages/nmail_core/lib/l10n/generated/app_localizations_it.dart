@@ -2717,6 +2717,65 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get settingsStorage => 'Archiviazione';
+
+  @override
+  String get storageIntro =>
+      'Nmail conserva su questo dispositivo le tue email e gli eventi Nostr che le hanno portate, così funziona offline e può ricostruire la casella senza rete.';
+
+  @override
+  String get storageOnDevice => 'Su questo dispositivo';
+
+  @override
+  String storageTotal(String size) {
+    return '$size in totale';
+  }
+
+  @override
+  String get storageMail => 'Email';
+
+  @override
+  String get storageMailSubtitle =>
+      'La tua casella e ciò che la tua chiave ha decifrato';
+
+  @override
+  String get storageNostrEvents => 'Eventi Nostr';
+
+  @override
+  String get storageNostrEventsSubtitle =>
+      'Gli eventi ricevuti dai tuoi relay, così come sono arrivati';
+
+  @override
+  String get storageBlobs => 'Email grandi e allegati';
+
+  @override
+  String get storageBlobsSubtitle =>
+      'Contenuto delle email grandi, allegati e immagini';
+
+  @override
+  String get storageCleanUp => 'Pulizia';
+
+  @override
+  String get storageCleanUpDescription =>
+      'Rimuove le copie degli allegati, che la loro email restituisce quando li apri, e compatta i database. Le tue email restano su questo dispositivo.';
+
+  @override
+  String get storageFreeSpace => 'Libera spazio';
+
+  @override
+  String storageFreeSpaceSubtitle(String size) {
+    return '$size recuperabili senza perdere nulla';
+  }
+
+  @override
+  String get storageNothingToFree => 'Niente da recuperare';
+
+  @override
+  String storageFreeSpaceFailed(String error) {
+    return 'Impossibile liberare spazio: $error';
+  }
+
+  @override
   String get emailNotDownloaded => 'Email non scaricata';
 
   @override
