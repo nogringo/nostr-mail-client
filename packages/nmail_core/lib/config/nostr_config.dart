@@ -1,8 +1,8 @@
 import 'package:ndk/ndk.dart';
 
 class NostrConfig {
-  /// Popular relays used to broadcast signaling events (kinds 0, 10002,
-  /// 10050, 10063) widely for maximum discoverability.
+  /// Popular relays where kinds 0 and 10002 are published, and looked up when
+  /// an author's own relays are unknown.
   static const popularRelays = [
     'wss://relay.nmail.li',
     'wss://nostr-01.yakihonne.com',

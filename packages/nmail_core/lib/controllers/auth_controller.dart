@@ -290,25 +290,6 @@ class AuthController {
       pubkey: account.pubkey,
     );
 
-    // Blossom inbox server list (kind 11708)
-    final signedBlossomInbox = await account.signer.sign(
-      Nip01Event(
-        pubKey: account.pubkey,
-        kind: blossomInboxServerListKind,
-        tags: [
-          for (final s in NostrConfig.recommendedBlossomInboxServers)
-            ['server', s],
-        ],
-        content: '',
-      ),
-    );
-    await ndk.config.cache.saveEvent(signedBlossomInbox);
-    await broadcastQueue.broadcast(
-      signedBlossomInbox,
-      relaySet: outboxTargets,
-      pubkey: account.pubkey,
-    );
-
     // Private relay list (kind 10013)
     final privateRelaysPlaintext = jsonEncode([
       for (final r in NostrConfig.recommendedPrivateRelays) ['relay', r],
