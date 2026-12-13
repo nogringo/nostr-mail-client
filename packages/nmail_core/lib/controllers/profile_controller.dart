@@ -2,6 +2,7 @@ import 'package:blossom_cache/blossom_cache.dart';
 import 'package:blossom_upload_queue_shim_for_ndk/blossom_upload_queue_shim_for_ndk.dart';
 import 'package:broadcast_queue_shim_for_ndk/broadcast_queue_shim_for_ndk.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:mime/mime.dart';
@@ -28,6 +29,7 @@ class ProfileController extends ChangeNotifier {
       displayNameController.text = metadata.displayName ?? '';
       pictureController.text = metadata.picture ?? '';
       aboutController.text = metadata.about ?? '';
+      languages = _languagesOf(metadata);
       isLoading = false;
     }
     nameController.addListener(notifyListeners);
@@ -41,6 +43,9 @@ class ProfileController extends ChangeNotifier {
   final displayNameController = TextEditingController();
   final pictureController = TextEditingController();
   final aboutController = TextEditingController();
+
+  /// NIP-24 `languages`: BCP 47 tags, by order of preference.
+  List<String> languages = [];
 
   Metadata? _currentMetadata;
   bool isLoading = true;
@@ -64,7 +69,32 @@ class ProfileController extends ChangeNotifier {
     return nameController.text.trim() != (metadata?.name ?? '') ||
         displayNameController.text.trim() != (metadata?.displayName ?? '') ||
         pictureController.text.trim() != (metadata?.picture ?? '') ||
-        aboutController.text.trim() != (metadata?.about ?? '');
+        aboutController.text.trim() != (metadata?.about ?? '') ||
+        !listEquals(languages, _languagesOf(metadata));
+  }
+
+  static List<String> _languagesOf(Metadata? metadata) {
+    final value = metadata?.getCustomField('languages');
+    return value is List ? value.whereType<String>().toList() : [];
+  }
+
+  bool hasLanguage(String tag) =>
+      languages.any((language) => language.toLowerCase() == tag.toLowerCase());
+
+  void addLanguage(String tag) {
+    if (hasLanguage(tag)) return;
+    languages.add(tag);
+    notifyListeners();
+  }
+
+  void removeLanguage(String tag) {
+    languages.remove(tag);
+    notifyListeners();
+  }
+
+  void reorderLanguage(int oldIndex, int newIndex) {
+    languages.insert(newIndex, languages.removeAt(oldIndex));
+    notifyListeners();
   }
 
   @override
@@ -102,6 +132,7 @@ class ProfileController extends ChangeNotifier {
         displayNameController.text = metadata.displayName ?? '';
         pictureController.text = metadata.picture ?? '';
         aboutController.text = metadata.about ?? '';
+        languages = _languagesOf(metadata);
       }
     } catch (e) {
       if (!_isDisposed) {
@@ -191,6 +222,15 @@ class ProfileController extends ChangeNotifier {
       metadata.about = aboutController.text.trim().isEmpty
           ? null
           : aboutController.text.trim();
+      // Left alone when unchanged, so a malformed value from another client
+      // survives the save.
+      if (!listEquals(languages, _languagesOf(metadata))) {
+        if (languages.isEmpty) {
+          metadata.content.remove('languages');
+        } else {
+          metadata.setCustomField('languages', List.of(languages));
+        }
+      }
 
       metadata.updatedAt = DateTime.now().millisecondsSinceEpoch ~/ 1000;
 

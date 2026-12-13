@@ -3316,6 +3316,60 @@ abstract class AppLocalizations {
   /// **'Change profile picture'**
   String get profileChangePicture;
 
+  /// Header of the profile editor section listing the NIP-24 languages
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get profileLanguagesTitle;
+
+  /// Line under the languages header explaining that the list is ordered
+  ///
+  /// In en, this message translates to:
+  /// **'In order of preference. The first one is your main language.'**
+  String get profileLanguagesDescription;
+
+  /// Placeholder row when the profile has no languages
+  ///
+  /// In en, this message translates to:
+  /// **'No language set'**
+  String get profileLanguagesEmpty;
+
+  /// Row that opens the language picker on the profile editor
+  ///
+  /// In en, this message translates to:
+  /// **'Add language'**
+  String get profileLanguageAdd;
+
+  /// Title of the language picker dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add a language'**
+  String get profileLanguageAddTitle;
+
+  /// Placeholder of the language picker search field; es-AR is a BCP 47 code and stays as is
+  ///
+  /// In en, this message translates to:
+  /// **'Name or code, like es-AR'**
+  String get profileLanguageSearchHint;
+
+  /// Shown in the language picker when the search matches nothing
+  ///
+  /// In en, this message translates to:
+  /// **'No language found'**
+  String get profileLanguageNoMatch;
+
+  /// Tooltip on the button removing a language from the profile
+  ///
+  /// In en, this message translates to:
+  /// **'Remove language'**
+  String get profileLanguageRemoveTooltip;
+
+  /// Title above chips suggesting the device languages
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested:'**
+  String get profileLanguagesSuggested;
+
   /// Onboarding page 1 title (welcome)
   ///
   /// In en, this message translates to:

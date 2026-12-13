@@ -1853,6 +1853,34 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileChangePicture => 'Vaihda profiilikuva';
 
   @override
+  String get profileLanguagesTitle => 'Kielet';
+
+  @override
+  String get profileLanguagesDescription =>
+      'Etusijajärjestyksessä. Ensimmäinen on pääkielesi.';
+
+  @override
+  String get profileLanguagesEmpty => 'Kieliä ei asetettu';
+
+  @override
+  String get profileLanguageAdd => 'Lisää kieli';
+
+  @override
+  String get profileLanguageAddTitle => 'Lisää kieli';
+
+  @override
+  String get profileLanguageSearchHint => 'Nimi tai koodi, esim. es-AR';
+
+  @override
+  String get profileLanguageNoMatch => 'Kieltä ei löytynyt';
+
+  @override
+  String get profileLanguageRemoveTooltip => 'Poista kieli';
+
+  @override
+  String get profileLanguagesSuggested => 'Ehdotukset:';
+
+  @override
   String get onboardingPage1Title => 'Tervetuloa Nmailiin';
 
   @override

@@ -10,6 +10,7 @@ import '../../controllers/profile_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import '../../widgets/nostr_avatar.dart';
+import 'widgets/profile_languages_section.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -50,77 +51,99 @@ class ProfileView extends StatelessWidget {
             : SingleChildScrollView(
                 child: ResponsiveCenter(
                   maxWidth: 500,
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Center(child: _buildAvatarPreview(context, controller)),
-                      const SizedBox(height: 24),
-                      TextField(
-                        controller: controller.displayNameController,
-                        decoration: InputDecoration(
-                          labelText: l.profileDisplayNameLabel,
-                          hintText: l.profileDisplayNameHint,
-                        ),
-                        textCapitalization: TextCapitalization.words,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: _buildFields(context, controller),
                       ),
+                      ProfileLanguagesSection(controller: controller),
                       const SizedBox(height: 16),
-                      TextField(
-                        controller: controller.nameController,
-                        decoration: InputDecoration(
-                          labelText: l.profileUsernameLabel,
-                          hintText: l.profileUsernameHint,
-                          prefixText: '@',
-                        ),
-                        inputFormatters: [
-                          FilteringTextInputFormatter.allow(
-                            RegExp(r'[a-z0-9_.-]'),
-                          ),
-                        ],
-                        textCapitalization: TextCapitalization.none,
-                      ),
-                      const SizedBox(height: 16),
-                      TextField(
-                        controller: controller.aboutController,
-                        decoration: InputDecoration(
-                          labelText: l.profileAboutLabel,
-                          hintText: l.profileAboutHint,
-                        ),
-                        maxLines: 3,
-                        textCapitalization: TextCapitalization.sentences,
-                      ),
-                      const SizedBox(height: 16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TextButton.icon(
-                            onPressed: controller.toggleMoreOptions,
-                            icon: AnimatedRotation(
-                              turns: controller.showMoreOptions ? 0.5 : 0,
-                              duration: const Duration(milliseconds: 200),
-                              child: const Icon(Icons.expand_more),
-                            ),
-                            label: Text(l.profileAdvanced),
-                          ),
-                          if (controller.showMoreOptions)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 16),
-                              child: TextField(
-                                controller: controller.pictureController,
-                                decoration: InputDecoration(
-                                  labelText: l.profilePictureUrlLabel,
-                                  hintText: l.profilePictureUrlHint,
-                                ),
-                                keyboardType: TextInputType.url,
-                              ),
-                            ),
-                        ],
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: _buildAdvanced(context, controller),
                       ),
                     ],
                   ),
                 ),
               ),
       ),
+    );
+  }
+
+  Widget _buildFields(BuildContext context, ProfileController controller) {
+    final l = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Center(child: _buildAvatarPreview(context, controller)),
+        const SizedBox(height: 24),
+        TextField(
+          controller: controller.displayNameController,
+          decoration: InputDecoration(
+            labelText: l.profileDisplayNameLabel,
+            hintText: l.profileDisplayNameHint,
+          ),
+          textCapitalization: TextCapitalization.words,
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: controller.nameController,
+          decoration: InputDecoration(
+            labelText: l.profileUsernameLabel,
+            hintText: l.profileUsernameHint,
+            prefixText: '@',
+          ),
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[a-z0-9_.-]')),
+          ],
+          textCapitalization: TextCapitalization.none,
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: controller.aboutController,
+          decoration: InputDecoration(
+            labelText: l.profileAboutLabel,
+            hintText: l.profileAboutHint,
+          ),
+          maxLines: 3,
+          textCapitalization: TextCapitalization.sentences,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAdvanced(BuildContext context, ProfileController controller) {
+    final l = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton.icon(
+          onPressed: controller.toggleMoreOptions,
+          icon: AnimatedRotation(
+            turns: controller.showMoreOptions ? 0.5 : 0,
+            duration: const Duration(milliseconds: 200),
+            child: const Icon(Icons.expand_more),
+          ),
+          label: Text(l.profileAdvanced),
+        ),
+        if (controller.showMoreOptions)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: TextField(
+              controller: controller.pictureController,
+              decoration: InputDecoration(
+                labelText: l.profilePictureUrlLabel,
+                hintText: l.profilePictureUrlHint,
+              ),
+              keyboardType: TextInputType.url,
+            ),
+          ),
+      ],
     );
   }
 

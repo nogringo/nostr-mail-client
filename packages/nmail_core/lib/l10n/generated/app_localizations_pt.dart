@@ -1871,6 +1871,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileChangePicture => 'Alterar fotografia de perfil';
 
   @override
+  String get profileLanguagesTitle => 'Idiomas';
+
+  @override
+  String get profileLanguagesDescription =>
+      'Por ordem de preferência. O primeiro é o seu idioma principal.';
+
+  @override
+  String get profileLanguagesEmpty => 'Nenhum idioma definido';
+
+  @override
+  String get profileLanguageAdd => 'Adicionar idioma';
+
+  @override
+  String get profileLanguageAddTitle => 'Adicionar um idioma';
+
+  @override
+  String get profileLanguageSearchHint => 'Nome ou código, por exemplo es-AR';
+
+  @override
+  String get profileLanguageNoMatch => 'Nenhum idioma encontrado';
+
+  @override
+  String get profileLanguageRemoveTooltip => 'Remover idioma';
+
+  @override
+  String get profileLanguagesSuggested => 'Sugestões:';
+
+  @override
   String get onboardingPage1Title => 'Bem-vindo ao Nmail';
 
   @override
@@ -4700,6 +4728,34 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get profileChangePicture => 'Alterar foto de perfil';
+
+  @override
+  String get profileLanguagesTitle => 'Idiomas';
+
+  @override
+  String get profileLanguagesDescription =>
+      'Por ordem de preferência. O primeiro é o seu idioma principal.';
+
+  @override
+  String get profileLanguagesEmpty => 'Nenhum idioma definido';
+
+  @override
+  String get profileLanguageAdd => 'Adicionar idioma';
+
+  @override
+  String get profileLanguageAddTitle => 'Adicionar um idioma';
+
+  @override
+  String get profileLanguageSearchHint => 'Nome ou código, por exemplo es-AR';
+
+  @override
+  String get profileLanguageNoMatch => 'Nenhum idioma encontrado';
+
+  @override
+  String get profileLanguageRemoveTooltip => 'Remover idioma';
+
+  @override
+  String get profileLanguagesSuggested => 'Sugestões:';
 
   @override
   String get onboardingPage1Title => 'Bem-vindo ao Nmail';

@@ -1867,6 +1867,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileChangePicture => 'Изменить фото профиля';
 
   @override
+  String get profileLanguagesTitle => 'Языки';
+
+  @override
+  String get profileLanguagesDescription =>
+      'В порядке предпочтения. Первый из них ваш основной язык.';
+
+  @override
+  String get profileLanguagesEmpty => 'Языки не указаны';
+
+  @override
+  String get profileLanguageAdd => 'Добавить язык';
+
+  @override
+  String get profileLanguageAddTitle => 'Добавить язык';
+
+  @override
+  String get profileLanguageSearchHint => 'Название или код, например es-AR';
+
+  @override
+  String get profileLanguageNoMatch => 'Язык не найден';
+
+  @override
+  String get profileLanguageRemoveTooltip => 'Удалить язык';
+
+  @override
+  String get profileLanguagesSuggested => 'Предложения:';
+
+  @override
   String get onboardingPage1Title => 'Добро пожаловать в Nmail';
 
   @override

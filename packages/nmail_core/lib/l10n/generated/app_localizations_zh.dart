@@ -1736,6 +1736,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileChangePicture => '更换头像';
 
   @override
+  String get profileLanguagesTitle => '语言';
+
+  @override
+  String get profileLanguagesDescription => '按偏好排序。第一个是您的主要语言。';
+
+  @override
+  String get profileLanguagesEmpty => '未设置语言';
+
+  @override
+  String get profileLanguageAdd => '添加语言';
+
+  @override
+  String get profileLanguageAddTitle => '添加语言';
+
+  @override
+  String get profileLanguageSearchHint => '名称或代码，例如 es-AR';
+
+  @override
+  String get profileLanguageNoMatch => '未找到语言';
+
+  @override
+  String get profileLanguageRemoveTooltip => '移除语言';
+
+  @override
+  String get profileLanguagesSuggested => '建议:';
+
+  @override
   String get onboardingPage1Title => '欢迎使用 Nmail';
 
   @override

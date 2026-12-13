@@ -1863,6 +1863,34 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileChangePicture => 'Profilbild ändern';
 
   @override
+  String get profileLanguagesTitle => 'Sprachen';
+
+  @override
+  String get profileLanguagesDescription =>
+      'Nach Vorliebe geordnet. Die erste ist deine Hauptsprache.';
+
+  @override
+  String get profileLanguagesEmpty => 'Keine Sprache festgelegt';
+
+  @override
+  String get profileLanguageAdd => 'Sprache hinzufügen';
+
+  @override
+  String get profileLanguageAddTitle => 'Sprache hinzufügen';
+
+  @override
+  String get profileLanguageSearchHint => 'Name oder Code, z. B. es-AR';
+
+  @override
+  String get profileLanguageNoMatch => 'Keine Sprache gefunden';
+
+  @override
+  String get profileLanguageRemoveTooltip => 'Sprache entfernen';
+
+  @override
+  String get profileLanguagesSuggested => 'Vorschläge:';
+
+  @override
   String get onboardingPage1Title => 'Willkommen bei Nmail';
 
   @override
