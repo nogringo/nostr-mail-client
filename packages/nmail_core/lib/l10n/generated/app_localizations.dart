@@ -2506,11 +2506,59 @@ abstract class AppLocalizations {
   /// **'Create an account'**
   String get authCreateAccount;
 
-  /// Expandable button label that reveals additional login methods (NostrConnect)
+  /// Expandable button label that reveals additional login methods (browser extension, signer app, Nostr Connect)
   ///
   /// In en, this message translates to:
   /// **'More options'**
   String get authMoreOptions;
+
+  /// Button under More options on the login screen (web): logs in through a NIP-07 browser extension
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with a browser extension'**
+  String get authLogInWithExtension;
+
+  /// Same button when no NIP-07 browser extension is detected: opens a page to install one
+  ///
+  /// In en, this message translates to:
+  /// **'Install a browser extension'**
+  String get authInstallExtension;
+
+  /// Button under More options on the login screen (Android): logs in through a NIP-55 signer app such as Amber
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with a signer app'**
+  String get authLogInWithSignerApp;
+
+  /// Button under More options on the login screen: shows a NIP-46 Nostr Connect QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with Nostr Connect'**
+  String get authLogInWithNostrConnect;
+
+  /// Title of the dialog showing the Nostr Connect QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with your signer'**
+  String get authNostrConnectTitle;
+
+  /// Text above the Nostr Connect QR code
+  ///
+  /// In en, this message translates to:
+  /// **'Scan this code with your Nostr signer, or copy the link and paste it there.'**
+  String get authNostrConnectHint;
+
+  /// Shown in the Nostr Connect dialog, in place of the QR code, when no signer paired before the timeout
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect to your signer. Close this window and try again.'**
+  String get authNostrConnectFailed;
+
+  /// Button in the Nostr Connect dialog that copies the nostrconnect:// link
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get authCopyLink;
 
   /// Heading on the registration form asking for a display name
   ///

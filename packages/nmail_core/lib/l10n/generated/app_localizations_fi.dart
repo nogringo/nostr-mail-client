@@ -1412,6 +1412,32 @@ class AppLocalizationsFi extends AppLocalizations {
   String get authMoreOptions => 'Lisää vaihtoehtoja';
 
   @override
+  String get authLogInWithExtension => 'Kirjaudu selainlaajennuksella';
+
+  @override
+  String get authInstallExtension => 'Asenna selainlaajennus';
+
+  @override
+  String get authLogInWithSignerApp => 'Kirjaudu allekirjoitussovelluksella';
+
+  @override
+  String get authLogInWithNostrConnect => 'Kirjaudu Nostr Connectilla';
+
+  @override
+  String get authNostrConnectTitle => 'Skannaa allekirjoitussovelluksella';
+
+  @override
+  String get authNostrConnectHint =>
+      'Skannaa tämä koodi Nostr-allekirjoitussovelluksellasi tai kopioi linkki ja liitä se sinne.';
+
+  @override
+  String get authNostrConnectFailed =>
+      'Yhteys allekirjoitussovellukseen epäonnistui. Sulje tämä ikkuna ja yritä uudelleen.';
+
+  @override
+  String get authCopyLink => 'Kopioi linkki';
+
+  @override
   String get authRegisterPrompt => 'Mitä muut näkevät?';
 
   @override

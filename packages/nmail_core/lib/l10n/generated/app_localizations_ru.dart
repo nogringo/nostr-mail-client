@@ -1429,6 +1429,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authMoreOptions => 'Больше опций';
 
   @override
+  String get authLogInWithExtension => 'Войти через расширение браузера';
+
+  @override
+  String get authInstallExtension => 'Установить расширение браузера';
+
+  @override
+  String get authLogInWithSignerApp => 'Войти через приложение для подписи';
+
+  @override
+  String get authLogInWithNostrConnect => 'Войти через Nostr Connect';
+
+  @override
+  String get authNostrConnectTitle => 'Отсканируйте в приложении для подписи';
+
+  @override
+  String get authNostrConnectHint =>
+      'Отсканируйте этот код в приложении для подписи Nostr или скопируйте ссылку и вставьте её туда.';
+
+  @override
+  String get authNostrConnectFailed =>
+      'Не удалось подключиться к приложению для подписи. Закройте это окно и попробуйте снова.';
+
+  @override
+  String get authCopyLink => 'Копировать ссылку';
+
+  @override
   String get authRegisterPrompt => 'Что увидят другие?';
 
   @override

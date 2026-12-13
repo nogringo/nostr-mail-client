@@ -1423,6 +1423,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authMoreOptions => 'Weitere Optionen';
 
   @override
+  String get authLogInWithExtension => 'Mit Browser-Erweiterung anmelden';
+
+  @override
+  String get authInstallExtension => 'Browser-Erweiterung installieren';
+
+  @override
+  String get authLogInWithSignerApp => 'Mit Signier-App anmelden';
+
+  @override
+  String get authLogInWithNostrConnect => 'Mit Nostr Connect anmelden';
+
+  @override
+  String get authNostrConnectTitle => 'Mit deinem Signer scannen';
+
+  @override
+  String get authNostrConnectHint =>
+      'Scanne diesen Code mit deinem Nostr-Signer oder kopiere den Link und füge ihn dort ein.';
+
+  @override
+  String get authNostrConnectFailed =>
+      'Verbindung zu deinem Signer fehlgeschlagen. Schließe dieses Fenster und versuche es erneut.';
+
+  @override
+  String get authCopyLink => 'Link kopieren';
+
+  @override
   String get authRegisterPrompt => 'Was sollen andere sehen?';
 
   @override

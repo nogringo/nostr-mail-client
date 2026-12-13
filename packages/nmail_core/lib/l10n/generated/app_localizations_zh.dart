@@ -1308,6 +1308,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authMoreOptions => '更多选项';
 
   @override
+  String get authLogInWithExtension => '使用浏览器扩展登录';
+
+  @override
+  String get authInstallExtension => '安装浏览器扩展';
+
+  @override
+  String get authLogInWithSignerApp => '使用签名应用登录';
+
+  @override
+  String get authLogInWithNostrConnect => '使用 Nostr Connect 登录';
+
+  @override
+  String get authNostrConnectTitle => '用签名应用扫描';
+
+  @override
+  String get authNostrConnectHint => '请用您的 Nostr 签名应用扫描此代码，或复制链接并粘贴到签名应用中。';
+
+  @override
+  String get authNostrConnectFailed => '无法连接到您的签名应用。请关闭此窗口后重试。';
+
+  @override
+  String get authCopyLink => '复制链接';
+
+  @override
   String get authRegisterPrompt => '其他人会看到什么?';
 
   @override

@@ -1318,6 +1318,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authMoreOptions => 'その他のオプション';
 
   @override
+  String get authLogInWithExtension => 'ブラウザ拡張機能でログイン';
+
+  @override
+  String get authInstallExtension => 'ブラウザ拡張機能をインストール';
+
+  @override
+  String get authLogInWithSignerApp => '署名アプリでログイン';
+
+  @override
+  String get authLogInWithNostrConnect => 'Nostr Connect でログイン';
+
+  @override
+  String get authNostrConnectTitle => '署名アプリでスキャン';
+
+  @override
+  String get authNostrConnectHint =>
+      'このコードを Nostr 署名アプリでスキャンするか、リンクをコピーして署名アプリに貼り付けてください。';
+
+  @override
+  String get authNostrConnectFailed =>
+      '署名アプリに接続できませんでした。このウィンドウを閉じて、もう一度お試しください。';
+
+  @override
+  String get authCopyLink => 'リンクをコピー';
+
+  @override
   String get authRegisterPrompt => '他の人に表示する名前は?';
 
   @override

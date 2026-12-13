@@ -1,14 +1,11 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ndk/ndk.dart';
-import 'package:ndk_flutter/ndk_flutter.dart';
 
 import '../../../app/routes/app_routes.dart';
 import '../../../controllers/auth_controller.dart';
-import 'package:nmail_core/config/nostr_config.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'signer_login.dart';
 import 'sync_code_login.dart';
 
 class LoginForm extends StatelessWidget {
@@ -24,17 +21,7 @@ class LoginForm extends StatelessWidget {
       builder: (context, showMoreOptions, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SyncCodeLogin(
-            onLoggedIn: () async {
-              await controller.onLoggedIn();
-              if (!context.mounted) return;
-              context.go(
-                controller.needsRelayListSetup.value
-                    ? AppRoutes.relaySetup
-                    : AppRoutes.inbox,
-              );
-            },
-          ),
+          SyncCodeLogin(onLoggedIn: () => _goToApp(context)),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: () => controller.isRegistering.value = true,
@@ -66,29 +53,22 @@ class LoginForm extends StatelessWidget {
               maintainState: true,
               child: Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: NLogin(
-                  ndkFlutter: controller.ndkFlutter,
-                  onLoggedIn: () async {
-                    await controller.onLoggedIn();
-                    if (context.mounted) context.go(AppRoutes.inbox);
-                  },
-                  enableNsecLogin: false,
-                  enablePubkeyLogin: false,
-                  enableBunkerLogin: false,
-                  // ndk_flutter shows it in Android browsers, where NIP-55 intents can't run.
-                  enableSignerAppLogin: !kIsWeb,
-                  enableAccountCreation: false,
-                  clientMetadata: NostrConfig.nip46ClientMetadata,
-                  nostrConnect: NostrConnect(
-                    relays: NostrConfig.nostrConnectRelays,
-                    clientMetadata: NostrConfig.nip46ClientMetadata,
-                  ),
-                ),
+                child: SignerLogin(onLoggedIn: () => _goToApp(context)),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Future<void> _goToApp(BuildContext context) async {
+    await controller.onLoggedIn();
+    if (!context.mounted) return;
+    context.go(
+      controller.needsRelayListSetup.value
+          ? AppRoutes.relaySetup
+          : AppRoutes.inbox,
     );
   }
 }

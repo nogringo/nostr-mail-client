@@ -1431,6 +1431,35 @@ class AppLocalizationsPt extends AppLocalizations {
   String get authMoreOptions => 'Mais opções';
 
   @override
+  String get authLogInWithExtension =>
+      'Iniciar sessão com uma extensão do navegador';
+
+  @override
+  String get authInstallExtension => 'Instalar uma extensão do navegador';
+
+  @override
+  String get authLogInWithSignerApp =>
+      'Iniciar sessão com uma aplicação de assinatura';
+
+  @override
+  String get authLogInWithNostrConnect => 'Iniciar sessão com Nostr Connect';
+
+  @override
+  String get authNostrConnectTitle =>
+      'Digitalize com a sua aplicação de assinatura';
+
+  @override
+  String get authNostrConnectHint =>
+      'Digitalize este código com a sua aplicação de assinatura Nostr, ou copie a ligação e cole-a lá.';
+
+  @override
+  String get authNostrConnectFailed =>
+      'Não foi possível ligar à sua aplicação de assinatura. Feche esta janela e tente novamente.';
+
+  @override
+  String get authCopyLink => 'Copiar ligação';
+
+  @override
   String get authRegisterPrompt => 'O que os outros devem ver?';
 
   @override
@@ -4289,6 +4318,32 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get authMoreOptions => 'Mais opções';
+
+  @override
+  String get authLogInWithExtension => 'Entrar com uma extensão do navegador';
+
+  @override
+  String get authInstallExtension => 'Instalar uma extensão do navegador';
+
+  @override
+  String get authLogInWithSignerApp => 'Entrar com um app de assinatura';
+
+  @override
+  String get authLogInWithNostrConnect => 'Entrar com Nostr Connect';
+
+  @override
+  String get authNostrConnectTitle => 'Escaneie com seu app de assinatura';
+
+  @override
+  String get authNostrConnectHint =>
+      'Escaneie este código com seu app de assinatura Nostr, ou copie o link e cole nele.';
+
+  @override
+  String get authNostrConnectFailed =>
+      'Não foi possível conectar ao seu app de assinatura. Feche esta janela e tente novamente.';
+
+  @override
+  String get authCopyLink => 'Copiar link';
 
   @override
   String get authRegisterPrompt => 'O que os outros devem ver?';
