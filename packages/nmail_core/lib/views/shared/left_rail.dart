@@ -9,6 +9,7 @@ import '../../services/app_update_service.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import '../../widgets/nostr_avatar.dart';
 import 'account_menu.dart';
+import 'get_app_button.dart';
 import 'layout_constants.dart';
 import 'signer_requests_button.dart';
 
@@ -62,6 +63,7 @@ class LeftRail extends StatelessWidget {
           ),
           const Spacer(),
           const SignerRequestsButton.rail(),
+          const GetAppButton.rail(),
           // Settings
           ValueListenableBuilder(
             valueListenable: GetIt.I<AppUpdateService>().availableUpdate,

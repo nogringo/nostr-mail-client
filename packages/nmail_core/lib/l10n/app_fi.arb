@@ -971,5 +971,12 @@
   "signerRequestsSign": "{count, plural, one{{count} allekirjoitus} other{{count} allekirjoitusta}}",
   "signerRequestsEncrypt": "{count, plural, one{{count} salaus} other{{count} salausta}}",
   "signerRequestsDecrypt": "{count, plural, one{{count} salauksen purku} other{{count} salauksen purkua}}",
-  "signerRequestsConnect": "{count, plural, one{{count} yhteyspyyntö} other{{count} yhteyspyyntöä}}"
+  "signerRequestsConnect": "{count, plural, one{{count} yhteyspyyntö} other{{count} yhteyspyyntöä}}",
+  "getTheApp": "Lataa sovellus",
+  "getAppDownloadFor": "Lataa {platform}-versio",
+  "getAppTitle": "Nmail kaikilla laitteillasi",
+  "getAppBody": "Kirjaudu samalla tilillä, niin löydät kaikki viestisi.",
+  "getAppInstallZapstore": "Asenna Zapstoren kautta",
+  "getAppDownloadApk": "Lataa APK",
+  "getAppAllDownloads": "Kaikki lataukset GitHubissa"
 }

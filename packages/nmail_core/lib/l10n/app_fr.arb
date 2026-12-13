@@ -966,5 +966,12 @@
   "signerRequestsSign": "{count, plural, one{{count} signature} other{{count} signatures}}",
   "signerRequestsEncrypt": "{count, plural, one{{count} chiffrement} other{{count} chiffrements}}",
   "signerRequestsDecrypt": "{count, plural, one{{count} déchiffrement} other{{count} déchiffrements}}",
-  "signerRequestsConnect": "{count, plural, one{{count} demande de connexion} other{{count} demandes de connexion}}"
+  "signerRequestsConnect": "{count, plural, one{{count} demande de connexion} other{{count} demandes de connexion}}",
+  "getTheApp": "Télécharger l'application",
+  "getAppDownloadFor": "Télécharger pour {platform}",
+  "getAppTitle": "Nmail sur tous vos appareils",
+  "getAppBody": "Connectez-vous avec le même compte pour retrouver tous vos messages.",
+  "getAppInstallZapstore": "Installer avec Zapstore",
+  "getAppDownloadApk": "Télécharger l'APK",
+  "getAppAllDownloads": "Tous les téléchargements sur GitHub"
 }

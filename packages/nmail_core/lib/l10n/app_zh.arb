@@ -966,5 +966,12 @@
   "signerRequestsSign": "{count} 个签名",
   "signerRequestsEncrypt": "{count} 个加密",
   "signerRequestsDecrypt": "{count} 个解密",
-  "signerRequestsConnect": "{count} 个连接请求"
+  "signerRequestsConnect": "{count} 个连接请求",
+  "getTheApp": "下载应用",
+  "getAppDownloadFor": "下载 {platform} 版",
+  "getAppTitle": "在您的所有设备上使用 Nmail",
+  "getAppBody": "使用同一账户登录,即可查看您的全部邮件。",
+  "getAppInstallZapstore": "通过 Zapstore 安装",
+  "getAppDownloadApk": "下载 APK",
+  "getAppAllDownloads": "GitHub 上的全部下载"
 }

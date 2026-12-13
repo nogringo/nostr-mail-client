@@ -1905,5 +1905,19 @@
   "signerRequestsDecrypt": "{count, plural, one{{count} decryption} other{{count} decryptions}}",
   "@signerRequestsDecrypt": {"description": "Row of that menu: messages waiting to be decrypted", "placeholders": {"count": {"type": "int"}}},
   "signerRequestsConnect": "{count, plural, one{{count} connection request} other{{count} connection requests}}",
-  "@signerRequestsConnect": {"description": "Row of that menu: requests that set up or check the connection to the signer", "placeholders": {"count": {"type": "int"}}}
+  "@signerRequestsConnect": {"description": "Row of that menu: requests that set up or check the connection to the signer", "placeholders": {"count": {"type": "int"}}},
+  "getTheApp": "Get the app",
+  "@getTheApp": {"description": "Web only: left rail tooltip and drawer entry that open the dialog listing where to download the native apps"},
+  "getAppDownloadFor": "Download for {platform}",
+  "@getAppDownloadFor": {"description": "Main button of the get the app dialog, for the device the browser runs on", "placeholders": {"platform": {"type": "String", "example": "macOS"}}},
+  "getAppTitle": "Nmail on all your devices",
+  "@getAppTitle": {"description": "Title of the get the app dialog"},
+  "getAppBody": "Log in with the same account to find all your mail.",
+  "@getAppBody": {"description": "Line under that title: the same Nostr account works on every device"},
+  "getAppInstallZapstore": "Install with Zapstore",
+  "@getAppInstallZapstore": {"description": "Main button of the get the app dialog on Android: opens the Zapstore page of Nmail"},
+  "getAppDownloadApk": "Download the APK",
+  "@getAppDownloadApk": {"description": "Link under that button: downloads the Android APK file directly"},
+  "getAppAllDownloads": "All downloads on GitHub",
+  "@getAppAllDownloads": {"description": "Footer link of the get the app dialog to the GitHub release page"}
 }

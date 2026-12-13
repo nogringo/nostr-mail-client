@@ -97,6 +97,15 @@ class IllustrationShapes {
     icon(Icons.alternate_email_rounded, center, size * 0.6, glyph);
   }
 
+  /// An empty tile, returned for a badge on its corner.
+  RRect tile(
+    Offset center, {
+    required Color fill,
+    Color? border,
+    double size = 32,
+    double glow = 0,
+  }) => _tile(center, size, fill, border, glow);
+
   void badge(Offset center, double scale, {IconData? icon, double radius = 5}) {
     if (scale <= 0) return;
     canvas.drawCircle(

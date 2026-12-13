@@ -12,6 +12,7 @@ import 'package:nmail_core/utils/metadata_extensions.dart';
 import '../../../widgets/nostr_avatar.dart';
 import '../../mailboxes/widgets/show_mail_entry_form.dart';
 import '../../shared/confirm_logout.dart';
+import '../../shared/get_app_button.dart';
 import '../../shared/layout_constants.dart';
 import 'account_email_copy_button.dart';
 import 'sidebar_entry_item.dart';
@@ -255,6 +256,7 @@ class AppDrawer extends StatelessWidget {
               path: AppRoutes.contacts,
               currentLocation: loc,
             ),
+            const GetAppButton.drawer(),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: LayoutConstants.navigationInset,

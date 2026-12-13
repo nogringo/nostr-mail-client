@@ -2949,4 +2949,28 @@ class AppLocalizationsFi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Lataa sovellus';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Lataa $platform-versio';
+  }
+
+  @override
+  String get getAppTitle => 'Nmail kaikilla laitteillasi';
+
+  @override
+  String get getAppBody =>
+      'Kirjaudu samalla tilillä, niin löydät kaikki viestisi.';
+
+  @override
+  String get getAppInstallZapstore => 'Asenna Zapstoren kautta';
+
+  @override
+  String get getAppDownloadApk => 'Lataa APK';
+
+  @override
+  String get getAppAllDownloads => 'Kaikki lataukset GitHubissa';
 }

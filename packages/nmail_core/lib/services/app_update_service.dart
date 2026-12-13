@@ -29,6 +29,8 @@ class AppUpdateService {
   Timer? _timer;
   PackageInfo? _packageInfo;
 
+  final latestRelease = ValueNotifier<AppRelease?>(null);
+
   /// The latest release when it is newer than the running build, else null.
   final availableUpdate = ValueNotifier<AppRelease?>(null);
 
@@ -53,6 +55,7 @@ class AppUpdateService {
   void dispose() {
     _timer?.cancel();
     _client.close();
+    latestRelease.dispose();
     availableUpdate.dispose();
   }
 
@@ -68,6 +71,7 @@ class AppUpdateService {
       final release = AppRelease.fromGithubJson(
         jsonDecode(response.body) as Map<String, dynamic>,
       );
+      latestRelease.value = release;
       availableUpdate.value =
           isNewerVersion(release.version, _packageInfo!.version)
           ? release

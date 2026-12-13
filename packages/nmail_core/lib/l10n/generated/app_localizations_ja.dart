@@ -2728,4 +2728,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String signerRequestsConnect(int count) {
     return '接続リクエスト $count 件';
   }
+
+  @override
+  String get getTheApp => 'アプリをダウンロード';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return '$platform 版をダウンロード';
+  }
+
+  @override
+  String get getAppTitle => 'すべてのデバイスで Nmail を';
+
+  @override
+  String get getAppBody => '同じアカウントでログインすれば、すべてのメールが見つかります。';
+
+  @override
+  String get getAppInstallZapstore => 'Zapstore でインストール';
+
+  @override
+  String get getAppDownloadApk => 'APK をダウンロード';
+
+  @override
+  String get getAppAllDownloads => 'GitHub のすべてのダウンロード';
 }

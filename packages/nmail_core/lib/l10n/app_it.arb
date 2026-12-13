@@ -966,5 +966,12 @@
   "signerRequestsSign": "{count, plural, one{{count} firma} other{{count} firme}}",
   "signerRequestsEncrypt": "{count, plural, one{{count} cifratura} other{{count} cifrature}}",
   "signerRequestsDecrypt": "{count, plural, one{{count} decifratura} other{{count} decifrature}}",
-  "signerRequestsConnect": "{count, plural, one{{count} richiesta di connessione} other{{count} richieste di connessione}}"
+  "signerRequestsConnect": "{count, plural, one{{count} richiesta di connessione} other{{count} richieste di connessione}}",
+  "getTheApp": "Scarica l'app",
+  "getAppDownloadFor": "Scarica per {platform}",
+  "getAppTitle": "Nmail su tutti i tuoi dispositivi",
+  "getAppBody": "Accedi con lo stesso account per ritrovare tutta la tua posta.",
+  "getAppInstallZapstore": "Installa con Zapstore",
+  "getAppDownloadApk": "Scarica l'APK",
+  "getAppAllDownloads": "Tutti i download su GitHub"
 }

@@ -2996,4 +2996,28 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Скачать приложение';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Скачать для $platform';
+  }
+
+  @override
+  String get getAppTitle => 'Nmail на всех ваших устройствах';
+
+  @override
+  String get getAppBody =>
+      'Войдите в тот же аккаунт, чтобы увидеть всю свою почту.';
+
+  @override
+  String get getAppInstallZapstore => 'Установить через Zapstore';
+
+  @override
+  String get getAppDownloadApk => 'Скачать APK';
+
+  @override
+  String get getAppAllDownloads => 'Все загрузки на GitHub';
 }

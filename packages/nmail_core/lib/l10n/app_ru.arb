@@ -966,5 +966,12 @@
   "signerRequestsSign": "{count, plural, one{{count} подпись} few{{count} подписи} many{{count} подписей} other{{count} подписи}}",
   "signerRequestsEncrypt": "{count, plural, one{{count} шифрование} few{{count} шифрования} many{{count} шифрований} other{{count} шифрования}}",
   "signerRequestsDecrypt": "{count, plural, one{{count} расшифровка} few{{count} расшифровки} many{{count} расшифровок} other{{count} расшифровки}}",
-  "signerRequestsConnect": "{count, plural, one{{count} запрос на подключение} few{{count} запроса на подключение} many{{count} запросов на подключение} other{{count} запроса на подключение}}"
+  "signerRequestsConnect": "{count, plural, one{{count} запрос на подключение} few{{count} запроса на подключение} many{{count} запросов на подключение} other{{count} запроса на подключение}}",
+  "getTheApp": "Скачать приложение",
+  "getAppDownloadFor": "Скачать для {platform}",
+  "getAppTitle": "Nmail на всех ваших устройствах",
+  "getAppBody": "Войдите в тот же аккаунт, чтобы увидеть всю свою почту.",
+  "getAppInstallZapstore": "Установить через Zapstore",
+  "getAppDownloadApk": "Скачать APK",
+  "getAppAllDownloads": "Все загрузки на GitHub"
 }

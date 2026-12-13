@@ -2971,4 +2971,28 @@ class AppLocalizationsIt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Scarica l\'app';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Scarica per $platform';
+  }
+
+  @override
+  String get getAppTitle => 'Nmail su tutti i tuoi dispositivi';
+
+  @override
+  String get getAppBody =>
+      'Accedi con lo stesso account per ritrovare tutta la tua posta.';
+
+  @override
+  String get getAppInstallZapstore => 'Installa con Zapstore';
+
+  @override
+  String get getAppDownloadApk => 'Scarica l\'APK';
+
+  @override
+  String get getAppAllDownloads => 'Tutti i download su GitHub';
 }

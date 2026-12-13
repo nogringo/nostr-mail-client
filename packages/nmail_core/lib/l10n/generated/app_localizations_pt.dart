@@ -2974,6 +2974,30 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Transferir a app';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Transferir para $platform';
+  }
+
+  @override
+  String get getAppTitle => 'O Nmail em todos os seus dispositivos';
+
+  @override
+  String get getAppBody =>
+      'Inicie sessão com a mesma conta para encontrar todos os seus emails.';
+
+  @override
+  String get getAppInstallZapstore => 'Instalar com o Zapstore';
+
+  @override
+  String get getAppDownloadApk => 'Transferir o APK';
+
+  @override
+  String get getAppAllDownloads => 'Todas as transferências no GitHub';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5942,4 +5966,28 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Baixar o app';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Baixar para $platform';
+  }
+
+  @override
+  String get getAppTitle => 'Nmail em todos os seus dispositivos';
+
+  @override
+  String get getAppBody =>
+      'Entre com a mesma conta para encontrar todos os seus e-mails.';
+
+  @override
+  String get getAppInstallZapstore => 'Instalar com o Zapstore';
+
+  @override
+  String get getAppDownloadApk => 'Baixar o APK';
+
+  @override
+  String get getAppAllDownloads => 'Todos os downloads no GitHub';
 }

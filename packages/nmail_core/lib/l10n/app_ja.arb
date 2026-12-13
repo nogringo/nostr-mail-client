@@ -966,5 +966,12 @@
   "signerRequestsSign": "署名 {count} 件",
   "signerRequestsEncrypt": "暗号化 {count} 件",
   "signerRequestsDecrypt": "復号 {count} 件",
-  "signerRequestsConnect": "接続リクエスト {count} 件"
+  "signerRequestsConnect": "接続リクエスト {count} 件",
+  "getTheApp": "アプリをダウンロード",
+  "getAppDownloadFor": "{platform} 版をダウンロード",
+  "getAppTitle": "すべてのデバイスで Nmail を",
+  "getAppBody": "同じアカウントでログインすれば、すべてのメールが見つかります。",
+  "getAppInstallZapstore": "Zapstore でインストール",
+  "getAppDownloadApk": "APK をダウンロード",
+  "getAppAllDownloads": "GitHub のすべてのダウンロード"
 }

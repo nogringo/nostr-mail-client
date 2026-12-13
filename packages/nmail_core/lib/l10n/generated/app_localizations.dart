@@ -4935,6 +4935,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} connection request} other{{count} connection requests}}'**
   String signerRequestsConnect(int count);
+
+  /// Web only: left rail tooltip and drawer entry that open the dialog listing where to download the native apps
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app'**
+  String get getTheApp;
+
+  /// Main button of the get the app dialog, for the device the browser runs on
+  ///
+  /// In en, this message translates to:
+  /// **'Download for {platform}'**
+  String getAppDownloadFor(String platform);
+
+  /// Title of the get the app dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Nmail on all your devices'**
+  String get getAppTitle;
+
+  /// Line under that title: the same Nostr account works on every device
+  ///
+  /// In en, this message translates to:
+  /// **'Log in with the same account to find all your mail.'**
+  String get getAppBody;
+
+  /// Main button of the get the app dialog on Android: opens the Zapstore page of Nmail
+  ///
+  /// In en, this message translates to:
+  /// **'Install with Zapstore'**
+  String get getAppInstallZapstore;
+
+  /// Link under that button: downloads the Android APK file directly
+  ///
+  /// In en, this message translates to:
+  /// **'Download the APK'**
+  String get getAppDownloadApk;
+
+  /// Footer link of the get the app dialog to the GitHub release page
+  ///
+  /// In en, this message translates to:
+  /// **'All downloads on GitHub'**
+  String get getAppAllDownloads;
 }
 
 class _AppLocalizationsDelegate

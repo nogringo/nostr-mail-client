@@ -2933,4 +2933,28 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get getTheApp => 'Get the app';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return 'Download for $platform';
+  }
+
+  @override
+  String get getAppTitle => 'Nmail on all your devices';
+
+  @override
+  String get getAppBody =>
+      'Log in with the same account to find all your mail.';
+
+  @override
+  String get getAppInstallZapstore => 'Install with Zapstore';
+
+  @override
+  String get getAppDownloadApk => 'Download the APK';
+
+  @override
+  String get getAppAllDownloads => 'All downloads on GitHub';
 }

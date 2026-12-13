@@ -12,6 +12,8 @@ class AppConfig {
   static const sourceCodeUrl = 'https://github.com/$githubRepository';
   static const licenseName = 'MIT';
   static const licenseUrl = '$sourceCodeUrl/blob/main/LICENSE';
+  static const latestReleaseUrl = '$sourceCodeUrl/releases/latest';
+  static const zapstoreUrl = 'https://zapstore.dev/apps/app.nostrmail.client';
 
   static const developerNpub =
       'npub1kg4sdvz3l4fr99n2jdz2vdxe2mpacva87hkdetv76ywacsfq5leqquw5te';

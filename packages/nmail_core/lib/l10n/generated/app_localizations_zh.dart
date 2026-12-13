@@ -2703,4 +2703,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String signerRequestsConnect(int count) {
     return '$count 个连接请求';
   }
+
+  @override
+  String get getTheApp => '下载应用';
+
+  @override
+  String getAppDownloadFor(String platform) {
+    return '下载 $platform 版';
+  }
+
+  @override
+  String get getAppTitle => '在您的所有设备上使用 Nmail';
+
+  @override
+  String get getAppBody => '使用同一账户登录,即可查看您的全部邮件。';
+
+  @override
+  String get getAppInstallZapstore => '通过 Zapstore 安装';
+
+  @override
+  String get getAppDownloadApk => '下载 APK';
+
+  @override
+  String get getAppAllDownloads => 'GitHub 上的全部下载';
 }
