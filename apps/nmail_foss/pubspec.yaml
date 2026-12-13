@@ -14,7 +14,6 @@ dependencies:
   get_it: ^9.3.0
   nmail_core: ^0.0.1
   unifiedpush: ^6.2.0
-  unifiedpush_ui: ^0.2.0
 
 dev_dependencies:
   blossom_cache: ^0.5.0
