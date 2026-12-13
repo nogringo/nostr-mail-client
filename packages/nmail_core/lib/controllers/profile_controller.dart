@@ -15,6 +15,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/services/metadata_service.dart';
 import 'package:nmail_core/utils/blossom_cache_image.dart';
 import 'package:nmail_core/utils/blossom_utils.dart';
+import 'package:nmail_core/utils/language_tags.dart';
 import 'package:nmail_core/utils/media_metadata/strip_media_metadata.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
 import 'auth_controller.dart';
@@ -73,10 +74,8 @@ class ProfileController extends ChangeNotifier {
         !listEquals(languages, _languagesOf(metadata));
   }
 
-  static List<String> _languagesOf(Metadata? metadata) {
-    final value = metadata?.getCustomField('languages');
-    return value is List ? value.whereType<String>().toList() : [];
-  }
+  static List<String> _languagesOf(Metadata? metadata) =>
+      parseLanguages(metadata?.getCustomField('languages'));
 
   bool hasLanguage(String tag) =>
       languages.any((language) => language.toLowerCase() == tag.toLowerCase());

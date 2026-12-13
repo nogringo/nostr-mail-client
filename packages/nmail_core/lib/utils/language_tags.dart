@@ -278,3 +278,14 @@ String? languageTagName(String tag) {
 }
 
 String? englishLanguageName(String tag) => _englishNames[_primaryLanguage(tag)];
+
+/// The tags of a `languages` value, each language once: rows are keyed by tag,
+/// so a duplicate from another client would collide.
+List<String> parseLanguages(Object? value) {
+  if (value is! List) return [];
+  final seen = <String>{};
+  return value
+      .whereType<String>()
+      .where((tag) => seen.add(tag.toLowerCase()))
+      .toList();
+}

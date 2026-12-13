@@ -56,6 +56,21 @@ void main() {
     });
   });
 
+  group('parseLanguages', () {
+    test('keeps the first of each language, whatever its case', () {
+      expect(parseLanguages(['en', 'fr', 'EN', 'en', 'fr']), ['en', 'fr']);
+    });
+
+    test('drops what is not a string', () {
+      expect(parseLanguages(['en', 3, null, 'ja']), ['en', 'ja']);
+    });
+
+    test('reads anything but a list as no language', () {
+      expect(parseLanguages(null), isEmpty);
+      expect(parseLanguages('en'), isEmpty);
+    });
+  });
+
   test('every pickable language has a name and is listed once', () {
     expect(pickableLanguages, hasLength(184));
     expect(pickableLanguages.toSet(), hasLength(184));
