@@ -759,6 +759,7 @@
   "composeInvalidRecipient": "Formato destinatario non valido",
   "composeAddRecipient": "Aggiungi almeno un destinatario",
   "composeSendFailed": "Impossibile inviare l'email",
+  "composeRecipientLanguages": "Lingue parlate da {name}: {languages}",
   "composeRecipientsUnreachable": "{count, plural, one{{names} non ha un elenco di relay e non può ricevere email} other{{names} non hanno un elenco di relay e non possono ricevere email}}",
   "composeRecipientsUnchecked": "{count, plural, one{Impossibile verificare se {names} può ricevere email. Controlla la connessione.} other{Impossibile verificare se {names} possono ricevere email. Controlla la connessione.}}",
   "composeRecipientsUncheckedQueued": "{count, plural, one{Impossibile verificare per ora se {names} può ricevere email. La tua email partirà appena sarai di nuovo online.} other{Impossibile verificare per ora se {names} possono ricevere email. La tua email partirà appena sarai di nuovo online.}}",

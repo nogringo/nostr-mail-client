@@ -2137,6 +2137,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get composeSendFailed => 'Не удалось отправить письмо';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return 'Языки, на которых говорит $name: $languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

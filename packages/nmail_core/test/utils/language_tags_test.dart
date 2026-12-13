@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nmail_core/utils/language_tags.dart';
 
@@ -68,6 +70,45 @@ void main() {
     test('reads anything but a list as no language', () {
       expect(parseLanguages(null), isEmpty);
       expect(parseLanguages('en'), isEmpty);
+    });
+  });
+
+  test('localeLanguageTag keeps the script and drops the region', () {
+    expect(localeLanguageTag(const Locale('pt', 'BR')), 'pt');
+    expect(
+      localeLanguageTag(
+        const Locale.fromSubtags(
+          languageCode: 'zh',
+          scriptCode: 'Hant',
+          countryCode: 'TW',
+        ),
+      ),
+      'zh-Hant',
+    );
+    expect(localeLanguageTag(const Locale('xx')), isNull);
+  });
+
+  group('foreignLanguageNames', () {
+    test('names their languages in order when none is mine', () {
+      expect(foreignLanguageNames(['ja', 'de'], ['fr']), ['日本語', 'Deutsch']);
+    });
+
+    test('is empty when one language is shared', () {
+      expect(foreignLanguageNames(['ja', 'fr'], ['fr', 'en']), isEmpty);
+    });
+
+    test('ignores region and script', () {
+      expect(foreignLanguageNames(['es-AR'], ['es']), isEmpty);
+      expect(foreignLanguageNames(['zh-Hant'], ['zh-Hans']), isEmpty);
+    });
+
+    test('names a language once and skips unknown tags', () {
+      expect(foreignLanguageNames(['es', 'es-AR', 'xx'], ['fr']), ['Español']);
+    });
+
+    test('is empty when they have no known language', () {
+      expect(foreignLanguageNames([], ['fr']), isEmpty);
+      expect(foreignLanguageNames(['Klingon'], ['fr']), isEmpty);
     });
   });
 

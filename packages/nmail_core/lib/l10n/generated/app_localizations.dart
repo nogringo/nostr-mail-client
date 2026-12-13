@@ -3790,6 +3790,12 @@ abstract class AppLocalizations {
   /// **'Failed to send email'**
   String get composeSendFailed;
 
+  /// Inline text under the recipient chips, one line per Nostr recipient whose profile languages (NIP-24) include none of the sender's. `languages` is a comma-separated list of language names, each in its own language (日本語, Deutsch).
+  ///
+  /// In en, this message translates to:
+  /// **'{name} speaks {languages}'**
+  String composeRecipientLanguages(String name, String languages);
+
   /// Inline text under the recipient chips, and error toast when sending, naming the Nostr recipients without NIP-65 read relays. `names` is a comma-separated list of display names, `count` how many there are.
   ///
   /// In en, this message translates to:

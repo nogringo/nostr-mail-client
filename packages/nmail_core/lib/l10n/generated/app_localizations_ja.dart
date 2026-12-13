@@ -2012,6 +2012,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get composeSendFailed => 'メールの送信に失敗しました';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return '$name の使用言語：$languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

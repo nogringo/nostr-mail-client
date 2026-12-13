@@ -2124,6 +2124,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get composeSendFailed => 'Viestin lähetys epäonnistui';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return 'Kielet, joita $name puhuu: $languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

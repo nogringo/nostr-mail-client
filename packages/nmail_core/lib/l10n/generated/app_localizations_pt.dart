@@ -2146,6 +2146,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get composeSendFailed => 'Falha ao enviar o email';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return 'Idiomas de $name: $languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -5098,6 +5103,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get composeSendFailed => 'Falha ao enviar o e-mail';
+
+  @override
+  String composeRecipientLanguages(String name, String languages) {
+    return 'Idiomas de $name: $languages';
+  }
 
   @override
   String composeRecipientsUnreachable(int count, String names) {

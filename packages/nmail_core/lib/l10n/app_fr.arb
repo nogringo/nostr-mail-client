@@ -759,6 +759,7 @@
   "composeInvalidRecipient": "Format de destinataire invalide",
   "composeAddRecipient": "Ajoutez au moins un destinataire",
   "composeSendFailed": "Échec de l'envoi de l'e-mail",
+  "composeRecipientLanguages": "Langues parlées par {name} : {languages}",
   "composeRecipientsUnreachable": "{count, plural, one{{names} n'a pas de liste de relais et ne peut pas recevoir d'e-mails} other{{names} n'ont pas de liste de relais et ne peuvent pas recevoir d'e-mails}}",
   "composeRecipientsUnchecked": "{count, plural, one{Impossible de vérifier si {names} peut recevoir des e-mails. Vérifiez votre connexion.} other{Impossible de vérifier si {names} peuvent recevoir des e-mails. Vérifiez votre connexion.}}",
   "composeRecipientsUncheckedQueued": "{count, plural, one{Impossible de vérifier pour l'instant si {names} peut recevoir des e-mails. Votre e-mail partira dès que vous serez de nouveau en ligne.} other{Impossible de vérifier pour l'instant si {names} peuvent recevoir des e-mails. Votre e-mail partira dès que vous serez de nouveau en ligne.}}",

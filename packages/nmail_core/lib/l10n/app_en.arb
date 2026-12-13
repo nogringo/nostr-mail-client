@@ -1471,6 +1471,14 @@
   "@composeAddRecipient": { "description": "Error toast when trying to send with no recipients" },
   "composeSendFailed": "Failed to send email",
   "@composeSendFailed": { "description": "Error toast when sending an email fails" },
+  "composeRecipientLanguages": "{name} speaks {languages}",
+  "@composeRecipientLanguages": {
+    "description": "Inline text under the recipient chips, one line per Nostr recipient whose profile languages (NIP-24) include none of the sender's. `languages` is a comma-separated list of language names, each in its own language (日本語, Deutsch).",
+    "placeholders": {
+      "name": { "type": "String" },
+      "languages": { "type": "String" }
+    }
+  },
   "composeRecipientsUnreachable": "{count, plural, one{{names} has no relay list and can't receive emails} other{{names} have no relay list and can't receive emails}}",
   "@composeRecipientsUnreachable": {
     "description": "Inline text under the recipient chips, and error toast when sending, naming the Nostr recipients without NIP-65 read relays. `names` is a comma-separated list of display names, `count` how many there are.",

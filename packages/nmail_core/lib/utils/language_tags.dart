@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:collection/collection.dart';
 
 /// Ordered like `language_names.dart`: Latin scripts by native name, then the
@@ -268,7 +270,29 @@ String? normalizeLanguageTag(String input) {
   ].join('-');
 }
 
+/// The tag of [locale] without its region.
+String? localeLanguageTag(Locale locale) => normalizeLanguageTag(
+  Locale.fromSubtags(
+    languageCode: locale.languageCode,
+    scriptCode: locale.scriptCode,
+  ).toLanguageTag(),
+);
+
 String _primaryLanguage(String tag) => tag.split('-').first.toLowerCase();
+
+/// Names of [theirs], or none when one of them is in [mine]: a language in
+/// common, whatever its region or script, is enough to write in.
+List<String> foreignLanguageNames(
+  Iterable<String> theirs,
+  Iterable<String> mine,
+) {
+  final known = theirs.where((tag) => languageTagName(tag) != null);
+  final myLanguages = mine.map(_primaryLanguage).toSet();
+  if (known.any((tag) => myLanguages.contains(_primaryLanguage(tag)))) {
+    return [];
+  }
+  return known.map((tag) => languageTagName(tag)!).toSet().toList();
+}
 
 /// Name of the language of [tag] (`es-AR` gives Español): native when listed,
 /// English otherwise.

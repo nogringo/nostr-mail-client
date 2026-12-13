@@ -34,12 +34,7 @@ class ProfileLanguagesSection extends StatelessWidget {
         Localizations.localeOf(context),
         ...WidgetsBinding.instance.platformDispatcher.locales,
       ])
-        ?normalizeLanguageTag(
-          Locale.fromSubtags(
-            languageCode: locale.languageCode,
-            scriptCode: locale.scriptCode,
-          ).toLanguageTag(),
-        ),
+        ?localeLanguageTag(locale),
     }.toList();
 
     return Column(

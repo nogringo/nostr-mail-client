@@ -1994,6 +1994,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get composeSendFailed => '发送邮件失败';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return '$name 使用的语言：$languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

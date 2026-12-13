@@ -2149,6 +2149,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get composeSendFailed => 'Échec de l\'envoi de l\'e-mail';
 
   @override
+  String composeRecipientLanguages(String name, String languages) {
+    return 'Langues parlées par $name : $languages';
+  }
+
+  @override
   String composeRecipientsUnreachable(int count, String names) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

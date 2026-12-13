@@ -15,6 +15,7 @@ import 'quill_editor_styles.dart';
 import 'quill_toolbar_view.dart';
 import 'quoted_email_view.dart';
 import 'recipient_autocomplete.dart';
+import 'recipient_languages_text.dart';
 import 'schedule_banner.dart';
 import 'unreachable_recipients_text.dart';
 
@@ -46,6 +47,7 @@ class ScrollableContentView extends StatelessWidget {
                 controller: controller,
                 recipients: controller.recipients,
               ),
+              RecipientLanguagesText(recipients: controller.recipients),
             ],
             Row(
               children: [
@@ -107,6 +109,7 @@ class ScrollableContentView extends StatelessWidget {
                   controller: controller,
                   recipients: controller.ccRecipients,
                 ),
+                RecipientLanguagesText(recipients: controller.ccRecipients),
               ],
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -132,6 +135,7 @@ class ScrollableContentView extends StatelessWidget {
                   controller: controller,
                   recipients: controller.bccRecipients,
                 ),
+                RecipientLanguagesText(recipients: controller.bccRecipients),
               ],
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),

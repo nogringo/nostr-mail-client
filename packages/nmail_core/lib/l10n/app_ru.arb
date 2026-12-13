@@ -759,6 +759,7 @@
   "composeInvalidRecipient": "Неверный формат получателя",
   "composeAddRecipient": "Добавьте хотя бы одного получателя",
   "composeSendFailed": "Не удалось отправить письмо",
+  "composeRecipientLanguages": "Языки, на которых говорит {name}: {languages}",
   "composeRecipientsUnreachable": "{count, plural, other{{names}: нет списка реле, получение писем невозможно}}",
   "composeRecipientsUnchecked": "{count, plural, one{Не удалось проверить, может ли {names} получать письма. Проверьте подключение.} other{Не удалось проверить, могут ли {names} получать письма. Проверьте подключение.}}",
   "composeRecipientsUncheckedQueued": "{count, plural, one{Пока не удалось проверить, может ли {names} получать письма. Письмо уйдёт, как только вы снова будете в сети.} other{Пока не удалось проверить, могут ли {names} получать письма. Письмо уйдёт, как только вы снова будете в сети.}}",
