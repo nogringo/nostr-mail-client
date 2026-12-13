@@ -9,18 +9,14 @@ environment:
 resolution: workspace
 
 dependencies:
-  nmail_core: ^0.0.1
   flutter:
     sdk: flutter
+  get_it: ^9.3.0
+  nmail_core: ^0.0.1
   unifiedpush: ^6.2.0
   unifiedpush_ui: ^0.2.0
-  get_it: ^9.3.0
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^6.0.0
-  flutter_launcher_icons: ^0.14.4
   blossom_cache: ^0.5.0
   blossom_upload_queue_shim_for_ndk: ^0.12.0
   broadcast_queue_shim_for_ndk: ^0.8.3
@@ -28,14 +24,18 @@ dev_dependencies:
   crypto: ^3.0.7
   drift: ^2.35.0
   enough_mail_plus: ^2.2.4
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
   flutter_secure_storage: ^11.2.0
+  flutter_test:
+    sdk: flutter
   idb_shim: ^2.9.2
+  image: ^4.13.1
   ndk: ^0.11.0-dev.3
   ndk_flutter: ^0.10.3-dev.3
   nostr_mail: ^9.0.0
   sembast: ^3.8.9+1
   sync_engine_shim_for_ndk: ^0.9.1
-  image: ^4.13.1
 
 flutter_launcher_icons:
   macos:
