@@ -183,15 +183,25 @@ class CommunityThemeController extends ChangeNotifier {
       ]..sort((a, b) => b.createdAt.compareTo(a.createdAt))).firstOrNull;
 
       final content = current?.content ?? '';
+      // Lists written before NIP-44.
+      final isNip04 = content.contains('?iv=');
+      // The same plaintext ndk.lists keeps, so a version the themes page
+      // already read never asks the signer.
       final decrypted = content.isEmpty
           ? '[]'
-          : content.contains('?iv=')
-          // Lists written before NIP-44.
-          // ignore: deprecated_member_use
-          ? await account.signer.decrypt(content, account.pubkey)
-          : await account.signer.decryptNip44(
-              ciphertext: content,
-              senderPubKey: account.pubkey,
+          : await ndk.decryptedEventPayloads.loadOrDecrypt(
+              event: current!,
+              viewerPubKey: account.pubkey,
+              scheme: isNip04
+                  ? DecryptedPayloadScheme.nip04
+                  : DecryptedPayloadScheme.nip44,
+              decrypt: () => isNip04
+                  // ignore: deprecated_member_use
+                  ? account.signer.decrypt(content, account.pubkey)
+                  : account.signer.decryptNip44(
+                      ciphertext: content,
+                      senderPubKey: account.pubkey,
+                    ),
             );
       final privateTags = jsonDecode(decrypted!) as List<dynamic>;
       final publicTags = current?.tags ?? [];
@@ -204,20 +214,28 @@ class CommunityThemeController extends ChangeNotifier {
       );
 
       if (!alreadyMuted) {
+        final plaintext = jsonEncode([
+          ...privateTags,
+          [Nip51List.kPubkey, pubkey],
+        ]);
         final unsigned = Nip01Event(
           pubKey: account.pubkey,
           kind: Nip51List.kMute,
           tags: publicTags,
           content: (await account.signer.encryptNip44(
-            plaintext: jsonEncode([
-              ...privateTags,
-              [Nip51List.kPubkey, pubkey],
-            ]),
+            plaintext: plaintext,
             recipientPubKey: account.pubkey,
           ))!,
         );
         final signed = await account.signer.sign(unsigned);
         await ndk.config.cache.saveEvent(signed);
+        // Reading back the version just written then never asks the signer.
+        await ndk.decryptedEventPayloads.loadOrDecrypt(
+          event: signed,
+          viewerPubKey: account.pubkey,
+          scheme: DecryptedPayloadScheme.nip44,
+          decrypt: () async => plaintext,
+        );
         await GetIt.I<OfflineBroadcast>().broadcast(
           signed,
           relaySet: UrlSet.outbox(account.pubkey),
