@@ -2584,6 +2584,18 @@ abstract class AppLocalizations {
   /// **'Anyone can see this name, not just the people you write to.'**
   String get authDisplayNamePublicHelper;
 
+  /// Switch on the registration form, on by default: the app language goes in the languages field of the public Nostr profile (NIP-24). Its subtitle is the language name
+  ///
+  /// In en, this message translates to:
+  /// **'Show my language publicly'**
+  String get authShareLanguage;
+
+  /// Subtitle of the registration switch that publishes the app language in the profile. `language` is the language name in its own language (Français).
+  ///
+  /// In en, this message translates to:
+  /// **'{language}. People who write to you will know which language to use.'**
+  String authShareLanguageBenefit(String language);
+
   /// Link that returns from the registration form to the login form
   ///
   /// In en, this message translates to:

@@ -988,6 +988,15 @@
   "@authDisplayNameHint": { "description": "Placeholder example for the display name input" },
   "authDisplayNamePublicHelper": "Anyone can see this name, not just the people you write to.",
   "@authDisplayNamePublicHelper": { "description": "Helper text under the display name field at registration: the name is published in the public Nostr profile" },
+  "authShareLanguage": "Show my language publicly",
+  "@authShareLanguage": { "description": "Switch on the registration form, on by default: the app language goes in the languages field of the public Nostr profile (NIP-24). Its subtitle is the language name" },
+  "authShareLanguageBenefit": "{language}. People who write to you will know which language to use.",
+  "@authShareLanguageBenefit": {
+    "description": "Subtitle of the registration switch that publishes the app language in the profile. `language` is the language name in its own language (Français).",
+    "placeholders": {
+      "language": { "type": "String" }
+    }
+  },
   "authBackToLogin": "Back to login",
   "@authBackToLogin": { "description": "Link that returns from the registration form to the login form" },
   "authUnableRetrieveCode": "Unable to retrieve sync code",

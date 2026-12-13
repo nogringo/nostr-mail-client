@@ -539,6 +539,8 @@
   "authDisplayNameLabel": "Näyttönimi",
   "authDisplayNameHint": "esim. Liisa",
   "authDisplayNamePublicHelper": "Kuka tahansa näkee tämän nimen, ei vain ne, joille kirjoitat.",
+  "authShareLanguage": "Näytä kieleni julkisesti",
+  "authShareLanguageBenefit": "{language}. Sinulle kirjoittavat näkevät, mitä kieltä puhut.",
   "authBackToLogin": "Palaa kirjautumiseen",
   "authUnableRetrieveCode": "Synkronointikoodia ei voi hakea",
   "authYourSyncCode": "Synkronointikoodisi",

@@ -534,6 +534,8 @@
   "authDisplayNameLabel": "表示名",
   "authDisplayNameHint": "例: アリス",
   "authDisplayNamePublicHelper": "この名前は、メールの相手だけでなく誰でも見ることができます。",
+  "authShareLanguage": "使用言語を公開する",
+  "authShareLanguageBenefit": "{language}。メールを書く人に、あなたの言語が伝わります。",
   "authBackToLogin": "ログイン画面に戻る",
   "authUnableRetrieveCode": "同期コードを取得できませんでした",
   "authYourSyncCode": "あなたの同期コード",

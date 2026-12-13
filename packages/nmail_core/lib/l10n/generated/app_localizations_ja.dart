@@ -1356,6 +1356,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDisplayNamePublicHelper => 'この名前は、メールの相手だけでなく誰でも見ることができます。';
 
   @override
+  String get authShareLanguage => '使用言語を公開する';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language。メールを書く人に、あなたの言語が伝わります。';
+  }
+
+  @override
   String get authBackToLogin => 'ログイン画面に戻る';
 
   @override

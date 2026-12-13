@@ -1468,6 +1468,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Это имя видно всем, а не только тем, кому вы пишете.';
 
   @override
+  String get authShareLanguage => 'Показывать мой язык всем';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language. Те, кто вам пишет, будут знать, на каком языке писать.';
+  }
+
+  @override
   String get authBackToLogin => 'Назад ко входу';
 
   @override

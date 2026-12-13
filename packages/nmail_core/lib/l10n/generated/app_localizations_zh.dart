@@ -1344,6 +1344,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authDisplayNamePublicHelper => '任何人都能看到此名称，不仅限于您的收件人。';
 
   @override
+  String get authShareLanguage => '公开显示我的语言';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language。给您写信的人会知道该用哪种语言。';
+  }
+
+  @override
   String get authBackToLogin => '返回登录';
 
   @override

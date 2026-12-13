@@ -534,6 +534,8 @@
   "authDisplayNameLabel": "Отображаемое имя",
   "authDisplayNameHint": "например, Алиса",
   "authDisplayNamePublicHelper": "Это имя видно всем, а не только тем, кому вы пишете.",
+  "authShareLanguage": "Показывать мой язык всем",
+  "authShareLanguageBenefit": "{language}. Те, кто вам пишет, будут знать, на каком языке писать.",
   "authBackToLogin": "Назад ко входу",
   "authUnableRetrieveCode": "Не удалось получить код синхронизации",
   "authYourSyncCode": "Ваш код синхронизации",

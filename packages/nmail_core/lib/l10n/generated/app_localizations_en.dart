@@ -1446,6 +1446,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Anyone can see this name, not just the people you write to.';
 
   @override
+  String get authShareLanguage => 'Show my language publicly';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language. People who write to you will know which language to use.';
+  }
+
+  @override
   String get authBackToLogin => 'Back to login';
 
   @override

@@ -19,6 +19,7 @@ import 'package:nmail_core/services/metadata_service.dart';
 import 'package:nmail_core/services/account_local_data_service.dart';
 import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/push_subscription_service.dart';
+import 'package:nmail_core/utils/language_tags.dart';
 import 'package:nmail_core/utils/primary_email.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,7 @@ class AuthController {
   /// RelaySetupView until one is found or created.
   final needsRelayListSetup = ValueNotifier(false);
   final usernameController = TextEditingController();
+  final shareLanguage = ValueNotifier(true);
   final userMetadata = ValueNotifier<Metadata?>(null);
   final accountPubkeys = ValueNotifier<List<String>>(const []);
   final activePubkey = ValueNotifier<String?>(null);
@@ -90,6 +92,7 @@ class AuthController {
       isLoggedIn,
       showMoreOptions,
       isRegistering,
+      shareLanguage,
       showSyncCodeExplanation,
       needsRelayListSetup,
       userMetadata,
@@ -172,6 +175,17 @@ class AuthController {
     }
   }
 
+  /// The language the app is shown in, unless it is only the English fallback
+  /// for system languages the app does not offer.
+  String? appLanguageTag(BuildContext context) {
+    final appLocale = Localizations.localeOf(context);
+    final isChosen = GetIt.I<SettingsController>().locale.value != null;
+    final isSystem = WidgetsBinding.instance.platformDispatcher.locales.any(
+      (locale) => locale.languageCode == appLocale.languageCode,
+    );
+    return isChosen || isSystem ? localeLanguageTag(appLocale) : null;
+  }
+
   Future<void> register() async {
     final isEmpty = usernameController.text.trim().isEmpty;
     final context = AppRouter.rootContext;
@@ -187,6 +201,10 @@ class AuthController {
     if (isEmpty) return;
 
     isLoading.value = true;
+
+    final language = shareLanguage.value && context != null
+        ? appLanguageTag(context)
+        : null;
 
     final keyPair = Bip340.generatePrivateKey();
     ndk.accounts.loginPrivateKey(
@@ -205,6 +223,7 @@ class AuthController {
       name: formattedName,
       displayName: rawName,
     );
+    if (language != null) metadata.setCustomField('languages', [language]);
 
     final relays = {
       for (var r in NostrConfig.recommendedInboxOutboxRelays)
@@ -325,6 +344,7 @@ class AuthController {
 
     // Clear registration state
     usernameController.clear();
+    shareLanguage.value = true;
     isRegistering.value = false;
 
     isLoading.value = false;

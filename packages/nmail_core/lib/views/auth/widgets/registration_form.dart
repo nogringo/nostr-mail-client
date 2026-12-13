@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 
 import '../../../controllers/auth_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/utils/language_tags.dart';
 
 class RegistrationForm extends StatelessWidget {
   const RegistrationForm({super.key});
@@ -12,10 +13,12 @@ class RegistrationForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final language = controller.appLanguageTag(context);
     return ListenableBuilder(
       listenable: Listenable.merge([
         controller.isLoading,
         controller.usernameController,
+        controller.shareLanguage,
       ]),
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -42,6 +45,24 @@ class RegistrationForm extends StatelessWidget {
               prefixIcon: const Icon(Icons.person_outline),
             ),
           ),
+          if (language != null) ...[
+            const SizedBox(height: 8),
+            SwitchListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              title: Text(l.authShareLanguage),
+              subtitle: Text(
+                l.authShareLanguageBenefit(
+                  languageTagName(language) ?? language,
+                ),
+              ),
+              value: controller.shareLanguage.value,
+              onChanged: controller.isLoading.value
+                  ? null
+                  : (value) => controller.shareLanguage.value = value,
+            ),
+          ],
           const SizedBox(height: 24),
           OutlinedButton(
             onPressed:

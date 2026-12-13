@@ -534,6 +534,8 @@
   "authDisplayNameLabel": "显示名称",
   "authDisplayNameHint": "例如 Alice",
   "authDisplayNamePublicHelper": "任何人都能看到此名称，不仅限于您的收件人。",
+  "authShareLanguage": "公开显示我的语言",
+  "authShareLanguageBenefit": "{language}。给您写信的人会知道该用哪种语言。",
   "authBackToLogin": "返回登录",
   "authUnableRetrieveCode": "无法获取同步码",
   "authYourSyncCode": "您的同步码",

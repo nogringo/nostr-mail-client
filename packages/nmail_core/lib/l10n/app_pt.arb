@@ -543,6 +543,8 @@
   "authDisplayNameLabel": "Nome de exibição",
   "authDisplayNameHint": "ex. Alice",
   "authDisplayNamePublicHelper": "Qualquer pessoa pode ver este nome, não apenas as pessoas a quem escreve.",
+  "authShareLanguage": "Mostrar publicamente o meu idioma",
+  "authShareLanguageBenefit": "{language}. Quem lhe escrever saberá que idioma usar.",
   "authBackToLogin": "Voltar ao início de sessão",
   "authUnableRetrieveCode": "Não foi possível recuperar o código de sincronização",
   "authYourSyncCode": "Seu código de sincronização",

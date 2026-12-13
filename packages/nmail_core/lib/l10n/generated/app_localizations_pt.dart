@@ -1473,6 +1473,14 @@ class AppLocalizationsPt extends AppLocalizations {
       'Qualquer pessoa pode ver este nome, não apenas as pessoas a quem escreve.';
 
   @override
+  String get authShareLanguage => 'Mostrar publicamente o meu idioma';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language. Quem lhe escrever saberá que idioma usar.';
+  }
+
+  @override
   String get authBackToLogin => 'Voltar ao início de sessão';
 
   @override
@@ -4431,6 +4439,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get authDisplayNamePublicHelper =>
       'Qualquer pessoa pode ver este nome, não só as pessoas para quem você escreve.';
+
+  @override
+  String get authShareLanguage => 'Mostrar meu idioma publicamente';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language. Quem escrever para você saberá qual idioma usar.';
+  }
 
   @override
   String get authBackToLogin => 'Voltar para login';

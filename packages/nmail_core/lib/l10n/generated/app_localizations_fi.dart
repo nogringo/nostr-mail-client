@@ -1451,6 +1451,14 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kuka tahansa näkee tämän nimen, ei vain ne, joille kirjoitat.';
 
   @override
+  String get authShareLanguage => 'Näytä kieleni julkisesti';
+
+  @override
+  String authShareLanguageBenefit(String language) {
+    return '$language. Sinulle kirjoittavat näkevät, mitä kieltä puhut.';
+  }
+
+  @override
   String get authBackToLogin => 'Palaa kirjautumiseen';
 
   @override
