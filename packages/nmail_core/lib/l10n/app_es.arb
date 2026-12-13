@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "Remitentes en Solicitudes",
   "settingsAutoDownloadSmallOnly": "Solo correos pequeños",
   "settingsAutoDownloadAlways": "Siempre",
-  "settingsAutoDownloadUpTo": "Hasta {size}"
+  "settingsAutoDownloadUpTo": "Hasta {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} solicitud esperando a tu firmante} other{{count} solicitudes esperando a tu firmante}}",
+  "signerRequestsTitle": "Esperando a tu firmante",
+  "signerRequestsHint": "{kind, select, browserExtension{Aprueba desde tu extensión del navegador.} signerApp{Aprueba desde tu app de firma.} bunker{Aprueba desde tu firmante remoto.} other{Aprueba desde tu firmante.}}",
+  "signerRequestsSign": "{count, plural, one{{count} firma} other{{count} firmas}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} cifrado} other{{count} cifrados}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} descifrado} other{{count} descifrados}}",
+  "signerRequestsConnect": "{count, plural, one{{count} solicitud de conexión} other{{count} solicitudes de conexión}}"
 }

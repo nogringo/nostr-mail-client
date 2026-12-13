@@ -23,7 +23,6 @@ import 'package:window_manager/window_manager.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'package:nmail_core/app/config/distribution_config.dart';
-import 'package:nmail_core/app/widgets/pending_requests_overlay.dart';
 import 'package:nmail_core/app/widgets/window_caption_bar.dart';
 import 'package:nmail_core/app/routes/app_router.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
@@ -325,7 +324,6 @@ class MainApp extends StatelessWidget {
                         right: 0,
                         child: WindowCaptionBar(),
                       ),
-                      const PendingRequestsOverlay(),
                     ],
                   ),
                 );
@@ -333,7 +331,7 @@ class MainApp extends StatelessWidget {
                 if (PlatformHelper.isMacOS) return shell;
                 return DragToResizeArea(child: shell);
               }
-              return Stack(children: [child!, const PendingRequestsOverlay()]);
+              return child!;
             },
           ),
         );

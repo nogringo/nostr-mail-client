@@ -5,6 +5,7 @@ import 'package:nmail_core/utils/responsive_helper.dart';
 import 'widgets/background_section.dart';
 import 'widgets/community_themes_section.dart';
 import 'widgets/theme_mode_section.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class AppearanceSettingsView extends StatelessWidget {
   const AppearanceSettingsView({super.key});
@@ -14,7 +15,11 @@ class AppearanceSettingsView extends StatelessWidget {
     final l = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsAppearance)),
+      appBar: AppBar(
+        title: Text(l.settingsAppearance),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

@@ -8,6 +8,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'widgets/identities_empty_state.dart';
 import 'widgets/identities_list.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class IdentitiesView extends StatelessWidget {
   const IdentitiesView({super.key});
@@ -22,6 +23,8 @@ class IdentitiesView extends StatelessWidget {
         title: Text(l.identitiesTitle),
         actionsPadding: .only(right: 8),
         actions: [
+          const SignerRequestsButton(),
+          const SizedBox(width: 8),
           ListenableBuilder(
             listenable: controller,
             builder: (context, _) {

@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "Отправители в Запросах",
   "settingsAutoDownloadSmallOnly": "Только небольшие письма",
   "settingsAutoDownloadAlways": "Всегда",
-  "settingsAutoDownloadUpTo": "До {size}"
+  "settingsAutoDownloadUpTo": "До {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} запрос ждёт подтверждения} few{{count} запроса ждут подтверждения} many{{count} запросов ждут подтверждения} other{{count} запроса ждут подтверждения}}",
+  "signerRequestsTitle": "Ожидание подтверждения",
+  "signerRequestsHint": "{kind, select, browserExtension{Подтвердите в расширении браузера.} signerApp{Подтвердите в приложении для подписи.} bunker{Подтвердите в удалённом подписанте.} other{Подтвердите в вашем подписанте.}}",
+  "signerRequestsSign": "{count, plural, one{{count} подпись} few{{count} подписи} many{{count} подписей} other{{count} подписи}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} шифрование} few{{count} шифрования} many{{count} шифрований} other{{count} шифрования}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} расшифровка} few{{count} расшифровки} many{{count} расшифровок} other{{count} расшифровки}}",
+  "signerRequestsConnect": "{count, plural, one{{count} запрос на подключение} few{{count} запроса на подключение} many{{count} запросов на подключение} other{{count} запроса на подключение}}"
 }

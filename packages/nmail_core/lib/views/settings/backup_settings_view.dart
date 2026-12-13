@@ -7,6 +7,7 @@ import 'package:nmail_core/widgets/controller_builder.dart';
 import 'widgets/settings_action_tile.dart';
 import 'widgets/settings_group.dart';
 import 'widgets/settings_section_header.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class BackupSettingsView extends StatelessWidget {
   const BackupSettingsView({super.key});
@@ -19,7 +20,11 @@ class BackupSettingsView extends StatelessWidget {
     return ControllerBuilder(
       create: BackupController.new,
       builder: (context, controller) => Scaffold(
-        appBar: AppBar(title: Text(l.settingsBackup)),
+        appBar: AppBar(
+          title: Text(l.settingsBackup),
+          actionsPadding: .only(right: 8),
+          actions: const [SignerRequestsButton()],
+        ),
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(

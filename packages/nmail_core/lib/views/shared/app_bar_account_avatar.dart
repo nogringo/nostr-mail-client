@@ -15,37 +15,41 @@ class AppBarAccountAvatar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final auth = GetIt.I<AuthController>();
 
-    return AccountMenu(
-      alignmentOffset: const Offset(
-        -(LayoutConstants.accountMenuWidth - 36),
-        8,
-      ),
-      builder: (context, menuController, child) {
-        return Semantics(
-          label: l.inboxAccount,
-          button: true,
-          child: GestureDetector(
-            onTap: () {
-              if (menuController.isOpen) {
-                menuController.close();
-              } else {
-                menuController.open();
-              }
-            },
-            child: ListenableBuilder(
-              listenable: Listenable.merge([
-                auth.activePubkey,
-                auth.userMetadata,
-              ]),
-              builder: (context, _) => NostrAvatar(
-                pubkey: auth.currentPubkey!,
-                metadata: auth.userMetadata.value,
-                radius: 18,
+    // Outside the anchor: the menu's offset assumes the avatar's own width.
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 8),
+      child: AccountMenu(
+        alignmentOffset: const Offset(
+          -(LayoutConstants.accountMenuWidth - 36),
+          8,
+        ),
+        builder: (context, menuController, child) {
+          return Semantics(
+            label: l.inboxAccount,
+            button: true,
+            child: GestureDetector(
+              onTap: () {
+                if (menuController.isOpen) {
+                  menuController.close();
+                } else {
+                  menuController.open();
+                }
+              },
+              child: ListenableBuilder(
+                listenable: Listenable.merge([
+                  auth.activePubkey,
+                  auth.userMetadata,
+                ]),
+                builder: (context, _) => NostrAvatar(
+                  pubkey: auth.currentPubkey!,
+                  metadata: auth.userMetadata.value,
+                  radius: 18,
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

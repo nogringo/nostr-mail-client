@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "Expéditeurs à approuver",
   "settingsAutoDownloadSmallOnly": "Petits e-mails seulement",
   "settingsAutoDownloadAlways": "Toujours",
-  "settingsAutoDownloadUpTo": "Jusqu'à {size}"
+  "settingsAutoDownloadUpTo": "Jusqu'à {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} demande en attente de votre signataire} other{{count} demandes en attente de votre signataire}}",
+  "signerRequestsTitle": "En attente de votre signataire",
+  "signerRequestsHint": "{kind, select, browserExtension{À valider dans votre extension de navigateur.} signerApp{À valider dans votre application de signature.} bunker{À valider dans votre signataire distant.} other{À valider dans votre signataire.}}",
+  "signerRequestsSign": "{count, plural, one{{count} signature} other{{count} signatures}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} chiffrement} other{{count} chiffrements}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} déchiffrement} other{{count} déchiffrements}}",
+  "signerRequestsConnect": "{count, plural, one{{count} demande de connexion} other{{count} demandes de connexion}}"
 }

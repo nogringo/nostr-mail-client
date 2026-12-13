@@ -2892,6 +2892,75 @@ class AppLocalizationsPt extends AppLocalizations {
   String settingsAutoDownloadUpTo(String size) {
     return 'Até $size';
   }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pedidos à espera do seu assinante',
+      one: '$count pedido à espera do seu assinante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signerRequestsTitle => 'À espera do seu assinante';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': 'Aprove na sua extensão do navegador.',
+      'signerApp': 'Aprove na sua aplicação de assinatura.',
+      'bunker': 'Aprove no seu assinante remoto.',
+      'other': 'Aprove no seu assinante.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '$count assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count encriptações',
+      one: '$count encriptação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count desencriptações',
+      one: '$count desencriptação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pedidos de ligação',
+      one: '$count pedido de ligação',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -5777,5 +5846,74 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String settingsAutoDownloadUpTo(String size) {
     return 'Até $size';
+  }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solicitações aguardando seu assinante',
+      one: '$count solicitação aguardando seu assinante',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signerRequestsTitle => 'Aguardando seu assinante';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': 'Aprove na sua extensão do navegador.',
+      'signerApp': 'Aprove no seu app de assinatura.',
+      'bunker': 'Aprove no seu assinante remoto.',
+      'other': 'Aprove no seu assinante.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count assinaturas',
+      one: '$count assinatura',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count criptografias',
+      one: '$count criptografia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count descriptografias',
+      one: '$count descriptografia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solicitações de conexão',
+      one: '$count solicitação de conexão',
+    );
+    return '$_temp0';
   }
 }

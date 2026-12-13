@@ -10,6 +10,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import '../../widgets/nostr_avatar.dart';
 import 'account_menu.dart';
 import 'layout_constants.dart';
+import 'signer_requests_button.dart';
 
 class LeftRail extends StatelessWidget {
   const LeftRail({super.key});
@@ -60,6 +61,7 @@ class LeftRail extends StatelessWidget {
             onPressed: () => context.go(AppRoutes.contacts),
           ),
           const Spacer(),
+          const SignerRequestsButton.rail(),
           // Settings
           ValueListenableBuilder(
             valueListenable: GetIt.I<AppUpdateService>().availableUpdate,

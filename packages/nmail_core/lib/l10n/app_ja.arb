@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "リクエストの差出人",
   "settingsAutoDownloadSmallOnly": "小さいメールのみ",
   "settingsAutoDownloadAlways": "常に",
-  "settingsAutoDownloadUpTo": "{size} まで"
+  "settingsAutoDownloadUpTo": "{size} まで",
+  "signerRequestsWaiting": "署名の承認待ちのリクエスト {count} 件",
+  "signerRequestsTitle": "署名の承認待ち",
+  "signerRequestsHint": "{kind, select, browserExtension{ブラウザ拡張機能で承認してください。} signerApp{署名アプリで承認してください。} bunker{リモート署名で承認してください。} other{署名ツールで承認してください。}}",
+  "signerRequestsSign": "署名 {count} 件",
+  "signerRequestsEncrypt": "暗号化 {count} 件",
+  "signerRequestsDecrypt": "復号 {count} 件",
+  "signerRequestsConnect": "接続リクエスト {count} 件"
 }

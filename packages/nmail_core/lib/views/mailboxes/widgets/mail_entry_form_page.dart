@@ -5,6 +5,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'mail_entry_form_fields.dart';
 import 'mail_entry_form_title.dart';
 import 'mail_entry_save_error.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 /// The folder or tag form as a full-screen dialog, on phones.
 class MailEntryFormPage extends StatelessWidget {
@@ -33,6 +34,8 @@ class MailEntryFormPage extends StatelessWidget {
         title: Text(mailEntryFormTitle(l, controller)),
         actionsPadding: const EdgeInsets.only(right: 8),
         actions: [
+          const SignerRequestsButton(),
+          const SizedBox(width: 8),
           ListenableBuilder(
             listenable: controller,
             builder: (context, _) => FilledButton(

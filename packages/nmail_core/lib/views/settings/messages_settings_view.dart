@@ -12,6 +12,7 @@ import 'widgets/screen_security_tile.dart';
 import 'widgets/settings_group.dart';
 import 'widgets/settings_section_header.dart';
 import 'widgets/signatures_nav_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class MessagesSettingsView extends StatelessWidget {
   const MessagesSettingsView({super.key});
@@ -22,7 +23,11 @@ class MessagesSettingsView extends StatelessWidget {
     final settings = GetIt.I<SettingsController>();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsMessages)),
+      appBar: AppBar(
+        title: Text(l.settingsMessages),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

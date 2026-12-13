@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "请求中的发件人",
   "settingsAutoDownloadSmallOnly": "仅限小邮件",
   "settingsAutoDownloadAlways": "始终",
-  "settingsAutoDownloadUpTo": "最多 {size}"
+  "settingsAutoDownloadUpTo": "最多 {size}",
+  "signerRequestsWaiting": "{count} 个请求正在等待签名器",
+  "signerRequestsTitle": "等待签名器批准",
+  "signerRequestsHint": "{kind, select, browserExtension{请在浏览器扩展中批准。} signerApp{请在签名应用中批准。} bunker{请在远程签名器中批准。} other{请在签名器中批准。}}",
+  "signerRequestsSign": "{count} 个签名",
+  "signerRequestsEncrypt": "{count} 个加密",
+  "signerRequestsDecrypt": "{count} 个解密",
+  "signerRequestsConnect": "{count} 个连接请求"
 }

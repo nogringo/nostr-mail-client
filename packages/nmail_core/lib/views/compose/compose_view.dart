@@ -7,6 +7,7 @@ import 'package:nmail_core/views/compose/widgets/bottom_toolbar_view.dart';
 import 'package:nmail_core/views/compose/widgets/discard_draft_button.dart';
 import 'package:nmail_core/views/compose/widgets/scrollable_content_view.dart';
 import 'package:nmail_core/views/compose/widgets/send_button_menu.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
@@ -48,6 +49,7 @@ class ComposeView extends StatelessWidget {
           actionsPadding: .only(right: 8),
           actions: [
             if (!isWide) ...[
+              const SignerRequestsButton(),
               if (!controller.isEditingScheduled)
                 DiscardDraftButton(controller: controller),
               const SizedBox(width: 4),

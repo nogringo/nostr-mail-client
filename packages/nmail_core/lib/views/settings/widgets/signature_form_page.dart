@@ -5,6 +5,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'signature_form_error_text.dart';
 import 'signature_form_fields.dart';
 import 'signature_form_title.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 /// The signature form as a full-screen dialog, on phones.
 class SignatureFormPage extends StatelessWidget {
@@ -33,6 +34,8 @@ class SignatureFormPage extends StatelessWidget {
         title: Text(signatureFormTitle(l, controller)),
         actionsPadding: const EdgeInsets.only(right: 8),
         actions: [
+          const SignerRequestsButton(),
+          const SizedBox(width: 8),
           ListenableBuilder(
             listenable: controller,
             builder: (context, _) => FilledButton(

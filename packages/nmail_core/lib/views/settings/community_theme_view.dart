@@ -6,6 +6,7 @@ import 'package:nmail_core/controllers/community_theme_controller.dart';
 import 'widgets/community_theme_details.dart';
 import 'widgets/community_theme_menu.dart';
 import 'widgets/community_theme_not_found.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class CommunityThemeView extends StatelessWidget {
   const CommunityThemeView({super.key});
@@ -23,6 +24,7 @@ class CommunityThemeView extends StatelessWidget {
             title: theme == null ? null : Text(theme.title),
             actionsPadding: .only(right: 8),
             actions: [
+              const SignerRequestsButton(),
               if (theme != null &&
                   theme.pubkey != GetIt.I<Ndk>().accounts.getPublicKey())
                 CommunityThemeMenu(theme: theme),

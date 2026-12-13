@@ -2676,4 +2676,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String settingsAutoDownloadUpTo(String size) {
     return '$size まで';
   }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    return '署名の承認待ちのリクエスト $count 件';
+  }
+
+  @override
+  String get signerRequestsTitle => '署名の承認待ち';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': 'ブラウザ拡張機能で承認してください。',
+      'signerApp': '署名アプリで承認してください。',
+      'bunker': 'リモート署名で承認してください。',
+      'other': '署名ツールで承認してください。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    return '署名 $count 件';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    return '暗号化 $count 件';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    return '復号 $count 件';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    return '接続リクエスト $count 件';
+  }
 }

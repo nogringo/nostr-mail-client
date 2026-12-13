@@ -8,6 +8,7 @@ import 'widgets/display_name_field.dart';
 import 'widgets/local_part_section.dart';
 import 'widgets/bridge_section.dart';
 import 'widgets/preview_section.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class CreateIdentityView extends StatelessWidget {
   const CreateIdentityView({super.key});
@@ -28,6 +29,8 @@ class CreateIdentityView extends StatelessWidget {
             title: Text(l.createIdentityTitle),
             actionsPadding: .only(right: 8),
             actions: [
+              const SignerRequestsButton(),
+              const SizedBox(width: 8),
               FilledButton(
                 onPressed: (controller.isSaving || !controller.isFormValid)
                     ? null

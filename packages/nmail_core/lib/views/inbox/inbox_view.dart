@@ -13,6 +13,7 @@ import 'package:nmail_core/utils/toast_helper.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/utils/run_sender_verdict.dart';
 import '../shared/app_bar_account_avatar.dart';
+import '../shared/signer_requests_button.dart';
 import '../mailboxes/widgets/show_move_to_picker.dart';
 import '../mailboxes/widgets/show_tags_picker.dart';
 import '../shared/layout_constants.dart';
@@ -186,7 +187,7 @@ class InboxView extends StatelessWidget {
                           tooltip: l.inboxSearch,
                           onPressed: () => controller.enterSearchMode(),
                         ),
-                        const SizedBox(width: 8),
+                        const SignerRequestsButton(),
                         const AppBarAccountAvatar(),
                       ],
                     ),

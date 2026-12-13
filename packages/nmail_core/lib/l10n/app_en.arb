@@ -1874,5 +1874,19 @@
   "settingsAutoDownloadAlways": "Always",
   "@settingsAutoDownloadAlways": {"description": "Automatic download limit choice: emails are downloaded whatever their size"},
   "settingsAutoDownloadUpTo": "Up to {size}",
-  "@settingsAutoDownloadUpTo": {"description": "Automatic download limit choice: emails are downloaded up to this size. size is already formatted, e.g. 1 MB", "placeholders": {"size": {"type": "String"}}}
+  "@settingsAutoDownloadUpTo": {"description": "Automatic download limit choice: emails are downloaded up to this size. size is already formatted, e.g. 1 MB", "placeholders": {"size": {"type": "String"}}},
+  "signerRequestsWaiting": "{count, plural, one{{count} request waiting for your signer} other{{count} requests waiting for your signer}}",
+  "@signerRequestsWaiting": {"description": "Tooltip and screen reader label of the button that appears while requests wait for the user's external signer (browser extension, signer app or remote signer)", "placeholders": {"count": {"type": "int"}}},
+  "signerRequestsTitle": "Waiting for your signer",
+  "@signerRequestsTitle": {"description": "Title of the menu listing the requests that wait for the user's external signer"},
+  "signerRequestsHint": "{kind, select, browserExtension{Approve in your browser extension.} signerApp{Approve in your signer app.} bunker{Approve in your remote signer.} other{Approve in your signer.}}",
+  "@signerRequestsHint": {"description": "Line under the title of that menu: where to approve the requests. kind is the account's signer: browserExtension (NIP-07), signerApp (NIP-55, e.g. Amber), bunker (NIP-46 remote signer) or another", "placeholders": {"kind": {"type": "String"}}},
+  "signerRequestsSign": "{count, plural, one{{count} signature} other{{count} signatures}}",
+  "@signerRequestsSign": {"description": "Row of that menu: events waiting to be signed", "placeholders": {"count": {"type": "int"}}},
+  "signerRequestsEncrypt": "{count, plural, one{{count} encryption} other{{count} encryptions}}",
+  "@signerRequestsEncrypt": {"description": "Row of that menu: messages waiting to be encrypted", "placeholders": {"count": {"type": "int"}}},
+  "signerRequestsDecrypt": "{count, plural, one{{count} decryption} other{{count} decryptions}}",
+  "@signerRequestsDecrypt": {"description": "Row of that menu: messages waiting to be decrypted", "placeholders": {"count": {"type": "int"}}},
+  "signerRequestsConnect": "{count, plural, one{{count} connection request} other{{count} connection requests}}",
+  "@signerRequestsConnect": {"description": "Row of that menu: requests that set up or check the connection to the signer", "placeholders": {"count": {"type": "int"}}}
 }

@@ -960,5 +960,12 @@
   "settingsAutoDownloadOthers": "Remetentes em Solicitações",
   "settingsAutoDownloadSmallOnly": "Apenas e-mails pequenos",
   "settingsAutoDownloadAlways": "Sempre",
-  "settingsAutoDownloadUpTo": "Até {size}"
+  "settingsAutoDownloadUpTo": "Até {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} solicitação aguardando seu assinante} other{{count} solicitações aguardando seu assinante}}",
+  "signerRequestsTitle": "Aguardando seu assinante",
+  "signerRequestsHint": "{kind, select, browserExtension{Aprove na sua extensão do navegador.} signerApp{Aprove no seu app de assinatura.} bunker{Aprove no seu assinante remoto.} other{Aprove no seu assinante.}}",
+  "signerRequestsSign": "{count, plural, one{{count} assinatura} other{{count} assinaturas}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} criptografia} other{{count} criptografias}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} descriptografia} other{{count} descriptografias}}",
+  "signerRequestsConnect": "{count, plural, one{{count} solicitação de conexão} other{{count} solicitações de conexão}}"
 }

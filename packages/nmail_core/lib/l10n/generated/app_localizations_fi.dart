@@ -2867,4 +2867,73 @@ class AppLocalizationsFi extends AppLocalizations {
   String settingsAutoDownloadUpTo(String size) {
     return 'Enintään $size';
   }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pyyntöä odottaa allekirjoittajaasi',
+      one: '$count pyyntö odottaa allekirjoittajaasi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signerRequestsTitle => 'Odottaa allekirjoittajaasi';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': 'Hyväksy selainlaajennuksessasi.',
+      'signerApp': 'Hyväksy allekirjoitussovelluksessasi.',
+      'bunker': 'Hyväksy etäallekirjoittajassasi.',
+      'other': 'Hyväksy allekirjoittajassasi.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count allekirjoitusta',
+      one: '$count allekirjoitus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salausta',
+      one: '$count salaus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count salauksen purkua',
+      one: '$count salauksen purku',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yhteyspyyntöä',
+      one: '$count yhteyspyyntö',
+    );
+    return '$_temp0';
+  }
 }

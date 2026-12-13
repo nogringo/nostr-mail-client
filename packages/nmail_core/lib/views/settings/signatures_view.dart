@@ -11,6 +11,7 @@ import 'widgets/signature_add_tile.dart';
 import 'widgets/signature_default_section.dart';
 import 'widgets/signature_identity_section.dart';
 import 'widgets/signature_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class SignaturesView extends StatelessWidget {
   const SignaturesView({super.key});
@@ -21,7 +22,11 @@ class SignaturesView extends StatelessWidget {
     final controller = GetIt.I<SignaturesController>();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.signaturesTitle)),
+      appBar: AppBar(
+        title: Text(l.signaturesTitle),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

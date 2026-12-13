@@ -4875,6 +4875,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Up to {size}'**
   String settingsAutoDownloadUpTo(String size);
+
+  /// Tooltip and screen reader label of the button that appears while requests wait for the user's external signer (browser extension, signer app or remote signer)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} request waiting for your signer} other{{count} requests waiting for your signer}}'**
+  String signerRequestsWaiting(int count);
+
+  /// Title of the menu listing the requests that wait for the user's external signer
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your signer'**
+  String get signerRequestsTitle;
+
+  /// Line under the title of that menu: where to approve the requests. kind is the account's signer: browserExtension (NIP-07), signerApp (NIP-55, e.g. Amber), bunker (NIP-46 remote signer) or another
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, browserExtension{Approve in your browser extension.} signerApp{Approve in your signer app.} bunker{Approve in your remote signer.} other{Approve in your signer.}}'**
+  String signerRequestsHint(String kind);
+
+  /// Row of that menu: events waiting to be signed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} signature} other{{count} signatures}}'**
+  String signerRequestsSign(int count);
+
+  /// Row of that menu: messages waiting to be encrypted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} encryption} other{{count} encryptions}}'**
+  String signerRequestsEncrypt(int count);
+
+  /// Row of that menu: messages waiting to be decrypted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} decryption} other{{count} decryptions}}'**
+  String signerRequestsDecrypt(int count);
+
+  /// Row of that menu: requests that set up or check the connection to the signer
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection request} other{{count} connection requests}}'**
+  String signerRequestsConnect(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import '../../widgets/nostr_avatar.dart';
 import 'widgets/profile_languages_section.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class ProfileView extends StatelessWidget {
   const ProfileView({super.key});
@@ -37,6 +38,8 @@ class ProfileView extends StatelessWidget {
           title: Text(l.profileEditTitle),
           actionsPadding: .only(right: 8),
           actions: [
+            const SignerRequestsButton(),
+            const SizedBox(width: 8),
             if (!controller.isLoading)
               FilledButton(
                 onPressed: (controller.isSaving || !controller.hasChanges)

@@ -10,6 +10,7 @@ import 'widgets/nip65_relays_section.dart';
 import 'widgets/private_relays_section.dart';
 import 'widgets/relay_connectivity_section.dart';
 import 'widgets/sync_status_section.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class HostingSettingsView extends StatelessWidget {
   const HostingSettingsView({super.key});
@@ -22,7 +23,11 @@ class HostingSettingsView extends StatelessWidget {
       appBar: AppBar(
         title: Text(l.settingsHosting),
         actionsPadding: .only(right: 8),
-        actions: const [HostingSaveButton()],
+        actions: const [
+          SignerRequestsButton(),
+          SizedBox(width: 8),
+          HostingSaveButton(),
+        ],
       ),
       body: SafeArea(
         top: false,

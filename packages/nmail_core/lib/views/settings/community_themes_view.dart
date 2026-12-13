@@ -6,6 +6,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'widgets/community_themes_empty_state.dart';
 import 'widgets/community_themes_list.dart';
 import 'widgets/show_share_theme_dialog.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class CommunityThemesView extends StatelessWidget {
   const CommunityThemesView({super.key});
@@ -17,7 +18,11 @@ class CommunityThemesView extends StatelessWidget {
     final controller = GetIt.I<CommunityThemesController>();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsCommunityThemes)),
+      appBar: AppBar(
+        title: Text(l.settingsCommunityThemes),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showShareThemeDialog(context),
         icon: const Icon(Icons.share_outlined),

@@ -7,6 +7,7 @@ import 'widgets/about_developer_tile.dart';
 import 'widgets/about_early_access_note.dart';
 import 'widgets/about_links_list.dart';
 import 'widgets/about_update_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class AboutSettingsView extends StatelessWidget {
   const AboutSettingsView({super.key});
@@ -16,7 +17,11 @@ class AboutSettingsView extends StatelessWidget {
     final l = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsAbout)),
+      appBar: AppBar(
+        title: Text(l.settingsAbout),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

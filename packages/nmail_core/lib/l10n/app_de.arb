@@ -956,5 +956,12 @@
   "settingsAutoDownloadOthers": "Absender in Anfragen",
   "settingsAutoDownloadSmallOnly": "Nur kleine E-Mails",
   "settingsAutoDownloadAlways": "Immer",
-  "settingsAutoDownloadUpTo": "Bis {size}"
+  "settingsAutoDownloadUpTo": "Bis {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} Anfrage wartet auf deinen Signierer} other{{count} Anfragen warten auf deinen Signierer}}",
+  "signerRequestsTitle": "Wartet auf deinen Signierer",
+  "signerRequestsHint": "{kind, select, browserExtension{In deiner Browser-Erweiterung bestätigen.} signerApp{In deiner Signier-App bestätigen.} bunker{In deinem Remote-Signierer bestätigen.} other{In deinem Signierer bestätigen.}}",
+  "signerRequestsSign": "{count, plural, one{{count} Signatur} other{{count} Signaturen}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} Verschlüsselung} other{{count} Verschlüsselungen}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} Entschlüsselung} other{{count} Entschlüsselungen}}",
+  "signerRequestsConnect": "{count, plural, one{{count} Verbindungsanfrage} other{{count} Verbindungsanfragen}}"
 }

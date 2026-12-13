@@ -5,6 +5,7 @@ import 'package:get_it/get_it.dart';
 import '../../../controllers/contacts_controller.dart';
 import 'contact_actions.dart';
 import 'contact_detail_pane.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class MobileContactDetailPage extends StatelessWidget {
   final String uid;
@@ -23,6 +24,7 @@ class MobileContactDetailPage extends StatelessWidget {
           appBar: AppBar(
             actionsPadding: .only(right: 8),
             actions: [
+              const SignerRequestsButton(),
               if (contact != null)
                 ContactActions(
                   contact: contact,

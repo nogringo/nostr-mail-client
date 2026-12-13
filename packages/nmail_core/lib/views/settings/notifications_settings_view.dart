@@ -4,6 +4,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'widgets/notifications_list.dart';
 import 'widgets/unified_push_distributor_help_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class NotificationsSettingsView extends StatelessWidget {
   const NotificationsSettingsView({super.key});
@@ -14,7 +15,11 @@ class NotificationsSettingsView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.settingsNotifications)),
+      appBar: AppBar(
+        title: Text(l.settingsNotifications),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
+      ),
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(

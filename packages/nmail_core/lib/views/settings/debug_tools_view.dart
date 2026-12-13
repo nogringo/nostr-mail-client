@@ -6,6 +6,7 @@ import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class DebugToolsView extends StatelessWidget {
   const DebugToolsView({super.key});
@@ -18,7 +19,11 @@ class DebugToolsView extends StatelessWidget {
     return ControllerBuilder(
       create: DebugToolsController.new,
       builder: (context, controller) => Scaffold(
-        appBar: AppBar(title: Text(l.settingsDebugTools)),
+        appBar: AppBar(
+          title: Text(l.settingsDebugTools),
+          actionsPadding: .only(right: 8),
+          actions: const [SignerRequestsButton()],
+        ),
         body: SafeArea(
           top: false,
           child: SingleChildScrollView(

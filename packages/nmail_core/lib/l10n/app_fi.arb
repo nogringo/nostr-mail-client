@@ -961,5 +961,12 @@
   "settingsAutoDownloadOthers": "Pyynnöt-kansion lähettäjät",
   "settingsAutoDownloadSmallOnly": "Vain pienet sähköpostit",
   "settingsAutoDownloadAlways": "Aina",
-  "settingsAutoDownloadUpTo": "Enintään {size}"
+  "settingsAutoDownloadUpTo": "Enintään {size}",
+  "signerRequestsWaiting": "{count, plural, one{{count} pyyntö odottaa allekirjoittajaasi} other{{count} pyyntöä odottaa allekirjoittajaasi}}",
+  "signerRequestsTitle": "Odottaa allekirjoittajaasi",
+  "signerRequestsHint": "{kind, select, browserExtension{Hyväksy selainlaajennuksessasi.} signerApp{Hyväksy allekirjoitussovelluksessasi.} bunker{Hyväksy etäallekirjoittajassasi.} other{Hyväksy allekirjoittajassasi.}}",
+  "signerRequestsSign": "{count, plural, one{{count} allekirjoitus} other{{count} allekirjoitusta}}",
+  "signerRequestsEncrypt": "{count, plural, one{{count} salaus} other{{count} salausta}}",
+  "signerRequestsDecrypt": "{count, plural, one{{count} salauksen purku} other{{count} salauksen purkua}}",
+  "signerRequestsConnect": "{count, plural, one{{count} yhteyspyyntö} other{{count} yhteyspyyntöä}}"
 }

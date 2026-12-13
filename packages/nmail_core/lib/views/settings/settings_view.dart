@@ -9,6 +9,7 @@ import 'widgets/account_section.dart';
 import 'widgets/addresses_section.dart';
 import 'widgets/app_preferences_section.dart';
 import 'widgets/danger_zone_section.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
@@ -26,6 +27,8 @@ class SettingsView extends StatelessWidget {
               context.canPop() ? context.pop() : context.go(AppRoutes.inbox),
         ),
         title: Text(l.settingsTitle),
+        actionsPadding: .only(right: 8),
+        actions: const [SignerRequestsButton()],
       ),
       body: SafeArea(
         top: false,

@@ -9,6 +9,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/email_person_utils.dart';
 import 'package:nmail_core/utils/run_sender_verdict.dart';
 import 'widgets/email_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 /// What one sender waiting in requests sent, to read before giving a verdict.
 /// Its rows come from the requests listing under it in the stack.
@@ -51,6 +52,7 @@ class RequestSenderView extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
             actions: [
+              const SignerRequestsButton(),
               IconButton(
                 icon: const Icon(Icons.thumb_down_outlined),
                 tooltip: l.senderBlock,

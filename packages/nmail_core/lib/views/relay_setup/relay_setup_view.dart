@@ -6,6 +6,7 @@ import 'package:nmail_core/controllers/relay_setup_controller.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 import '../shared/app_bar_account_avatar.dart';
+import '../shared/signer_requests_button.dart';
 import 'widgets/relay_setup_missing.dart';
 import 'widgets/relay_setup_searching.dart';
 import 'widgets/relay_setup_unreachable.dart';
@@ -40,7 +41,12 @@ class RelaySetupView extends StatelessWidget {
             builder: (context, controller) => Scaffold(
               appBar: AppBar(
                 automaticallyImplyLeading: false,
-                actions: const [AppBarAccountAvatar(), SizedBox(width: 16)],
+                actions: const [
+                  // Outside the shell: no left rail on wide screens.
+                  SignerRequestsButton(hideOnWideScreens: false),
+                  AppBarAccountAvatar(),
+                  SizedBox(width: 16),
+                ],
               ),
               body: SafeArea(
                 child: Center(

@@ -13,6 +13,7 @@ import 'widgets/settings_group.dart';
 import 'widgets/settings_section_header.dart';
 import 'widgets/storage_usage_summary.dart';
 import 'widgets/storage_usage_tile.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class StorageSettingsView extends StatelessWidget {
   const StorageSettingsView({super.key});
@@ -42,7 +43,11 @@ class StorageSettingsView extends StatelessWidget {
               ], l);
 
         return Scaffold(
-          appBar: AppBar(title: Text(l.settingsStorage)),
+          appBar: AppBar(
+            title: Text(l.settingsStorage),
+            actionsPadding: .only(right: 8),
+            actions: const [SignerRequestsButton()],
+          ),
           body: SafeArea(
             top: false,
             child: SingleChildScrollView(

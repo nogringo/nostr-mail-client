@@ -15,6 +15,7 @@ import 'widgets/email_not_downloaded_view.dart';
 import 'widgets/header_view.dart';
 import 'widgets/mobile_actions_bar.dart';
 import 'widgets/sender_verdict_banner.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class EmailView extends StatelessWidget {
   const EmailView({super.key});
@@ -56,7 +57,7 @@ class EmailView extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             leading: BackButton(onPressed: () => _goBack(context, controller)),
-            actions: const [EmailNavigationButtons()],
+            actions: const [SignerRequestsButton(), EmailNavigationButtons()],
             actionsPadding: .only(right: 8),
           ),
           bottomNavigationBar: isWide || isMissing

@@ -2651,4 +2651,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String settingsAutoDownloadUpTo(String size) {
     return '最多 $size';
   }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    return '$count 个请求正在等待签名器';
+  }
+
+  @override
+  String get signerRequestsTitle => '等待签名器批准';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': '请在浏览器扩展中批准。',
+      'signerApp': '请在签名应用中批准。',
+      'bunker': '请在远程签名器中批准。',
+      'other': '请在签名器中批准。',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    return '$count 个签名';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    return '$count 个加密';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    return '$count 个解密';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    return '$count 个连接请求';
+  }
 }

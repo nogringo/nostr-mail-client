@@ -8,6 +8,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import '../inbox/widgets/app_drawer.dart';
 import '../shared/app_bar_account_avatar.dart';
+import '../shared/signer_requests_button.dart';
 import '../shared/layout_constants.dart';
 import 'widgets/scheduled_list.dart';
 import 'widgets/scheduled_selection_actions_bar.dart';
@@ -123,6 +124,7 @@ class ScheduledView extends StatelessWidget {
         ),
         actionsPadding: .only(right: 8),
         actions: [
+          const SignerRequestsButton(),
           ListenableBuilder(
             listenable: controller,
             builder: (context, _) => controller.hasSelection

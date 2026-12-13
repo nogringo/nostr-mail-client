@@ -12,6 +12,7 @@ import 'widgets/contacts_sidebar.dart';
 import 'widgets/mobile_contact_detail_page.dart';
 import 'widgets/show_contact_form.dart';
 import '../shared/drawer_menu_button.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class ContactsView extends StatelessWidget {
   const ContactsView({super.key});
@@ -33,6 +34,7 @@ class ContactsView extends StatelessWidget {
             : const Center(child: DrawerMenuButton()),
         title: Text(l.contactsTitle),
         actions: [
+          const SignerRequestsButton(),
           ValueListenableBuilder(
             valueListenable: controller.addressBookService.lastError,
             builder: (context, lastError, _) {

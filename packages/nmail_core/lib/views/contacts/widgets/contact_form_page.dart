@@ -7,6 +7,7 @@ import 'package:nmail_core/models/address_book_contact_form.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 import 'contact_form_fields.dart';
+import 'package:nmail_core/views/shared/signer_requests_button.dart';
 
 class ContactFormPage extends StatelessWidget {
   final AddressBookContact? contact;
@@ -31,6 +32,8 @@ class ContactFormPage extends StatelessWidget {
             ),
             actionsPadding: .only(right: 8),
             actions: [
+              const SignerRequestsButton(),
+              const SizedBox(width: 8),
               ListenableBuilder(
                 listenable: controller,
                 builder: (context, _) => FilledButton(

@@ -2904,4 +2904,83 @@ class AppLocalizationsRu extends AppLocalizations {
   String settingsAutoDownloadUpTo(String size) {
     return 'До $size';
   }
+
+  @override
+  String signerRequestsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запроса ждут подтверждения',
+      many: '$count запросов ждут подтверждения',
+      few: '$count запроса ждут подтверждения',
+      one: '$count запрос ждёт подтверждения',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signerRequestsTitle => 'Ожидание подтверждения';
+
+  @override
+  String signerRequestsHint(String kind) {
+    String _temp0 = intl.Intl.selectLogic(kind, {
+      'browserExtension': 'Подтвердите в расширении браузера.',
+      'signerApp': 'Подтвердите в приложении для подписи.',
+      'bunker': 'Подтвердите в удалённом подписанте.',
+      'other': 'Подтвердите в вашем подписанте.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsSign(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count подписи',
+      many: '$count подписей',
+      few: '$count подписи',
+      one: '$count подпись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsEncrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count шифрования',
+      many: '$count шифрований',
+      few: '$count шифрования',
+      one: '$count шифрование',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsDecrypt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count расшифровки',
+      many: '$count расшифровок',
+      few: '$count расшифровки',
+      one: '$count расшифровка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String signerRequestsConnect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count запроса на подключение',
+      many: '$count запросов на подключение',
+      few: '$count запроса на подключение',
+      one: '$count запрос на подключение',
+    );
+    return '$_temp0';
+  }
 }
