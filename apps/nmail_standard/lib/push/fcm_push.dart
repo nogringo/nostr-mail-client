@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
 import 'package:nmail_core/app/routes/app_router.dart';
 import 'package:nmail_core/app/routes/app_routes.dart';
+import 'package:nmail_core/services/device_connectivity_service.dart';
 import 'package:nmail_core/services/push_registration_service.dart';
 import 'package:nmail_core/services/push_subscription_service.dart';
 
@@ -48,13 +50,44 @@ class FcmPush {
       unawaited(_syncSubscriptions());
     });
 
-    if (await _hasEnabledAccount()) {
-      await pushService.prepareCurrentTransport();
-      await _syncSubscriptions();
-    }
+    _retryMissingTokenWhenReachable();
+    await _prepareMissingToken();
 
     final initial = await messaging.getInitialMessage();
     if (initial != null) _handleTap(initial);
+  }
+
+  /// Firebase does not retry a token fetch that failed offline, so without
+  /// this the device stays unsubscribed until the next launch.
+  static void _retryMissingTokenWhenReachable() {
+    final device = GetIt.I<DeviceConnectivityService>();
+    device.isOffline.addListener(() {
+      if (device.isOffline.value) return;
+      // The debounced reconnect waits for the network to carry traffic.
+      unawaited(device.reconnectSoon().then((_) => _prepareMissingToken()));
+    });
+    AppLifecycleListener(
+      onResume: () {
+        if (!device.isOffline.value) unawaited(_prepareMissingToken());
+      },
+    );
+  }
+
+  static Future<void>? _preparing;
+
+  static Future<void> _prepareMissingToken() {
+    return _preparing ??= _prepareTokenIfMissing().whenComplete(
+      () => _preparing = null,
+    );
+  }
+
+  static Future<void> _prepareTokenIfMissing() async {
+    final pushService = GetIt.I<PushRegistrationService>();
+    if (pushService.currentTransport != null) return;
+    if (!await _hasEnabledAccount()) return;
+
+    await pushService.prepareCurrentTransport();
+    await _syncSubscriptions();
   }
 
   static Future<bool> _requestPermission(FirebaseMessaging messaging) async {
