@@ -1724,15 +1724,21 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
 
   void _loadAttachmentsFromMime(MimeMessage mime) {
     void walk(MimePart part) {
+      final filename = part.decodeFileName();
+      final disposition = part.getHeaderContentDisposition()?.disposition;
+      final isAttachment =
+          disposition == ContentDisposition.attachment ||
+          (filename != null && filename.isNotEmpty);
       final children = part.parts;
-      if (children != null && children.isNotEmpty) {
+      // the parts of an attached email belong to it, not to this one
+      if (children != null &&
+          children.isNotEmpty &&
+          !(isAttachment && part.mediaType.isMessage)) {
         for (final child in children) {
           walk(child);
         }
         return;
       }
-      final filename = part.decodeFileName();
-      final disposition = part.getHeaderContentDisposition()?.disposition;
       final contentId = normalizeContentId(part.getHeaderValue('content-id'));
       if (contentId != null && disposition != ContentDisposition.attachment) {
         final data = part.decodeContentBinary();
@@ -1744,9 +1750,6 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
         );
         return;
       }
-      final isAttachment =
-          disposition == ContentDisposition.attachment ||
-          (filename != null && filename.isNotEmpty);
       if (!isAttachment || filename == null || filename.isEmpty) return;
       final data = part.decodeContentBinary();
       if (data == null) return;
