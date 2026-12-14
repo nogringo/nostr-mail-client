@@ -140,6 +140,18 @@ void main() {
       );
     });
 
+    test('a failing transport preparation does not throw', () async {
+      final service = PushRegistrationService(endpoint: '');
+      service.configureTransportLifecycle(
+        prepareTransport: () async =>
+            throw Exception('FCM Registration failed!'),
+      );
+
+      await service.prepareCurrentTransport();
+
+      expect(service.currentTransport, isNull);
+    });
+
     test('signs NIP-98 payload over exact request body bytes', () async {
       final signer = FakeEventSigner();
       final client = _CapturingClient();

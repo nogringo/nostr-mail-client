@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 import 'package:ndk/ndk.dart';
@@ -162,10 +163,16 @@ class PushRegistrationService {
     return request();
   }
 
+  /// Best-effort: a transport that cannot be reached (no FCM token) stays
+  /// unset until the next launch prepares it again.
   Future<void> prepareCurrentTransport() async {
     final prepare = _prepareTransport;
     if (prepare == null) return;
-    await prepare();
+    try {
+      await prepare();
+    } catch (error) {
+      debugPrint('Push transport unavailable: $error');
+    }
   }
 
   void setCurrentTransport(PushTransport transport) {
