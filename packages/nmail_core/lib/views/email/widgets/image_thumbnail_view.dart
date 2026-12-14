@@ -1,19 +1,16 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:nostr_mail/nostr_mail.dart';
-import 'package:nmail_core/views/email/email_controller.dart';
 
 class ImageThumbnailView extends StatelessWidget {
-  final AttachmentRef ref;
-  final Email email;
+  final Future<Uint8List?> data;
 
-  const ImageThumbnailView({super.key, required this.ref, required this.email});
+  const ImageThumbnailView({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Uint8List?>(
-      future: EmailController.to.thumbnailBytes(email, ref),
+      future: data,
       builder: (context, snapshot) {
         final data = snapshot.data;
         if (snapshot.connectionState != ConnectionState.done) {

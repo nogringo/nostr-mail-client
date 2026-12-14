@@ -1129,12 +1129,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get emailAttachmentDefaultFilename => 'adjunto';
 
   @override
-  String get emailImageDefaultFilename => 'imagen';
-
-  @override
-  String get emailPdfDefaultFilename => 'documento';
-
-  @override
   String emailSaved(String path) {
     return 'Correo guardado: $path';
   }

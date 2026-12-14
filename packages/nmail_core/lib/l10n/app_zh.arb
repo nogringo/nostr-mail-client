@@ -399,8 +399,6 @@
   "emailDeletePermanentlyMessage": "此操作无法撤销。",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "附件",
-  "emailImageDefaultFilename": "图片",
-  "emailPdfDefaultFilename": "文档",
   "emailSaved": "邮件已保存: {path}",
   "@emailSaved": {
     "placeholders": {

@@ -2026,18 +2026,6 @@ abstract class AppLocalizations {
   /// **'attachment'**
   String get emailAttachmentDefaultFilename;
 
-  /// Fallback name shown in the image viewer for an image attachment that has no name
-  ///
-  /// In en, this message translates to:
-  /// **'image'**
-  String get emailImageDefaultFilename;
-
-  /// Fallback name, without the .pdf extension, shown in the PDF viewer for a PDF attachment that has no name
-  ///
-  /// In en, this message translates to:
-  /// **'document'**
-  String get emailPdfDefaultFilename;
-
   /// Toast shown after downloading an email to disk, includes the saved path
   ///
   /// In en, this message translates to:

@@ -1132,12 +1132,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get emailAttachmentDefaultFilename => 'anexo';
 
   @override
-  String get emailImageDefaultFilename => 'imagem';
-
-  @override
-  String get emailPdfDefaultFilename => 'documento';
-
-  @override
   String emailSaved(String path) {
     return 'Email guardado: $path';
   }
@@ -4125,12 +4119,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get emailAttachmentDefaultFilename => 'anexo';
-
-  @override
-  String get emailImageDefaultFilename => 'imagem';
-
-  @override
-  String get emailPdfDefaultFilename => 'documento';
 
   @override
   String emailSaved(String path) {

@@ -2,12 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart' show Archive, ArchiveFile, ZipEncoder;
 import 'package:enough_mail_plus/enough_mail.dart' show MailAddress;
 import 'package:file_picker/file_picker.dart' show FilePicker;
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:mime/mime.dart' show lookupMimeType;
 import 'package:nostr_mail/nostr_mail.dart';
 import 'package:nmail_core/app/routes/app_router.dart';
 import 'package:nmail_core/app/routes/app_routes.dart';
@@ -25,16 +23,12 @@ import 'package:nmail_core/utils/prepare_email_html.dart';
 import 'package:nmail_core/utils/run_sender_verdict.dart';
 import 'package:nmail_core/utils/safe_filename.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
-import 'package:nmail_core/utils/unique_filename.dart';
-import 'package:nmail_core/utils/write_file_to_directory_io.dart'
-    if (dart.library.html) 'package:nmail_core/utils/write_file_to_directory_web.dart';
+import 'package:nmail_core/utils/get_attachements.dart';
+import 'package:nmail_core/views/email/attachment_actions.dart';
 import 'package:nmail_core/views/email/widgets/email_source_dialog.dart';
-import 'package:nmail_core/views/email/widgets/image_viewer_page.dart';
 import 'package:nmail_core/views/email/widgets/nip59_events_dialog.dart';
 import 'package:nmail_core/views/mailboxes/widgets/show_move_to_picker.dart';
 import 'package:nmail_core/views/mailboxes/widgets/show_tags_picker.dart';
-import 'package:nmail_core/views/shared/window_caption_inset.dart';
-import 'package:pdfrx/pdfrx.dart';
 import 'package:nmail_core/services/android_file_saver.dart';
 import 'package:nmail_core/utils/platform_helper.dart';
 
@@ -61,8 +55,6 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
   EmailSummary? summary;
   bool isLoading = true;
   bool showRecipients = false;
-  String? rawContent;
-  bool isLoadingRawContent = false;
   bool isDownloadingBody = false;
   EmailHtml? emailHtml;
 
@@ -81,6 +73,8 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
   final Map<String, Future<Uint8List?>> _thumbnailLoads = {};
 
   final Map<String, Future<Email?>> _neighborLoads = {};
+
+  Future<String?>? _rawContent;
 
   /// A [preloaded] email shows on the first frame, with no load.
   EmailController({
@@ -277,29 +271,31 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
   }
 
   Future<void> showEmailSource() async {
+    final email = this.email;
     if (email == null) return;
 
-    _ensureRawContent();
-    await showEmailSourceDialog(AppRouter.rootContext!);
+    await showEmailSourceDialog(
+      AppRouter.rootContext!,
+      source: _loadRawContent(email).catchError((_) => null),
+      senderPubkey: email.senderPubkey,
+    );
   }
 
-  Future<String?> _ensureRawContent() async {
-    if (email == null) return null;
-    if (rawContent != null) return rawContent;
-    if (isLoadingRawContent) return null;
-
-    isLoadingRawContent = true;
-    notifyListeners();
-    try {
-      final nostrMailService = GetIt.I<NostrMailService>();
-      rawContent = await nostrMailService.client.getRawMimeText(email!);
-    } finally {
-      if (!_isDisposed) {
-        isLoadingRawContent = false;
-        notifyListeners();
-      }
-    }
-    return rawContent;
+  /// Kept once loaded: rebuilding the full MIME can mean downloading and
+  /// decrypting the whole blob again.
+  Future<String?> _loadRawContent(Email email) {
+    return _rawContent ??= GetIt.I<NostrMailService>().client
+        .getRawMimeText(email)
+        .then(
+          (raw) {
+            if (raw == null) _rawContent = null;
+            return raw;
+          },
+          onError: (Object e) {
+            _rawContent = null;
+            throw e;
+          },
+        );
   }
 
   /// Toggle email read/unread status
@@ -363,6 +359,7 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
       );
       if (_isDisposed) return;
       email = downloaded;
+      _rawContent = null;
       _buildEmailHtml();
     } catch (_) {
       if (_isDisposed) return;
@@ -472,29 +469,31 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
     AppRouter.popOrGoInbox();
   }
 
-  void handleAttachmentTap({
-    required AttachmentRef ref,
-    bool isImage = false,
-    bool isPdf = false,
+  void handleAttachmentTap(
+    AttachmentRef ref, {
+    required String filename,
+    required AttachmentKind kind,
   }) {
-    if (isImage) {
-      showImageViewer(ref: ref);
-    } else if (isPdf) {
-      showPdfViewer(ref: ref);
-    } else {
-      downloadAttachment(ref: ref);
-    }
+    final email = this.email;
+    if (email == null) return;
+    openAttachment(
+      filename: filename,
+      kind: kind,
+      load: () =>
+          GetIt.I<NostrMailService>().client.getAttachmentBytes(email, ref),
+    );
   }
 
   Future<void> downloadEmail() async {
+    final email = this.email;
     if (email == null) return;
 
     final l = AppLocalizations.of(AppRouter.rootContext!);
     try {
-      final subject = safeFilename(email!.subject) ?? l.emailDefaultFilename;
+      final subject = safeFilename(email.subject) ?? l.emailDefaultFilename;
       final fileName = safeFilename('$subject.eml')!;
 
-      final raw = await _ensureRawContent();
+      final raw = await _loadRawContent(email);
       if (raw == null) {
         ToastHelper.error(AppRouter.rootContext!, l.emailRawContentUnavailable);
         return;
@@ -607,187 +606,21 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
     AppRouter.popOrGoInbox();
   }
 
-  Future<void> downloadAttachment({required AttachmentRef ref}) async {
-    final l = AppLocalizations.of(AppRouter.rootContext!);
-    if (email == null) return;
-    final filename =
-        safeFilename(ref.filename) ?? l.emailAttachmentDefaultFilename;
-    final nostrMailService = GetIt.I<NostrMailService>();
-    final fileData = await nostrMailService.client.getAttachmentBytes(
-      email!,
-      ref,
-    );
-    if (fileData == null) {
-      ToastHelper.error(AppRouter.rootContext!, l.emailAttachmentLoadFailed);
-      return;
-    }
-
-    try {
-      if (PlatformHelper.isAndroid) {
-        await AndroidFileSaver.saveToDownloads(
-          fileName: filename,
-          bytes: fileData,
-          mimeType: _mimeTypeOf(filename),
-        );
-        ToastHelper.success(AppRouter.rootContext!, l.emailFileSaved);
-      } else {
-        await FilePicker.saveFile(
-          fileName: filename,
-          bytes: fileData,
-          mimeType: _mimeTypeOf(filename),
-        );
-      }
-    } catch (e) {
-      ToastHelper.error(
-        AppRouter.rootContext!,
-        l.emailFileSaveFailed(e.toString()),
-      );
-    }
-  }
-
   Future<void> downloadAllAttachments(List<AttachmentRef> attachments) async {
-    final l = AppLocalizations.of(AppRouter.rootContext!);
     final email = this.email;
     if (email == null) return;
-
-    String? directory;
-    if (PlatformHelper.isDesktop) {
-      directory = await FilePicker.getDirectoryPath();
-      if (directory == null) return;
-    }
-
+    final l = AppLocalizations.of(AppRouter.rootContext!);
     final client = GetIt.I<NostrMailService>().client;
-    final zip = Archive();
-    int successCount = 0;
-    int failureCount = 0;
-
-    for (final ref in attachments) {
-      final filename =
-          safeFilename(ref.filename) ?? l.emailAttachmentDefaultFilename;
-      final fileData = await client.getAttachmentBytes(email, ref);
-      if (fileData == null) {
-        failureCount++;
-        continue;
-      }
-
-      try {
-        if (PlatformHelper.isAndroid) {
-          await AndroidFileSaver.saveToDownloads(
-            fileName: filename,
-            bytes: fileData,
-            mimeType: _mimeTypeOf(filename),
-          );
-        } else if (directory != null) {
-          await writeFileToDirectory(directory, filename, fileData);
-        } else {
-          final name = uniqueFilename(filename, (n) => zip.find(n) != null);
-          zip.addFile(ArchiveFile.bytes(name, fileData));
-        }
-        successCount++;
-      } catch (e) {
-        failureCount++;
-      }
-    }
-
-    if (zip.isNotEmpty) {
-      final subject = safeFilename(email.subject) ?? l.emailDefaultFilename;
-      try {
-        await FilePicker.saveFile(
-          fileName: safeFilename('$subject.zip')!,
-          bytes: ZipEncoder().encodeBytes(zip),
-          mimeType: 'application/zip',
-        );
-      } catch (e) {
-        ToastHelper.error(
-          AppRouter.rootContext!,
-          l.emailFileSaveFailed(e.toString()),
-        );
-        return;
-      }
-    }
-
-    if (failureCount == 0) {
-      if (PlatformHelper.isAndroid) {
-        ToastHelper.success(
-          AppRouter.rootContext!,
-          l.emailDownloadedAllSuccess(successCount),
-        );
-      }
-    } else if (successCount == 0) {
-      ToastHelper.error(
-        AppRouter.rootContext!,
-        l.emailDownloadedAllFailed(failureCount),
-      );
-    } else {
-      ToastHelper.info(
-        AppRouter.rootContext!,
-        l.emailDownloadedMixed(successCount, failureCount),
-      );
-    }
-  }
-
-  void showImageViewer({required AttachmentRef ref}) {
-    if (email == null) return;
-    final l = AppLocalizations.of(AppRouter.rootContext!);
-    showImageViewerPage(
-      AppRouter.rootContext!,
-      filename: safeFilename(ref.filename) ?? l.emailImageDefaultFilename,
-      imageData: GetIt.I<NostrMailService>().client.getAttachmentBytes(
-        email!,
-        ref,
-      ),
-      onDownload: () => downloadAttachment(ref: ref),
-    );
-  }
-
-  Future<void> showPdfViewer({required AttachmentRef ref}) async {
-    final l = AppLocalizations.of(AppRouter.rootContext!);
-    if (email == null) return;
-    final filename =
-        safeFilename(ref.filename) ?? '${l.emailPdfDefaultFilename}.pdf';
-    final nostrMailService = GetIt.I<NostrMailService>();
-    final pdfData = await nostrMailService.client.getAttachmentBytes(
-      email!,
-      ref,
-    );
-    if (pdfData != null) {
-      Navigator.of(AppRouter.rootContext!).push(
-        PageRouteBuilder(
-          pageBuilder: (context, animation, secondaryAnimation) =>
-              WindowCaptionInset(
-                child: Scaffold(
-                  backgroundColor: Colors.white,
-                  appBar: AppBar(
-                    title: Text(
-                      filename,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    leading: const CloseButton(),
-                    actionsPadding: .only(right: 8),
-                    actions: [
-                      IconButton(
-                        icon: const Icon(Icons.download),
-                        onPressed: () => downloadAttachment(ref: ref),
-                        tooltip: l.emailDownload,
-                      ),
-                    ],
-                  ),
-                  body: PdfViewer.data(pdfData, sourceName: filename),
-                ),
-              ),
-          transitionsBuilder: (context, animation, secondaryAnimation, child) {
-            return FadeTransition(opacity: animation, child: child);
-          },
+    await saveAllAttachments([
+      for (final ref in attachments)
+        (
+          filename: attachmentFilename(
+            ref.filename,
+            contentType: ref.contentType,
+            l: l,
+          ),
+          load: () => client.getAttachmentBytes(email, ref),
         ),
-      );
-    } else {
-      ToastHelper.error(AppRouter.rootContext!, l.emailPdfLoadFailed);
-    }
+    ], zipName: safeFilename(email.subject) ?? l.emailDefaultFilename);
   }
-
-  // From the filename, not the sender's Content-Type, so Android MediaStore
-  // never appends an extension to match a mislabeled part.
-  String _mimeTypeOf(String filename) =>
-      lookupMimeType(filename) ?? 'application/octet-stream';
 }

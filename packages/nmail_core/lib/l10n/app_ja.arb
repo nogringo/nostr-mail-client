@@ -399,8 +399,6 @@
   "emailDeletePermanentlyMessage": "この操作は元に戻せません。",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "添付ファイル",
-  "emailImageDefaultFilename": "画像",
-  "emailPdfDefaultFilename": "ドキュメント",
   "emailSaved": "メールを保存しました: {path}",
   "@emailSaved": {
     "placeholders": {

@@ -1,94 +1,97 @@
 import 'package:flutter/material.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/utils/format_date_time.dart';
-import 'package:nmail_core/views/email/email_controller.dart';
+import 'package:nmail_core/views/email/widgets/bridged_person_avatar.dart';
 import 'package:nmail_core/views/email/widgets/person_name.dart';
-import 'package:nmail_core/views/email/widgets/sender_avatar_view.dart';
 
 class SenderRowView extends StatelessWidget {
-  const SenderRowView({super.key});
+  final EmailPerson sender;
+  final DateTime? date;
+  final int recipientCount;
+  final bool showRecipients;
+
+  /// Null hides the recipients toggle.
+  final VoidCallback? onToggleRecipients;
+
+  const SenderRowView({
+    super.key,
+    required this.sender,
+    required this.date,
+    required this.recipientCount,
+    required this.showRecipients,
+    required this.onToggleRecipients,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
+    final date = this.date;
 
-    final controller = EmailController.to;
-
-    return ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) {
-        final email = controller.email!;
-
-        final to = email.mime.to ?? [];
-        final cc = email.mime.cc ?? [];
-        final bcc = email.mime.bcc ?? [];
-        final recipientCount = to.length + cc.length + bcc.length;
-
-        return Row(
-          children: [
-            SenderAvatarView(),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      children: [
+        BridgedPersonAvatar(person: sender, radius: 24),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PersonName(
+                person: sender,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 16,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Row(
                 children: [
-                  PersonName(
-                    person: controller.senderPerson,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Row(
-                    children: [
-                      Text(
-                        formatDateTime(context, email.date),
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                          fontSize: 13,
-                        ),
+                  if (date != null)
+                    Text(
+                      formatDateTime(context, date),
+                      style: TextStyle(
+                        color: colorScheme.onSurfaceVariant,
+                        fontSize: 13,
                       ),
-                      if (recipientCount > 0 || email.isDownloaded) ...[
-                        const SizedBox(width: 12),
-                        IconButton(
-                          onPressed: controller.toggleRecipients,
-                          icon: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                controller.showRecipients
-                                    ? Icons.expand_less
-                                    : Icons.expand_more,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '$recipientCount',
-                                style: const TextStyle(fontSize: 13),
-                              ),
-                            ],
+                    ),
+                  if (onToggleRecipients != null) ...[
+                    if (date != null) const SizedBox(width: 12),
+                    IconButton(
+                      onPressed: onToggleRecipients,
+                      icon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            showRecipients
+                                ? Icons.expand_less
+                                : Icons.expand_more,
+                            size: 18,
                           ),
-                          tooltip: l.emailShowRecipients,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
+                          const SizedBox(width: 4),
+                          Text(
+                            '$recipientCount',
+                            style: const TextStyle(fontSize: 13),
                           ),
-                          constraints: const BoxConstraints(),
-                          style: IconButton.styleFrom(
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
+                        ],
+                      ),
+                      tooltip: l.emailShowRecipients,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 4,
+                      ),
+                      constraints: const BoxConstraints(),
+                      style: IconButton.styleFrom(
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                    ),
+                  ],
                 ],
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

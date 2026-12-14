@@ -4,23 +4,25 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 
-import '../email_controller.dart';
 import 'person_anchor.dart';
 import 'person_avatar.dart';
 import 'person_name.dart';
 
 class RecipientsListView extends StatelessWidget {
-  const RecipientsListView({super.key});
+  final List<MailAddress> to;
+  final List<MailAddress> cc;
+  final List<MailAddress> bcc;
+
+  const RecipientsListView({
+    super.key,
+    required this.to,
+    required this.cc,
+    required this.bcc,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final email = EmailController.to.email;
-    if (email == null) return const SizedBox.shrink();
-
-    final to = email.mime.to ?? [];
-    final cc = email.mime.cc ?? [];
-    final bcc = email.mime.bcc ?? [];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

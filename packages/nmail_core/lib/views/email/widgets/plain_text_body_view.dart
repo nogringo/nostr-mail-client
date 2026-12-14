@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:nostr_mail/nostr_mail.dart';
 import 'package:nmail_core/controllers/plain_text_body_controller.dart';
 import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/utils/confirm_open_link.dart';
@@ -13,9 +12,9 @@ import 'person_card_menu.dart';
 import 'person_card_sheet.dart';
 
 class PlainTextBodyView extends StatelessWidget {
-  final Email email;
+  final String text;
 
-  const PlainTextBodyView({super.key, required this.email});
+  const PlainTextBodyView({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +32,7 @@ class PlainTextBodyView extends StatelessWidget {
         return controller = PlainTextBodyController(
           // On web, the browser drops each \r from the text Cmd+C copies,
           // which shifts the selection by one character per line.
-          email.body.replaceAll('\r\n', '\n'),
+          text.replaceAll('\r\n', '\n'),
           onOpenUrl: (url) => confirmOpenLink(context, url),
           onOpenAddress: (person, position) {
             if (ResponsiveHelper.isNotMobile(context)) {

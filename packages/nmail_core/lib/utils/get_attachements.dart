@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/utils/safe_filename.dart';
 import 'package:path/path.dart' as p;
 
 /// Format file size in human-readable format
@@ -78,9 +79,68 @@ bool isPdfFile(String filename) {
   return extension == '.pdf';
 }
 
+/// How the app opens an attachment.
+enum AttachmentKind { image, pdf, email, text, other }
+
+/// Laying out a longer text in one piece would stall the UI.
+const _maxTextPreviewBytes = 1024 * 1024;
+
+const _textExtensions = {
+  '.txt',
+  '.text',
+  '.log',
+  '.csv',
+  '.tsv',
+  '.md',
+  '.json',
+  '.xml',
+  '.yaml',
+  '.yml',
+};
+
+bool _isEmail(String filename, String contentType) {
+  final type = contentType.toLowerCase();
+  return type == 'message/rfc822' ||
+      type == 'message/global' ||
+      p.extension(filename).toLowerCase() == '.eml';
+}
+
+AttachmentKind attachmentKind(
+  String filename, {
+  required String contentType,
+  required int size,
+}) {
+  if (_isEmail(filename, contentType)) return AttachmentKind.email;
+  if (isImageFile(filename)) return AttachmentKind.image;
+  if (isPdfFile(filename)) return AttachmentKind.pdf;
+  final isText =
+      contentType.toLowerCase() == 'text/plain' ||
+      _textExtensions.contains(p.extension(filename).toLowerCase());
+  if (isText && size <= _maxTextPreviewBytes) return AttachmentKind.text;
+  return AttachmentKind.other;
+}
+
+/// [filename] fit to show and to save. An attached email always ends in
+/// `.eml`: saved without it, nothing would open it again.
+String attachmentFilename(
+  String? filename, {
+  required String contentType,
+  required AppLocalizations l,
+}) {
+  final safe = safeFilename(filename);
+  if (!_isEmail(safe ?? '', contentType)) {
+    return safe ?? l.emailAttachmentDefaultFilename;
+  }
+  final name = safe ?? l.emailDefaultFilename;
+  if (p.extension(name).toLowerCase() == '.eml') return name;
+  return safeFilename('$name.eml')!;
+}
+
 /// Get the appropriate icon for an attachment based on its file extension
 IconData getAttachmentIcon(String filename) {
   final extension = p.extension(filename).toLowerCase();
+
+  if (extension == '.eml') return Icons.email_outlined;
 
   // Images
   if ([

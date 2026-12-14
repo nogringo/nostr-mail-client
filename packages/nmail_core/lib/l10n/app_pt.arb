@@ -391,8 +391,6 @@
   "emailDeletePermanentlyMessage": "Esta ação não pode ser anulada.",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "anexo",
-  "emailImageDefaultFilename": "imagem",
-  "emailPdfDefaultFilename": "documento",
   "emailSaved": "Email guardado: {path}",
   "@emailSaved": {
     "placeholders": {

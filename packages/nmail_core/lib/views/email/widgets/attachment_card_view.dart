@@ -1,29 +1,40 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
-import 'package:nostr_mail/nostr_mail.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/get_attachements.dart';
-import 'package:nmail_core/utils/safe_filename.dart';
-import 'package:nmail_core/views/email/email_controller.dart';
 import 'package:nmail_core/views/email/widgets/image_thumbnail_view.dart';
 import 'package:nmail_core/views/email/widgets/pdf_thumbnail_view.dart';
 
 class AttachmentCardView extends StatelessWidget {
-  final Email email;
-  final AttachmentRef attachment;
+  /// As the sender wrote it, or null when they gave none.
+  final String? filename;
+  final String contentType;
+  final int size;
+
+  /// Called for images only.
+  final Future<Uint8List?> Function() thumbnail;
+  final void Function(String filename, AttachmentKind kind) onOpen;
 
   const AttachmentCardView({
     super.key,
-    required this.email,
-    required this.attachment,
+    required this.filename,
+    required this.contentType,
+    required this.size,
+    required this.thumbnail,
+    required this.onOpen,
   });
 
   @override
   Widget build(BuildContext context) {
-    final filename = safeFilename(attachment.filename) ?? '';
-    final icon = getAttachmentIcon(filename);
-    final isImage = isImageFile(filename);
-    final isPdf = isPdfFile(filename);
-    final size = formatFileSize(attachment.size, AppLocalizations.of(context));
+    final l = AppLocalizations.of(context);
+    final filename = attachmentFilename(
+      this.filename,
+      contentType: contentType,
+      l: l,
+    );
+    final kind = attachmentKind(filename, contentType: contentType, size: size);
+    final sizeText = formatFileSize(size, l);
     final borderRadius = BorderRadius.circular(16);
 
     return ConstrainedBox(
@@ -35,11 +46,7 @@ class AttachmentCardView extends StatelessWidget {
         child: Semantics(
           button: true,
           child: InkWell(
-            onTap: () => EmailController.to.handleAttachmentTap(
-              ref: attachment,
-              isImage: isImage,
-              isPdf: isPdf,
-            ),
+            onTap: () => onOpen(filename, kind),
             borderRadius: borderRadius,
             child: Ink(
               padding: const EdgeInsets.all(12),
@@ -56,16 +63,17 @@ class AttachmentCardView extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (isImage)
-                    ImageThumbnailView(ref: attachment, email: email)
-                  else if (isPdf)
-                    PdfThumbnailView()
-                  else
-                    Icon(
-                      icon,
+                  switch (kind) {
+                    AttachmentKind.image => ImageThumbnailView(
+                      data: thumbnail(),
+                    ),
+                    AttachmentKind.pdf => const PdfThumbnailView(),
+                    _ => Icon(
+                      getAttachmentIcon(filename),
                       size: 24,
                       color: Theme.of(context).colorScheme.primary,
                     ),
+                  },
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(
@@ -87,10 +95,10 @@ class AttachmentCardView extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (attachment.size > 0) ...[
+                        if (size > 0) ...[
                           const SizedBox(height: 2),
                           Text(
-                            size,
+                            sizeText,
                             style: TextStyle(
                               fontSize: 10,
                               color: Theme.of(

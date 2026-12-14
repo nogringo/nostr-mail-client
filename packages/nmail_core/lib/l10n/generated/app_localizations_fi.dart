@@ -1120,12 +1120,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get emailAttachmentDefaultFilename => 'liite';
 
   @override
-  String get emailImageDefaultFilename => 'kuva';
-
-  @override
-  String get emailPdfDefaultFilename => 'asiakirja';
-
-  @override
   String emailSaved(String path) {
     return 'Sähköposti tallennettu: $path';
   }

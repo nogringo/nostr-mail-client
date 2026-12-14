@@ -1047,12 +1047,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get emailAttachmentDefaultFilename => '添付ファイル';
 
   @override
-  String get emailImageDefaultFilename => '画像';
-
-  @override
-  String get emailPdfDefaultFilename => 'ドキュメント';
-
-  @override
   String emailSaved(String path) {
     return 'メールを保存しました: $path';
   }

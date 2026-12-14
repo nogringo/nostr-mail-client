@@ -391,8 +391,6 @@
   "emailDeletePermanentlyMessage": "Esta ação não pode ser desfeita.",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "anexo",
-  "emailImageDefaultFilename": "imagem",
-  "emailPdfDefaultFilename": "documento",
   "emailSaved": "E-mail salvo: {path}",
   "@emailSaved": {
     "placeholders": {

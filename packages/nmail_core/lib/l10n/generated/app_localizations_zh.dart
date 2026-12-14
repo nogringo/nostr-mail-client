@@ -1037,12 +1037,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emailAttachmentDefaultFilename => '附件';
 
   @override
-  String get emailImageDefaultFilename => '图片';
-
-  @override
-  String get emailPdfDefaultFilename => '文档';
-
-  @override
   String emailSaved(String path) {
     return '邮件已保存: $path';
   }

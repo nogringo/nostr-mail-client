@@ -399,8 +399,6 @@
   "emailDeletePermanentlyMessage": "Это действие нельзя отменить.",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "вложение",
-  "emailImageDefaultFilename": "изображение",
-  "emailPdfDefaultFilename": "документ",
   "emailSaved": "Письмо сохранено: {path}",
   "@emailSaved": {
     "placeholders": {

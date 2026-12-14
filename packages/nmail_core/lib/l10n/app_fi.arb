@@ -404,8 +404,6 @@
   "emailDeletePermanentlyMessage": "Toimintoa ei voi kumota.",
   "emailDefaultFilename": "sähköposti",
   "emailAttachmentDefaultFilename": "liite",
-  "emailImageDefaultFilename": "kuva",
-  "emailPdfDefaultFilename": "asiakirja",
   "emailSaved": "Sähköposti tallennettu: {path}",
   "@emailSaved": {
     "placeholders": {

@@ -399,8 +399,6 @@
   "emailDeletePermanentlyMessage": "Diese Aktion kann nicht rückgängig gemacht werden.",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "Anhang",
-  "emailImageDefaultFilename": "Bild",
-  "emailPdfDefaultFilename": "Dokument",
   "emailSaved": "E-Mail gespeichert: {path}",
   "@emailSaved": {
     "placeholders": {

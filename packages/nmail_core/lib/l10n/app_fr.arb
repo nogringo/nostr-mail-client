@@ -399,8 +399,6 @@
   "emailDeletePermanentlyMessage": "Cette action est irréversible.",
   "emailDefaultFilename": "email",
   "emailAttachmentDefaultFilename": "pièce jointe",
-  "emailImageDefaultFilename": "image",
-  "emailPdfDefaultFilename": "document",
   "emailSaved": "E-mail enregistré : {path}",
   "@emailSaved": {
     "placeholders": {

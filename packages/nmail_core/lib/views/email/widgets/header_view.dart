@@ -19,6 +19,10 @@ class HeaderView extends StatelessWidget {
     if (email == null) return const SizedBox.shrink();
     final summary = controller.summary;
     final tagIds = summary?.tags ?? const <String>[];
+    final to = email.mime.to ?? const [];
+    final cc = email.mime.cc ?? const [];
+    final bcc = email.mime.bcc ?? const [];
+    final recipientCount = to.length + cc.length + bcc.length;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,9 +55,20 @@ class HeaderView extends StatelessWidget {
             button: true,
             child: InkWell(
               onTap: open,
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                child: SenderRowView(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: SenderRowView(
+                  sender: controller.senderPerson,
+                  date: email.date,
+                  recipientCount: recipientCount,
+                  showRecipients: controller.showRecipients,
+                  onToggleRecipients: recipientCount > 0 || email.isDownloaded
+                      ? controller.toggleRecipients
+                      : null,
+                ),
               ),
             ),
           ),
@@ -61,7 +76,7 @@ class HeaderView extends StatelessWidget {
         const DeliveryPendingLine(),
         if (controller.showRecipients) ...[
           const SizedBox(height: 4),
-          const RecipientsListView(),
+          RecipientsListView(to: to, cc: cc, bcc: bcc),
         ],
       ],
     );

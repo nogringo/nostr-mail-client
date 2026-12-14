@@ -68,6 +68,38 @@ void main() {
       expect(getAttachmentIcon('archive.zip'), Icons.folder_zip);
       expect(getAttachmentIcon('source.dart'), Icons.code);
       expect(getAttachmentIcon('unknown.bin'), Icons.attach_file);
+      expect(getAttachmentIcon('forward.EML'), Icons.email_outlined);
+    });
+
+    test('attachmentKind opens an email by its type or its extension', () {
+      AttachmentKind kind(String name, String type) =>
+          attachmentKind(name, contentType: type, size: 10);
+      expect(kind('a.eml', 'application/octet-stream'), AttachmentKind.email);
+      expect(kind('attachment', 'message/rfc822'), AttachmentKind.email);
+      expect(kind('a.txt', 'Message/RFC822'), AttachmentKind.email);
+      expect(kind('scan.png', 'image/png'), AttachmentKind.image);
+      expect(kind('scan.pdf', 'application/pdf'), AttachmentKind.pdf);
+      expect(kind('notes', 'text/plain'), AttachmentKind.text);
+      expect(kind('data.CSV', 'application/octet-stream'), AttachmentKind.text);
+      expect(kind('page.html', 'text/html'), AttachmentKind.other);
+    });
+
+    test('attachmentKind saves a text too long to preview', () {
+      expect(
+        attachmentKind('big.log', contentType: 'text/plain', size: 2 << 20),
+        AttachmentKind.other,
+      );
+    });
+
+    test('attachmentFilename gives an attached email the .eml extension', () {
+      final l = lookupAppLocalizations(const Locale('en'));
+      String name(String? filename, String type) =>
+          attachmentFilename(filename, contentType: type, l: l);
+      expect(name('Re: Invoice', 'message/rfc822'), 'Re_ Invoice.eml');
+      expect(name('mail.EML', 'message/rfc822'), 'mail.EML');
+      expect(name(null, 'message/rfc822'), 'email.eml');
+      expect(name(null, 'application/pdf'), 'attachment');
+      expect(name('scan.pdf', 'application/pdf'), 'scan.pdf');
     });
   });
 }

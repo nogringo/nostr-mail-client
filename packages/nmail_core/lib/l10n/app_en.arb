@@ -728,10 +728,6 @@
   "@emailDefaultFilename": { "description": "Fallback filename used when downloading an email without a subject" },
   "emailAttachmentDefaultFilename": "attachment",
   "@emailAttachmentDefaultFilename": { "description": "Fallback filename used when saving an attachment that has no name" },
-  "emailImageDefaultFilename": "image",
-  "@emailImageDefaultFilename": { "description": "Fallback name shown in the image viewer for an image attachment that has no name" },
-  "emailPdfDefaultFilename": "document",
-  "@emailPdfDefaultFilename": { "description": "Fallback name, without the .pdf extension, shown in the PDF viewer for a PDF attachment that has no name" },
   "emailSaved": "Email saved: {path}",
   "@emailSaved": {
     "description": "Toast shown after downloading an email to disk, includes the saved path",
