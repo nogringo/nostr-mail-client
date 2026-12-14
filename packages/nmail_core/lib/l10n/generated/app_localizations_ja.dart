@@ -1082,6 +1082,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get emailShare => '共有';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'ファイルの共有に失敗しました: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     return '$count 件のファイルをダウンロードしました';
   }

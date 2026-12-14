@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/views/email/widgets/share_button.dart';
 import 'package:nmail_core/views/shared/window_caption_inset.dart';
 
 Future<void> showTextViewerPage(
@@ -11,6 +12,7 @@ Future<void> showTextViewerPage(
   required String filename,
   required Future<Uint8List?> data,
   VoidCallback? onDownload,
+  void Function(Rect? origin)? onShare,
 }) {
   return Navigator.of(context, rootNavigator: true).push(
     PageRouteBuilder(
@@ -18,6 +20,7 @@ Future<void> showTextViewerPage(
         filename: filename,
         text: data.then((bytes) => bytes == null ? null : decodeText(bytes)),
         onDownload: onDownload,
+        onShare: onShare,
       ),
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
           FadeTransition(opacity: animation, child: child),
@@ -45,11 +48,13 @@ class TextViewerPage extends StatelessWidget {
     required this.filename,
     required this.text,
     this.onDownload,
+    this.onShare,
   });
 
   final String filename;
   final Future<String?> text;
   final VoidCallback? onDownload;
+  final void Function(Rect? origin)? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +68,7 @@ class TextViewerPage extends StatelessWidget {
           leading: const CloseButton(),
           actionsPadding: .only(right: 8),
           actions: [
+            if (onShare case final onShare?) ShareButton(onShare: onShare),
             if (onDownload != null)
               IconButton(
                 icon: const Icon(Icons.download),

@@ -428,6 +428,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "Teilen",
+  "emailFileShareFailed": "Datei konnte nicht geteilt werden: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{{count} Datei erfolgreich heruntergeladen} other{{count} Dateien erfolgreich heruntergeladen}}",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

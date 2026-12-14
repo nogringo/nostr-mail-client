@@ -428,6 +428,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "Partager",
+  "emailFileShareFailed": "Échec du partage du fichier : {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{{count} fichier téléchargé avec succès} other{{count} fichiers téléchargés avec succès}}",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

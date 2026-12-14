@@ -1153,6 +1153,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get emailShare => 'Share';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'Failed to share file: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

@@ -14,6 +14,7 @@ import 'package:nmail_core/views/email/widgets/person_anchor.dart';
 import 'package:nmail_core/views/email/widgets/plain_text_body_view.dart';
 import 'package:nmail_core/views/email/widgets/recipients_list_view.dart';
 import 'package:nmail_core/views/email/widgets/sender_row_view.dart';
+import 'package:nmail_core/views/email/widgets/share_button.dart';
 import 'package:nmail_core/views/shared/window_caption_inset.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 
@@ -23,6 +24,7 @@ Future<void> showAttachedEmailPage(
   required String filename,
   required Future<Uint8List?> data,
   VoidCallback? onDownload,
+  void Function(Rect? origin)? onShare,
 }) {
   return Navigator.of(context, rootNavigator: true).push(
     MaterialPageRoute(
@@ -32,6 +34,7 @@ Future<void> showAttachedEmailPage(
           filename: filename,
           controller: controller,
           onDownload: onDownload,
+          onShare: onShare,
         ),
       ),
     ),
@@ -44,11 +47,13 @@ class AttachedEmailView extends StatelessWidget {
     required this.filename,
     required this.controller,
     this.onDownload,
+    this.onShare,
   });
 
   final String filename;
   final AttachedEmailController controller;
   final VoidCallback? onDownload;
+  final void Function(Rect? origin)? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +76,7 @@ class AttachedEmailView extends StatelessWidget {
                   source: Future.value(source),
                 ),
               ),
+            if (onShare case final onShare?) ShareButton(onShare: onShare),
             if (onDownload != null)
               IconButton(
                 icon: const Icon(Icons.download),
@@ -165,11 +171,7 @@ class AttachedEmailView extends StatelessWidget {
                         contentType: part.contentType,
                         size: part.bytes.length,
                         thumbnail: () => part.data,
-                        onOpen: (filename, kind) => controller.openPart(
-                          part,
-                          filename: filename,
-                          kind: kind,
-                        ),
+                        load: () => part.data,
                       ),
                   ],
                   onDownloadAll: controller.downloadAllAttachments,

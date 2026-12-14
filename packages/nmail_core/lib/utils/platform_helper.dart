@@ -20,4 +20,9 @@ abstract class PlatformHelper {
     if (kIsWeb) return false;
     return defaultTargetPlatform == TargetPlatform.macOS;
   }
+
+  /// share_plus cannot share files on Linux, and on the web it only downloads
+  /// them in browsers without the Web Share API.
+  static bool get canShareFiles =>
+      !kIsWeb && defaultTargetPlatform != TargetPlatform.linux;
 }

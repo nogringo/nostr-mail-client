@@ -428,6 +428,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "共有",
+  "emailFileShareFailed": "ファイルの共有に失敗しました: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count} 件のファイルをダウンロードしました",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

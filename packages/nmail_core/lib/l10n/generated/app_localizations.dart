@@ -2080,6 +2080,18 @@ abstract class AppLocalizations {
   /// **'Failed to save file: {error}'**
   String emailFileSaveFailed(String error);
 
+  /// Button and menu item that opens the system share sheet for an attachment
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get emailShare;
+
+  /// Error toast when sharing an attachment fails
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share file: {error}'**
+  String emailFileShareFailed(String error);
+
   /// Success toast after downloading all attachments. Plural-aware.
   ///
   /// In en, this message translates to:

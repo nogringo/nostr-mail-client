@@ -38,11 +38,7 @@ class EmailBodyView extends StatelessWidget {
                   contentType: ref.contentType,
                   size: ref.size,
                   thumbnail: () => controller.thumbnailBytes(email, ref),
-                  onOpen: (filename, kind) => controller.handleAttachmentTap(
-                    ref,
-                    filename: filename,
-                    kind: kind,
-                  ),
+                  load: () => controller.attachmentBytes(email, ref),
                 ),
             ],
             onDownloadAll: () => controller.downloadAllAttachments(attachments),

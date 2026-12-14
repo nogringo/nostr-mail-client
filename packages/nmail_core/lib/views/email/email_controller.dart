@@ -154,6 +154,9 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
     );
   }
 
+  Future<Uint8List?> attachmentBytes(Email email, AttachmentRef ref) =>
+      GetIt.I<NostrMailService>().client.getAttachmentBytes(email, ref);
+
   Future<Uint8List?> thumbnailBytes(Email email, AttachmentRef ref) {
     return _thumbnailLoads.putIfAbsent(
       ref.sha256,
@@ -467,21 +470,6 @@ class EmailController extends ChangeNotifier implements InlineImageSource {
 
     GetIt.I<InboxController>().restoreFromTrash(email!.id);
     AppRouter.popOrGoInbox();
-  }
-
-  void handleAttachmentTap(
-    AttachmentRef ref, {
-    required String filename,
-    required AttachmentKind kind,
-  }) {
-    final email = this.email;
-    if (email == null) return;
-    openAttachment(
-      filename: filename,
-      kind: kind,
-      load: () =>
-          GetIt.I<NostrMailService>().client.getAttachmentBytes(email, ref),
-    );
   }
 
   Future<void> downloadEmail() async {

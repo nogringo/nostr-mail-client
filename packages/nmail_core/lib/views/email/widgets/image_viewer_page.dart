@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show LogicalKeyboardKey;
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/copy_image.dart';
+import 'package:nmail_core/views/email/widgets/share_button.dart';
 import 'package:nmail_core/views/shared/window_caption_inset.dart';
 import 'image_viewer_image.dart';
 
@@ -13,6 +14,7 @@ Future<void> showImageViewerPage(
   required String filename,
   required Future<Uint8List?> imageData,
   VoidCallback? onDownload,
+  void Function(Rect? origin)? onShare,
   Future<String?> Function(BuildContext context, String filename)? onRename,
 }) {
   return Navigator.of(context, rootNavigator: true).push(
@@ -21,6 +23,7 @@ Future<void> showImageViewerPage(
         filename: ValueNotifier(filename),
         imageData: imageData,
         onDownload: onDownload,
+        onShare: onShare,
         onRename: onRename,
       ),
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
@@ -35,12 +38,14 @@ class ImageViewerPage extends StatelessWidget {
     required this.filename,
     required this.imageData,
     this.onDownload,
+    this.onShare,
     this.onRename,
   });
 
   final ValueNotifier<String> filename;
   final Future<Uint8List?> imageData;
   final VoidCallback? onDownload;
+  final void Function(Rect? origin)? onShare;
 
   /// Completes with the new name, or null when left unchanged.
   final Future<String?> Function(BuildContext context, String filename)?
@@ -86,6 +91,8 @@ class ImageViewerPage extends StatelessWidget {
                       },
                       tooltip: l.actionRename,
                     ),
+                  if (onShare case final onShare?)
+                    ShareButton(onShare: onShare),
                   if (onDownload != null)
                     IconButton(
                       icon: const Icon(Icons.download),

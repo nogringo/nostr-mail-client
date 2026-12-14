@@ -433,6 +433,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "Jaa",
+  "emailFileShareFailed": "Tiedoston jakaminen epäonnistui: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{Ladattiin {count} tiedosto} other{Ladattiin {count} tiedostoa}}",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

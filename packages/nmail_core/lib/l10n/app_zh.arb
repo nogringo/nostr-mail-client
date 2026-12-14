@@ -428,6 +428,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "分享",
+  "emailFileShareFailed": "分享文件失败: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "成功下载 {count} 个文件",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

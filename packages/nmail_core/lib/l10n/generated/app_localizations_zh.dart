@@ -1072,6 +1072,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get emailShare => '分享';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return '分享文件失败: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     return '成功下载 $count 个文件';
   }

@@ -2,7 +2,9 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart' show Archive, ArchiveFile, ZipEncoder;
 import 'package:file_picker/file_picker.dart' show FilePicker;
+import 'package:flutter/widgets.dart' show Rect;
 import 'package:mime/mime.dart' show lookupMimeType;
+import 'package:share_plus/share_plus.dart' show ShareParams, SharePlus, XFile;
 
 import 'package:nmail_core/app/routes/app_router.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
@@ -29,6 +31,9 @@ void openAttachment({
 }) {
   final context = AppRouter.rootContext!;
   void save() => saveAttachment(filename, load);
+  final share = PlatformHelper.canShareFiles
+      ? (Rect? origin) => shareAttachment(filename, load, origin: origin)
+      : null;
   switch (kind) {
     case AttachmentKind.image:
       showImageViewerPage(
@@ -36,6 +41,7 @@ void openAttachment({
         filename: filename,
         imageData: load(),
         onDownload: save,
+        onShare: share,
       );
     case AttachmentKind.pdf:
       showPdfViewerPage(
@@ -43,6 +49,7 @@ void openAttachment({
         filename: filename,
         data: load(),
         onDownload: save,
+        onShare: share,
       );
     case AttachmentKind.text:
       showTextViewerPage(
@@ -50,6 +57,7 @@ void openAttachment({
         filename: filename,
         data: load(),
         onDownload: save,
+        onShare: share,
       );
     case AttachmentKind.email:
       showAttachedEmailPage(
@@ -57,9 +65,38 @@ void openAttachment({
         filename: filename,
         data: load(),
         onDownload: save,
+        onShare: share,
       );
     case AttachmentKind.other:
       save();
+  }
+}
+
+Future<void> shareAttachment(
+  String filename,
+  AttachmentBytes load, {
+  Rect? origin,
+}) async {
+  final l = AppLocalizations.of(AppRouter.rootContext!);
+  final bytes = await load();
+  if (bytes == null) {
+    ToastHelper.error(AppRouter.rootContext!, l.emailAttachmentLoadFailed);
+    return;
+  }
+
+  try {
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, mimeType: _mimeTypeOf(filename))],
+        fileNameOverrides: [filename],
+        sharePositionOrigin: origin,
+      ),
+    );
+  } catch (e) {
+    ToastHelper.error(
+      AppRouter.rootContext!,
+      l.emailFileShareFailed(e.toString()),
+    );
   }
 }
 

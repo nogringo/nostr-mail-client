@@ -428,6 +428,13 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "Поделиться",
+  "emailFileShareFailed": "Не удалось поделиться файлом: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{Скачан {count} файл} few{Скачано {count} файла} many{Скачано {count} файлов} other{Скачано {count} файла}}",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

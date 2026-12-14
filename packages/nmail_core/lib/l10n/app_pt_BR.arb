@@ -428,6 +428,13 @@
       }
     }
   },
+  "emailShare": "Compartilhar",
+  "emailFileShareFailed": "Falha ao compartilhar o arquivo: {error}",
+  "@emailFileShareFailed": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{{count} arquivo baixado com sucesso} other{{count} arquivos baixados com sucesso}}",
   "@emailDownloadedAllSuccess": {
     "placeholders": {

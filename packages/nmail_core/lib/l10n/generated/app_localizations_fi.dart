@@ -1156,6 +1156,14 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get emailShare => 'Jaa';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'Tiedoston jakaminen epäonnistui: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

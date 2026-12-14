@@ -1168,6 +1168,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get emailShare => 'Partilhar';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'Falha ao partilhar o ficheiro: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4154,6 +4162,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String emailFileSaveFailed(String error) {
     return 'Falha ao salvar o arquivo: $error';
+  }
+
+  @override
+  String get emailShare => 'Compartilhar';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'Falha ao compartilhar o arquivo: $error';
   }
 
   @override

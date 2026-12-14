@@ -768,6 +768,15 @@
       "error": { "type": "String" }
     }
   },
+  "emailShare": "Share",
+  "@emailShare": { "description": "Button and menu item that opens the system share sheet for an attachment" },
+  "emailFileShareFailed": "Failed to share file: {error}",
+  "@emailFileShareFailed": {
+    "description": "Error toast when sharing an attachment fails",
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
   "emailDownloadedAllSuccess": "{count, plural, one{Downloaded {count} file successfully} other{Downloaded {count} files successfully}}",
   "@emailDownloadedAllSuccess": {
     "description": "Success toast after downloading all attachments. Plural-aware.",

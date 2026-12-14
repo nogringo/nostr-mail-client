@@ -1176,6 +1176,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get emailShare => 'Поделиться';
+
+  @override
+  String emailFileShareFailed(String error) {
+    return 'Не удалось поделиться файлом: $error';
+  }
+
+  @override
   String emailDownloadedAllSuccess(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

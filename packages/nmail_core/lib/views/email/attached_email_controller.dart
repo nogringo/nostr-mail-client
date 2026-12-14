@@ -138,14 +138,6 @@ class AttachedEmailController extends ChangeNotifier
     );
   }
 
-  void openPart(
-    AttachedPart part, {
-    required String filename,
-    required AttachmentKind kind,
-  }) {
-    openAttachment(filename: filename, kind: kind, load: () => part.data);
-  }
-
   Future<void> downloadAllAttachments() {
     final l = AppLocalizations.of(AppRouter.rootContext!);
     return saveAllAttachments(

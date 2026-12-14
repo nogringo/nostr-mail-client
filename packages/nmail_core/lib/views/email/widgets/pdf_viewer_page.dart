@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/views/email/widgets/share_button.dart';
 import 'package:nmail_core/views/shared/window_caption_inset.dart';
 
 Future<void> showPdfViewerPage(
@@ -11,11 +12,16 @@ Future<void> showPdfViewerPage(
   required String filename,
   required Future<Uint8List?> data,
   VoidCallback? onDownload,
+  void Function(Rect? origin)? onShare,
 }) {
   return Navigator.of(context, rootNavigator: true).push(
     PageRouteBuilder(
-      pageBuilder: (context, animation, secondaryAnimation) =>
-          PdfViewerPage(filename: filename, data: data, onDownload: onDownload),
+      pageBuilder: (context, animation, secondaryAnimation) => PdfViewerPage(
+        filename: filename,
+        data: data,
+        onDownload: onDownload,
+        onShare: onShare,
+      ),
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
           FadeTransition(opacity: animation, child: child),
     ),
@@ -28,11 +34,13 @@ class PdfViewerPage extends StatelessWidget {
     required this.filename,
     required this.data,
     this.onDownload,
+    this.onShare,
   });
 
   final String filename;
   final Future<Uint8List?> data;
   final VoidCallback? onDownload;
+  final void Function(Rect? origin)? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +54,7 @@ class PdfViewerPage extends StatelessWidget {
           leading: const CloseButton(),
           actionsPadding: .only(right: 8),
           actions: [
+            if (onShare case final onShare?) ShareButton(onShare: onShare),
             if (onDownload != null)
               IconButton(
                 icon: const Icon(Icons.download),
