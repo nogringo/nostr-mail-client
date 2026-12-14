@@ -53,6 +53,7 @@ class AttachedEmailController extends ChangeNotifier
   bool showRecipients = false;
 
   bool _showImages;
+  String? _html;
   bool _isDisposed = false;
   final Map<String, Uint8List?> _inlineImages = {};
 
@@ -65,56 +66,24 @@ class AttachedEmailController extends ChangeNotifier
   }
 
   Future<void> _load(Future<Uint8List?> data) async {
-    Uint8List? bytes;
+    _ParsedEmail? parsed;
     try {
-      bytes = await data;
+      final bytes = await data;
+      if (bytes != null && bytes.isNotEmpty) {
+        parsed = await compute(_parse, (bytes, _showImages));
+      }
     } catch (_) {}
     if (_isDisposed) return;
-    if (bytes != null && bytes.isNotEmpty) _read(bytes);
+    if (parsed != null) {
+      message = parsed.message;
+      _html = parsed.html;
+      emailHtml = parsed.emailHtml;
+      plainText = parsed.plainText;
+      attachments = parsed.attachments;
+      source = parsed.source;
+    }
     isLoading = false;
     notifyListeners();
-  }
-
-  /// A malformed or deeply nested email can make the parser throw, a stack
-  /// overflow included: it then shows as one that cannot be read.
-  void _read(Uint8List bytes) {
-    try {
-      final message = MimeMessage.parseFromData(bytes);
-      this.message = message;
-      _buildEmailHtml();
-      if (emailHtml == null) plainText = message.decodeTextPlainPart() ?? '';
-
-      // An image the body displays inline is part of the message, not
-      // something to offer for download alongside it.
-      final inlineCids = emailHtml?.inlineImageCids ?? const <String>{};
-      attachments = [
-        for (final part in mimeAttachments(message))
-          if (!inlineCids.contains(
-            normalizeContentId(part.getHeaderValue('content-id')),
-          ))
-            if (part.decodeContentBinary() case final bytes?
-                when bytes.isNotEmpty)
-              AttachedPart(
-                filename: part.decodeFileName(),
-                contentType:
-                    part.getHeaderContentType()?.mediaType.text ??
-                    'application/octet-stream',
-                bytes: bytes,
-              ),
-      ];
-      source = utf8.decode(bytes, allowMalformed: true);
-    } catch (_) {
-      message = null;
-      emailHtml = null;
-      attachments = const [];
-    }
-  }
-
-  void _buildEmailHtml() {
-    final html = message?.decodeTextHtmlPart();
-    emailHtml = html == null || html.isEmpty
-        ? null
-        : prepareEmailHtml(html, allowRemoteImages: _showImages);
   }
 
   EmailPerson get sender {
@@ -138,10 +107,20 @@ class AttachedEmailController extends ChangeNotifier
     notifyListeners();
   }
 
-  void loadImages() {
+  /// The images show at once; the CSS backgrounds that were blocked follow
+  /// once the body is prepared again.
+  Future<void> loadImages() async {
     _showImages = true;
-    _buildEmailHtml();
     notifyListeners();
+
+    final html = _html;
+    if (html == null) return;
+    try {
+      final emailHtml = await compute(_prepareWithRemoteImages, html);
+      if (_isDisposed) return;
+      this.emailHtml = emailHtml;
+      notifyListeners();
+    } catch (_) {}
   }
 
   @override
@@ -185,3 +164,57 @@ class AttachedEmailController extends ChangeNotifier
     );
   }
 }
+
+typedef _ParsedEmail = ({
+  MimeMessage message,
+  String? html,
+  EmailHtml? emailHtml,
+  String plainText,
+  List<AttachedPart> attachments,
+  String source,
+});
+
+/// Runs off the UI isolate, which a large email would freeze. A malformed
+/// one can make the parser throw, a stack overflow included: it then shows
+/// as one that cannot be read.
+_ParsedEmail? _parse((Uint8List, bool) args) {
+  final (bytes, allowRemoteImages) = args;
+  try {
+    final message = MimeMessage.parseFromData(bytes);
+    final html = message.decodeTextHtmlPart();
+    final emailHtml = html == null || html.isEmpty
+        ? null
+        : prepareEmailHtml(html, allowRemoteImages: allowRemoteImages);
+
+    // An image the body displays inline is part of the message, not
+    // something to offer for download alongside it.
+    final inlineCids = emailHtml?.inlineImageCids ?? const <String>{};
+    return (
+      message: message,
+      html: emailHtml == null ? null : html,
+      emailHtml: emailHtml,
+      plainText: emailHtml == null ? message.decodeTextPlainPart() ?? '' : '',
+      attachments: [
+        for (final part in mimeAttachments(message))
+          if (!inlineCids.contains(
+            normalizeContentId(part.getHeaderValue('content-id')),
+          ))
+            if (part.decodeContentBinary() case final bytes?
+                when bytes.isNotEmpty)
+              AttachedPart(
+                filename: part.decodeFileName(),
+                contentType:
+                    part.getHeaderContentType()?.mediaType.text ??
+                    'application/octet-stream',
+                bytes: bytes,
+              ),
+      ],
+      source: utf8.decode(bytes, allowMalformed: true),
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+EmailHtml _prepareWithRemoteImages(String html) =>
+    prepareEmailHtml(html, allowRemoteImages: true);

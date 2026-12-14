@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -41,13 +42,22 @@ final _receipt =
     'Your statement.\r\n'
     '--B--\r\n';
 
+final _newsletter =
+    'From: news@example.test\r\n'
+    'Subject: News\r\n'
+    'Content-Type: text/html; charset=utf-8\r\n'
+    '\r\n'
+    '<style>body { background: url(https://example.test/bg.png) #123456 }'
+    '</style><p>Hello</p>\r\n';
+
 Future<void> _pump(WidgetTester tester, Future<Uint8List?> data) async {
+  late AttachedEmailController controller;
   await tester.pumpWidget(
     MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       home: ControllerBuilder(
-        create: () => AttachedEmailController(data),
+        create: () => controller = AttachedEmailController(data),
         builder: (context, controller) => AttachedEmailView(
           filename: 'receipt.eml',
           controller: controller,
@@ -56,6 +66,14 @@ Future<void> _pump(WidgetTester tester, Future<Uint8List?> data) async {
       ),
     ),
   );
+  // The email is parsed on another isolate, whose result reaches the test only
+  // through real time, then a pump to run what awaited it.
+  while (controller.isLoading) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
   await tester.pumpAndSettle();
 }
 
@@ -85,6 +103,22 @@ void main() {
     await tester.tap(find.byTooltip('Show recipients'));
     await tester.pumpAndSettle();
     expect(find.text('bank@example.test'), findsOneWidget);
+  });
+
+  test('lets CSS backgrounds in once images are loaded', () async {
+    final controller = AttachedEmailController(
+      Future.value(utf8.encode(_newsletter)),
+    );
+    final loaded = Completer<void>();
+    controller.addListener(loaded.complete);
+    await loaded.future;
+    controller.removeListener(loaded.complete);
+    expect(controller.emailHtml!.html, isNot(contains('bg.png')));
+
+    await controller.loadImages();
+    expect(controller.showImages, isTrue);
+    expect(controller.emailHtml!.html, contains('bg.png'));
+    controller.dispose();
   });
 
   testWidgets('says so when the attachment cannot be loaded', (tester) async {
