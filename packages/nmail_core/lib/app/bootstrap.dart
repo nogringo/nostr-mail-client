@@ -284,6 +284,8 @@ class MainApp extends StatelessWidget {
 
         return ToastificationWrapper(
           child: MaterialApp.router(
+            onNavigationNotification:
+                AppRouter.shellBackObserver.onNavigationNotification,
             debugShowCheckedModeBanner: false,
             title: 'Nmail',
             locale: settingsController.locale.value,

@@ -68,6 +68,7 @@ import '../../views/shared/auth_shell.dart';
 import '../../views/shared/not_found_view.dart';
 import '../../views/shared/window_caption_inset.dart';
 import 'app_routes.dart';
+import 'shell_back_observer.dart';
 
 class AppRouter {
   AppRouter._();
@@ -76,6 +77,9 @@ class AppRouter {
       GlobalKey<NavigatorState>();
   static final GlobalKey<NavigatorState> _shellNavigatorKey =
       GlobalKey<NavigatorState>();
+
+  /// For [MaterialApp.onNavigationNotification].
+  static final shellBackObserver = ShellBackObserver();
 
   /// For controllers, which have no `BuildContext` of their own to show
   /// toasts and dialogs.
@@ -163,6 +167,7 @@ class AppRouter {
       // Authenticated shell: holds DesktopShell (sidebar) on wide screens
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
+        observers: [shellBackObserver],
         builder: (_, _, child) => AuthShell(child: child),
         routes: [
           // Root path inside shell: send to inbox
