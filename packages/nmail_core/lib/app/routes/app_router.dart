@@ -185,6 +185,7 @@ class AppRouter {
                 routes: [
                   GoRoute(
                     path: AppRoutes.emailSegment,
+                    onExit: _leaveEmail,
                     builder: (_, state) {
                       final id = state.pathParameters['id']!;
                       _ensureEmailController(
@@ -442,6 +443,7 @@ class AppRouter {
       routes: [
         GoRoute(
           path: AppRoutes.emailSegment,
+          onExit: _leaveEmail,
           builder: (_, state) {
             final id = state.pathParameters['id']!;
             _ensureEmailController(id, mailboxOf(state), extra: state.extra);
@@ -504,6 +506,15 @@ class AppRouter {
       ..unregister<BridgesController>();
   }
 
+  /// Reopening the email last left is a new visit, which marks it read again.
+  /// The controller stays registered on exit: the leaving screen still reads it.
+  static String? _leftEmailId;
+
+  static bool _leaveEmail(BuildContext _, GoRouterState state) {
+    _leftEmailId = state.pathParameters['id'];
+    return true;
+  }
+
   /// (Re)register EmailController for `eventReference` only when needed.
   /// Builders can fire on rebuilds (refreshListenable, theme changes);
   /// we must not nuke an in-flight controller for the same event/mailbox.
@@ -516,11 +527,13 @@ class AppRouter {
     if (GetIt.I.isRegistered<EmailController>()) {
       final existing = GetIt.I<EmailController>();
       if (existing.eventReference == eventReference &&
-          existing.mailbox == mailbox) {
+          existing.mailbox == mailbox &&
+          eventReference != _leftEmailId) {
         return;
       }
       GetIt.I.unregister<EmailController>();
     }
+    _leftEmailId = null;
     GetIt.I.registerSingleton(
       EmailController(
         eventReference: eventReference,
