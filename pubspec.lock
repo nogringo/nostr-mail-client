@@ -109,10 +109,10 @@ packages:
     dependency: transitive
     description:
       name: blossom_upload_queue_shim_for_ndk
-      sha256: c775a2cdbc979fb69769a5e80909c9f85a6a26d969f97061d2e9ede9a9e13746
+      sha256: f1ee90054ca4361f22d016ef58f63475d12cbe79c10c2d62a978827d3ccc86e4
       url: "https://pub.dev"
     source: hosted
-    version: "0.12.0"
+    version: "0.13.0"
   boolean_selector:
     dependency: transitive
     description:
@@ -125,10 +125,10 @@ packages:
     dependency: transitive
     description:
       name: broadcast_queue_shim_for_ndk
-      sha256: "0096964e0370abc480fcc7cd1f72ed3663511857276fe19e2c26cce3b8cdee45"
+      sha256: "16c3618e5ac5dc121965c73dd9b941f4bed924a7fc0f6cd2fafb8dc54c7ffb4c"
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.3"
+    version: "0.9.0"
   bs58check:
     dependency: transitive
     description:
@@ -289,6 +289,38 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.4.1"
+  dostr_nip01:
+    dependency: transitive
+    description:
+      name: dostr_nip01
+      sha256: c984ace2e9c40dc2a3e16778cce20e67430989fd1b84cbd882c35ae0413ffd5c
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.1"
+  dostr_nip05:
+    dependency: transitive
+    description:
+      name: dostr_nip05
+      sha256: ff81a136d36cde127a6e7ae9a2a22e5f04a08726b2d51b30abf7706d4c54b917
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
+  dostr_nip19:
+    dependency: transitive
+    description:
+      name: dostr_nip19
+      sha256: c117856ddcde883f07c9a4b8ad3d9ce70b55c81d9fc9918a92508ee42f09a00b
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
+  dostr_relay_url:
+    dependency: transitive
+    description:
+      name: dostr_relay_url
+      sha256: "3fe7bae985a990570ac36e3c3875f441b4b53f8e32b864c38cbdb042d4f909ca"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.0"
   dots_indicator:
     dependency: transitive
     description:
@@ -341,10 +373,10 @@ packages:
     dependency: transitive
     description:
       name: enough_mail_plus
-      sha256: "9ee046af37f94e24b487dc8380b9a06d55252739cc7d7df4ec5b05a268252f47"
+      sha256: d8bb948186755cc4d98153d45d901f65b41d86547bd1d7501fd8e5066ac0759c
       url: "https://pub.dev"
     source: hosted
-    version: "2.3.0"
+    version: "2.3.2"
   equatable:
     dependency: transitive
     description:
@@ -1058,26 +1090,26 @@ packages:
     dependency: transitive
     description:
       name: nostr_address_book
-      sha256: d54050f68508f6adc2d706554809d9694b44586b1a71dae6d5070f5c04f8e178
+      sha256: df0f0d61860e681ed4d4442e531e3708c606c3048c897fb8f7b9a572e655e0ad
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.0"
+    version: "0.8.0"
   nostr_event_scheduler:
     dependency: transitive
     description:
       name: nostr_event_scheduler
-      sha256: "459b3f8a7c106fa3b1ae2813358ce05b10a09acee7fe7fed58ffe9f42532e2a5"
+      sha256: ff9321d7ac5ad0834cb0db36ce973086a37ff55ecc38e1b5d8a5c3c3c46580e6
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.1"
+    version: "0.8.0"
   nostr_mail:
     dependency: transitive
     description:
       name: nostr_mail
-      sha256: "9b529660b82f0209985ce903138d59247e98e0132f43bd78aeca1688673242e0"
+      sha256: "94ad0beaaffbade74d3240c1b4d5407ae7772b5e3501436f272fe68b32948d29"
       url: "https://pub.dev"
     source: hosted
-    version: "9.0.0"
+    version: "10.0.0"
   objective_c:
     dependency: transitive
     description:
@@ -1615,10 +1647,10 @@ packages:
     dependency: transitive
     description:
       name: sync_engine_shim_for_ndk
-      sha256: "7252b038ab50eba53bf3e41d191454bf5703fa16c63bd1d7f0075c43d0e57545"
+      sha256: cbf7b9ccdf5dd90f9e57eee4df78a2e62ec170917e14ba3dea7a8ce5c0ee3e4a
       url: "https://pub.dev"
     source: hosted
-    version: "0.9.1"
+    version: "0.10.0"
   synchronized:
     dependency: transitive
     description:
@@ -1807,10 +1839,10 @@ packages:
     dependency: transitive
     description:
       name: url_set_for_ndk
-      sha256: "6098b3c6c0b327c0520714df994123d0e594eb7cb34f7ee7b4f7dd4b10592b2a"
+      sha256: "86930eb89f5a36f85db1d43d4cec027a08cb11114a828b7190455bf326d3cff7"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.1"
+    version: "0.3.0"
   uuid:
     dependency: transitive
     description:

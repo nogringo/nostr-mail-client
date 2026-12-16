@@ -8,6 +8,37 @@ When preparing a release, write the notes for the new version under a `## [x.y.z
 
 Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github.com/nogringo/nostr-mail-client/releases).
 
+## [0.22.0]
+
+### Added
+
+- Open an attached email inside Nmail, with its sender, recipients, date, body, source and attachments, and the emails attached inside it, as deep as they go. Its images and PDFs open in the usual viewers, and text files up to 1 MB in a preview. Proposed by @pirate-boop in #91.
+- Share an attachment from its viewer, or from the menu that a long press or a right click on it opens, which also downloads the files Nmail cannot display. Sharing is not available on Linux and on the web.
+- Choose how large an email may be for Nmail to download it on its own, in Settings > Messages > Automatic download: up to 100 MB from accepted senders and 1 MB from senders in Requests by default. From blocked senders, only small emails arrive. An email over the limit waits in the list, with its size and a button to download it.
+- See the space Nmail takes on the device in Settings > Account > Storage, and free up space by removing the copies of attachments, which Nmail makes again from their email when you open them. Nmail also compacts its databases at startup when they hold a lot of free space.
+- Pick the servers that receive the large emails sent to you, in the new Inbox Servers section of the Hosting settings. blossom-inbox.nmail.li is recommended there.
+- List the languages you read in your profile, in order of preference.
+- See the languages a Nostr recipient speaks under their address when their profile shares none with you.
+- Show the app language on the profile of a new account, so people who write to you know which language to use. A switch at account creation leaves it out.
+- Change the language from the onboarding and login screens, before logging in.
+- Download Nmail for Android, Windows, macOS or Linux from the web app, with the "Get the app" button of the sidebar.
+
+### Changed
+
+- Log in with a browser extension, a signer app or Nostr Connect from screens that follow the theme and language of Nmail. The Nostr Connect window says when no signer connected instead of closing, and logging in to an account already added switches to it.
+- Show the requests waiting for your signer as a badge with their count, in the sidebar on wide screens and in the top bar on phones, instead of a floating panel in English. Its menu says where to approve them and groups them by action.
+- Mark the picked option with a check in the language, theme and other pickers of the settings.
+- Open the PDF viewer at once, and say on the page when a PDF cannot be loaded, as the image viewer does.
+- Keep the file cache in plain files rather than a database on Android, iOS and desktop. The first start moves the files still waiting to upload and those of scheduled emails, and the others download again when needed.
+
+### Fixed
+
+- Send attached emails so that other mail apps can open them. An attached .eml went out as unlabelled base64, and receivers got that text instead of the email. Reported by @pirate-boop in #92.
+- Reopen a draft or a scheduled email with its attached email, not the files inside that email.
+- Send attachments whose names hold accents or quotes with their names intact, and keep the line breaks of received text attachments not encoded in base64.
+- Turn notifications on when Firebase cannot be reached, as when offline. The switch failed, and Nmail now subscribes the device once the network is back or the app reopens.
+- Give the delivery details window the same background as the other windows.
+
 ## [0.21.1]
 
 ### Fixed
