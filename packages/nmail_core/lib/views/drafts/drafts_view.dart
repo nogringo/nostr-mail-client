@@ -13,6 +13,7 @@ import '../shared/layout_constants.dart';
 import 'widgets/drafts_list.dart';
 import 'widgets/drafts_selection_actions_bar.dart';
 import '../shared/drawer_menu_button.dart';
+import '../../widgets/clears_selection_on_back.dart';
 
 class DraftsView extends StatelessWidget {
   const DraftsView({super.key});
@@ -26,6 +27,15 @@ class DraftsView extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    return ClearsSelectionOnBack(
+      listenable: controller,
+      hasSelection: () => controller.hasSelection,
+      clearSelection: controller.clearSelection,
+      child: _buildLayout(context),
+    );
+  }
+
+  Widget _buildLayout(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 

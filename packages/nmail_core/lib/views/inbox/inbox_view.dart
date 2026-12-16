@@ -29,6 +29,7 @@ import 'widgets/selection_actions_bar.dart';
 import 'widgets/spam_banner.dart';
 import 'widgets/trash_banner.dart';
 import '../shared/drawer_menu_button.dart';
+import '../../widgets/clears_selection_on_back.dart';
 
 class InboxView extends StatelessWidget {
   /// Mailbox this route represents (driven by the URL: `/inbox`, `/sent`,
@@ -106,6 +107,15 @@ class InboxView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ClearsSelectionOnBack(
+      listenable: controller,
+      hasSelection: () => controller.hasSelection,
+      clearSelection: controller.clearSelection,
+      child: _buildLayout(context),
+    );
+  }
+
+  Widget _buildLayout(BuildContext context) {
     final l = AppLocalizations.of(context);
     final isWide = ResponsiveHelper.isNotMobile(context);
     final colorScheme = Theme.of(context).colorScheme;

@@ -13,6 +13,7 @@ import '../shared/layout_constants.dart';
 import 'widgets/scheduled_list.dart';
 import 'widgets/scheduled_selection_actions_bar.dart';
 import '../shared/drawer_menu_button.dart';
+import '../../widgets/clears_selection_on_back.dart';
 
 class ScheduledView extends StatelessWidget {
   const ScheduledView({super.key});
@@ -26,6 +27,15 @@ class ScheduledView extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    return ClearsSelectionOnBack(
+      listenable: controller,
+      hasSelection: () => controller.hasSelection,
+      clearSelection: controller.clearSelection,
+      child: _buildLayout(context),
+    );
+  }
+
+  Widget _buildLayout(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
 
