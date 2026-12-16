@@ -1106,10 +1106,10 @@ packages:
     dependency: transitive
     description:
       name: nostr_mail
-      sha256: "94ad0beaaffbade74d3240c1b4d5407ae7772b5e3501436f272fe68b32948d29"
+      sha256: "2082a361336ce3a19ec4b09514dc21f7dc83f373e629da10eb08752e1d62ec03"
       url: "https://pub.dev"
     source: hosted
-    version: "10.0.0"
+    version: "10.0.1"
   objective_c:
     dependency: transitive
     description:
