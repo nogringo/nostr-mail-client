@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 import '../email_controller.dart';
 import 'email_actions.dart';
 
@@ -93,16 +94,18 @@ class _MoreButton extends StatelessWidget {
         ),
       ),
       builder: (context, menuController, child) {
-        return IconButton(
-          icon: const Icon(Icons.more_vert),
-          tooltip: l.emailMoreActions,
-          onPressed: () {
-            if (menuController.isOpen) {
-              menuController.close();
-            } else {
-              menuController.open();
-            }
-          },
+        return ClosesMenuOnBack(
+          child: IconButton(
+            icon: const Icon(Icons.more_vert),
+            tooltip: l.emailMoreActions,
+            onPressed: () {
+              if (menuController.isOpen) {
+                menuController.close();
+              } else {
+                menuController.open();
+              }
+            },
+          ),
         );
       },
       menuChildren: actions.map((action) {

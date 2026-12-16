@@ -5,6 +5,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/account_signer_kind.dart';
 import 'package:nmail_core/models/signer_request_action.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 import 'layout_constants.dart';
 
@@ -66,14 +67,16 @@ class SignerRequestsButton extends StatelessWidget {
                 onCancel: () => controller.cancel(action),
               ),
           ],
-          builder: (context, menuController, _) => IconButton(
-            onPressed: () => _toggle(context, menuController),
-            tooltip: l.signerRequestsWaiting(controller.count),
-            icon: Badge.count(
-              count: controller.count,
-              backgroundColor: colorScheme.primary,
-              textColor: colorScheme.onPrimary,
-              child: const Icon(Icons.pending_actions_outlined),
+          builder: (context, menuController, _) => ClosesMenuOnBack(
+            child: IconButton(
+              onPressed: () => _toggle(context, menuController),
+              tooltip: l.signerRequestsWaiting(controller.count),
+              icon: Badge.count(
+                count: controller.count,
+                backgroundColor: colorScheme.primary,
+                textColor: colorScheme.onPrimary,
+                child: const Icon(Icons.pending_actions_outlined),
+              ),
             ),
           ),
         );

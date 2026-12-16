@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:nmail_core/app/routes/app_routes.dart';
 import 'package:nmail_core/controllers/auth_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 import 'account_menu_header.dart';
 import 'account_switcher_section.dart';
 import 'confirm_logout.dart';
@@ -66,7 +67,8 @@ class AccountMenu extends StatelessWidget {
           ),
         ),
       ],
-      builder: builder,
+      builder: (context, controller, child) =>
+          ClosesMenuOnBack(child: builder(context, controller, child)),
     );
   }
 }

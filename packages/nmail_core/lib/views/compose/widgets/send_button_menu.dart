@@ -5,6 +5,7 @@ import 'package:nmail_core/models/send_mode.dart';
 import 'package:nmail_core/utils/schedule_picker.dart';
 import 'package:nmail_core/views/compose/widgets/send_mode_menu_item.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 
 /// Material 3 split button: Send, then a menu to schedule or to send in
 /// another mode.
@@ -60,64 +61,66 @@ class SendButtonMenu extends StatelessWidget {
           if (mode != controller.sendMode)
             SendModeMenuItem(controller: controller, mode: mode),
       ],
-      builder: (context, menu, _) => Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 2,
-        children: [
-          FilledButton(
-            style: FilledButton.styleFrom(
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.horizontal(
-                  left: _outerRadius,
-                  right: _innerRadius,
-                ),
-              ),
-            ),
-            onPressed: isSending ? null : () => controller.firstSend(),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Visibility(
-                  visible: !isSending,
-                  maintainSize: true,
-                  maintainAnimation: true,
-                  maintainState: true,
-                  child: Text(
-                    controller.scheduledAt != null
-                        ? l.composeScheduleSend
-                        : l.composeSend,
+      builder: (context, menu, _) => ClosesMenuOnBack(
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 2,
+          children: [
+            FilledButton(
+              style: FilledButton.styleFrom(
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.horizontal(
+                    left: _outerRadius,
+                    right: _innerRadius,
                   ),
                 ),
-                Visibility(
-                  visible: isSending,
-                  child: const SizedBox.square(
-                    dimension: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              onPressed: isSending ? null : () => controller.firstSend(),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Visibility(
+                    visible: !isSending,
+                    maintainSize: true,
+                    maintainAnimation: true,
+                    maintainState: true,
+                    child: Text(
+                      controller.scheduledAt != null
+                          ? l.composeScheduleSend
+                          : l.composeSend,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          IconButton.filled(
-            style: IconButton.styleFrom(
-              // M3 icon buttons ignore the theme density, unlike FilledButton.
-              visualDensity: Theme.of(context).visualDensity,
-              // Otherwise an app bar paints it in its actions' icon color.
-              foregroundColor: colorScheme.onPrimary,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.horizontal(
-                  left: _innerRadius,
-                  right: _outerRadius,
-                ),
+                  Visibility(
+                    visible: isSending,
+                    child: const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                ],
               ),
             ),
-            onPressed: isSending
-                ? null
-                : () => menu.isOpen ? menu.close() : menu.open(),
-            icon: const Icon(Icons.arrow_drop_down),
-            tooltip: l.composeMoreSendOptions,
-          ),
-        ],
+            IconButton.filled(
+              style: IconButton.styleFrom(
+                // M3 icon buttons ignore the theme density, unlike FilledButton.
+                visualDensity: Theme.of(context).visualDensity,
+                // Otherwise an app bar paints it in its actions' icon color.
+                foregroundColor: colorScheme.onPrimary,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.horizontal(
+                    left: _innerRadius,
+                    right: _outerRadius,
+                  ),
+                ),
+              ),
+              onPressed: isSending
+                  ? null
+                  : () => menu.isOpen ? menu.close() : menu.open(),
+              icon: const Icon(Icons.arrow_drop_down),
+              tooltip: l.composeMoreSendOptions,
+            ),
+          ],
+        ),
       ),
     );
   }

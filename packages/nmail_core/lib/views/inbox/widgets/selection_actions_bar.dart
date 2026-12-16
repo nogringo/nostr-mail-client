@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 import 'package:nostr_mail/nostr_mail.dart';
 
 import '../../../controllers/inbox_controller.dart';
@@ -253,16 +254,18 @@ class SelectionActionsBar extends StatelessWidget {
         ),
       ),
       builder: (context, menuController, child) {
-        return IconButton(
-          icon: const Icon(Icons.more_vert),
-          tooltip: l.inboxMoreActions,
-          onPressed: () {
-            if (menuController.isOpen) {
-              menuController.close();
-            } else {
-              menuController.open();
-            }
-          },
+        return ClosesMenuOnBack(
+          child: IconButton(
+            icon: const Icon(Icons.more_vert),
+            tooltip: l.inboxMoreActions,
+            onPressed: () {
+              if (menuController.isOpen) {
+                menuController.close();
+              } else {
+                menuController.open();
+              }
+            },
+          ),
         );
       },
       menuChildren: actions

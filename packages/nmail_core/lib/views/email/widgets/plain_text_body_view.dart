@@ -4,6 +4,7 @@ import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/utils/confirm_open_link.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/utils/text_links.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 import 'package:nmail_core/widgets/controller_builder.dart';
 
 import 'person_anchor.dart';
@@ -54,22 +55,24 @@ class PlainTextBodyView extends StatelessWidget {
               actions: actionsFor(person),
             ),
         ],
-        child: SelectionArea(
-          child: Text.rich(
-            TextSpan(
-              children: [
-                for (final (i, segment) in controller.segments.indexed)
-                  segment.kind == TextSegmentKind.text
-                      ? TextSpan(text: segment.text)
-                      : TextSpan(
-                          text: segment.text,
-                          style: linkStyle,
-                          mouseCursor: SystemMouseCursors.click,
-                          recognizer: controller.recognizers[i],
-                        ),
-              ],
+        child: ClosesMenuOnBack(
+          child: SelectionArea(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  for (final (i, segment) in controller.segments.indexed)
+                    segment.kind == TextSegmentKind.text
+                        ? TextSpan(text: segment.text)
+                        : TextSpan(
+                            text: segment.text,
+                            style: linkStyle,
+                            mouseCursor: SystemMouseCursors.click,
+                            recognizer: controller.recognizers[i],
+                          ),
+                ],
+              ),
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
-            style: Theme.of(context).textTheme.bodyLarge,
           ),
         ),
       ),

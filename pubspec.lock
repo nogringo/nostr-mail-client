@@ -122,12 +122,11 @@ packages:
     source: hosted
     version: "2.1.2"
   broadcast_queue_shim_for_ndk:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: broadcast_queue_shim_for_ndk
-      sha256: "16c3618e5ac5dc121965c73dd9b941f4bed924a7fc0f6cd2fafb8dc54c7ffb4c"
-      url: "https://pub.dev"
-    source: hosted
+      path: "/Users/gringo/Documents/GitHub/nogringo/broadcast-queue-shim-for-ndk"
+      relative: false
+    source: path
     version: "0.9.0"
   bs58check:
     dependency: transitive
@@ -370,12 +369,11 @@ packages:
     source: hosted
     version: "1.7.1"
   enough_mail_plus:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: enough_mail_plus
-      sha256: d8bb948186755cc4d98153d45d901f65b41d86547bd1d7501fd8e5066ac0759c
-      url: "https://pub.dev"
-    source: hosted
+      path: "/Users/gringo/Documents/GitHub/nogringo/enough_mail"
+      relative: false
+    source: path
     version: "2.3.2"
   equatable:
     dependency: transitive
@@ -1103,12 +1101,11 @@ packages:
     source: hosted
     version: "0.8.0"
   nostr_mail:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: nostr_mail
-      sha256: "2082a361336ce3a19ec4b09514dc21f7dc83f373e629da10eb08752e1d62ec03"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../nostr-mail-dart"
+      relative: true
+    source: path
     version: "10.0.1"
   objective_c:
     dependency: transitive
@@ -1644,12 +1641,11 @@ packages:
     source: hosted
     version: "1.4.1"
   sync_engine_shim_for_ndk:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: sync_engine_shim_for_ndk
-      sha256: cbf7b9ccdf5dd90f9e57eee4df78a2e62ec170917e14ba3dea7a8ce5c0ee3e4a
-      url: "https://pub.dev"
-    source: hosted
+      path: "/Users/gringo/Documents/GitHub/nogringo/sync-engine-shim-for-ndk"
+      relative: false
+    source: path
     version: "0.10.0"
   synchronized:
     dependency: transitive

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nmail_core/models/email_person.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 
 import 'person_card_actions.dart';
 import 'person_card_menu.dart';
@@ -68,9 +69,11 @@ class PersonAnchor extends StatelessWidget {
           actionsListenable: actionsListenable,
         ),
       ],
-      builder: (context, controller, _) => builder(
-        context,
-        () => controller.isOpen ? controller.close() : controller.open(),
+      builder: (context, controller, _) => ClosesMenuOnBack(
+        child: builder(
+          context,
+          () => controller.isOpen ? controller.close() : controller.open(),
+        ),
       ),
     );
   }

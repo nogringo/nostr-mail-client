@@ -27,6 +27,7 @@ import 'package:nmail_core/views/inbox/widgets/delete_permanently_dialog.dart';
 import 'package:nmail_core/views/inbox/widgets/delivery_status_line.dart';
 import 'package:nmail_core/views/inbox/widgets/email_move_to_submenu.dart';
 import 'package:nmail_core/views/inbox/widgets/email_tags_submenu.dart';
+import '../../../widgets/closes_menu_on_back.dart';
 import '../../../widgets/controller_builder.dart';
 import '../../../widgets/selectable_avatar.dart';
 import '../../../widgets/tag_chips.dart';
@@ -373,12 +374,14 @@ class EmailTile extends StatelessWidget {
                       ),
                 ],
               ],
-              builder: (context, menuController, child) => GestureDetector(
-                onSecondaryTapUp: (details) =>
-                    menuController.open(position: details.localPosition),
-                onLongPressStart: (details) =>
-                    menuController.open(position: details.localPosition),
-                child: child,
+              builder: (context, menuController, child) => ClosesMenuOnBack(
+                child: GestureDetector(
+                  onSecondaryTapUp: (details) =>
+                      menuController.open(position: details.localPosition),
+                  onLongPressStart: (details) =>
+                      menuController.open(position: details.localPosition),
+                  child: child,
+                ),
               ),
               child: isWide
                   ? _buildCompactTile(context, colorScheme, delivery)

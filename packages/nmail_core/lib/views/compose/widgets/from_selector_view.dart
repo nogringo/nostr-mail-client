@@ -5,6 +5,7 @@ import 'package:nmail_core/controllers/compose_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
+import 'package:nmail_core/widgets/closes_menu_on_back.dart';
 
 import 'from_address_text.dart';
 import 'from_avatar_view.dart';
@@ -62,61 +63,63 @@ class FromSelectorView extends StatelessWidget {
                 child: Text(l.composeCreateNewIdentity),
               ),
             ],
-            builder: (context, menuController, _) => Semantics(
-              button: true,
-              child: InkWell(
-                onTap: () {
-                  if (ResponsiveHelper.isMobile(context)) {
-                    FromSelectorSheet.show(context, controller);
-                  } else if (menuController.isOpen) {
-                    menuController.close();
-                  } else {
-                    menuController.open();
-                  }
-                },
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 12, 16, 12),
-                  child: selected == null
-                      ? Text(
-                          l.stateLoadingEllipsis,
-                          style: TextStyle(color: colorScheme.outline),
-                        )
-                      : Row(
-                          children: [
-                            FromAvatarView(option: selected),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  if (hasName) ...[
-                                    Text(
-                                      selected.displayName!,
-                                      style: const TextStyle(fontSize: 16),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    FromAddressText(
-                                      address: selected.address,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: colorScheme.onSurfaceVariant,
+            builder: (context, menuController, _) => ClosesMenuOnBack(
+              child: Semantics(
+                button: true,
+                child: InkWell(
+                  onTap: () {
+                    if (ResponsiveHelper.isMobile(context)) {
+                      FromSelectorSheet.show(context, controller);
+                    } else if (menuController.isOpen) {
+                      menuController.close();
+                    } else {
+                      menuController.open();
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(8, 12, 16, 12),
+                    child: selected == null
+                        ? Text(
+                            l.stateLoadingEllipsis,
+                            style: TextStyle(color: colorScheme.outline),
+                          )
+                        : Row(
+                            children: [
+                              FromAvatarView(option: selected),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (hasName) ...[
+                                      Text(
+                                        selected.displayName!,
+                                        style: const TextStyle(fontSize: 16),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
-                                    ),
-                                  ] else
-                                    FromAddressText(
-                                      address: selected.address,
-                                      style: const TextStyle(fontSize: 16),
-                                    ),
-                                ],
+                                      FromAddressText(
+                                        address: selected.address,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: colorScheme.onSurfaceVariant,
+                                        ),
+                                      ),
+                                    ] else
+                                      FromAddressText(
+                                        address: selected.address,
+                                        style: const TextStyle(fontSize: 16),
+                                      ),
+                                  ],
+                                ),
                               ),
-                            ),
-                            Icon(
-                              Icons.arrow_drop_down,
-                              color: colorScheme.primary,
-                            ),
-                          ],
-                        ),
+                              Icon(
+                                Icons.arrow_drop_down,
+                                color: colorScheme.primary,
+                              ),
+                            ],
+                          ),
+                  ),
                 ),
               ),
             ),
