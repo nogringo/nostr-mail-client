@@ -9,6 +9,7 @@ import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/mailbox.dart';
 import 'package:nmail_core/services/app_update_service.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
+import '../../../widgets/closes_drawer_on_back.dart';
 import '../../../widgets/nostr_avatar.dart';
 import '../../mailboxes/widgets/show_mail_entry_form.dart';
 import '../../shared/confirm_logout.dart';
@@ -42,6 +43,10 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ClosesDrawerOnBack(child: _buildDrawer(context));
+  }
+
+  Widget _buildDrawer(BuildContext context) {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final loc = GoRouterState.of(context).matchedLocation;
