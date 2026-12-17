@@ -429,6 +429,30 @@ class AppLocalizationsFi extends AppLocalizations {
   String get communityThemesSensitive => 'Arkaluonteista sisältöä';
 
   @override
+  String get communityThemesUnfollowedImage =>
+      'Kuva henkilöltä, jota et seuraa';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'Kuvat henkilöiltä, joita et seuraa, on piilotettu.';
+
+  @override
+  String get communityThemesShowAll => 'Näytä kaikki';
+
+  @override
+  String get communityThemesShowImage => 'Näytä kuva';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'Kuvat henkilöiltä, joita et seuraa, näytetään.';
+
+  @override
+  String get communityThemesHideAll => 'Piilota kaikki';
+
+  @override
+  String get communityThemesHideImage => 'Piilota kuva';
+
+  @override
   String get communityThemesShow => 'Näytä';
 
   @override

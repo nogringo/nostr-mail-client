@@ -431,6 +431,29 @@ class AppLocalizationsPt extends AppLocalizations {
   String get communityThemesSensitive => 'Conteúdo sensível';
 
   @override
+  String get communityThemesUnfollowedImage => 'Imagem de alguém que não segue';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'As imagens de pessoas que não segue estão ocultas.';
+
+  @override
+  String get communityThemesShowAll => 'Mostrar tudo';
+
+  @override
+  String get communityThemesShowImage => 'Mostrar imagem';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'As imagens de pessoas que não segue estão visíveis.';
+
+  @override
+  String get communityThemesHideAll => 'Ocultar tudo';
+
+  @override
+  String get communityThemesHideImage => 'Ocultar imagem';
+
+  @override
   String get communityThemesShow => 'Mostrar';
 
   @override
@@ -3426,6 +3449,30 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get communityThemesSensitive => 'Conteúdo sensível';
+
+  @override
+  String get communityThemesUnfollowedImage =>
+      'Imagem de alguém que você não segue';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'As imagens de pessoas que você não segue estão ocultas.';
+
+  @override
+  String get communityThemesShowAll => 'Mostrar tudo';
+
+  @override
+  String get communityThemesShowImage => 'Mostrar imagem';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'As imagens de pessoas que você não segue estão visíveis.';
+
+  @override
+  String get communityThemesHideAll => 'Ocultar tudo';
+
+  @override
+  String get communityThemesHideImage => 'Ocultar imagem';
 
   @override
   String get communityThemesShow => 'Mostrar';

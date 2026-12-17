@@ -9,6 +9,9 @@ class CommunityThemePreview extends StatelessWidget {
     this.background,
   });
 
+  /// Where the miniature window sits over the background.
+  static const windowInset = EdgeInsets.fromLTRB(14, 10, 10, 10);
+
   final ColorScheme colorScheme;
   final Widget? background;
 
@@ -20,7 +23,7 @@ class CommunityThemePreview extends StatelessWidget {
         ColoredBox(color: colorScheme.primaryContainer),
         ?background,
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+          padding: windowInset,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(6),
             child: Row(

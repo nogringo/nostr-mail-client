@@ -856,7 +856,49 @@ abstract class AppLocalizations {
   /// **'Sensitive content'**
   String get communityThemesSensitive;
 
-  /// Button that shows a community theme hidden by a content warning
+  /// Shown over a community theme whose background image is hidden because the user does not follow its author
+  ///
+  /// In en, this message translates to:
+  /// **'Image from someone you don\'t follow'**
+  String get communityThemesUnfollowedImage;
+
+  /// Line above the community themes grid while it hides the background image of a theme because the user does not follow its author
+  ///
+  /// In en, this message translates to:
+  /// **'Images from people you don\'t follow are hidden.'**
+  String get communityThemesUnfollowedNotice;
+
+  /// Button next to the line explaining hidden community theme images, which shows every image hidden because the user does not follow its author
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get communityThemesShowAll;
+
+  /// Tooltip of the eye button on a community theme card whose background image is hidden because the user does not follow its author
+  ///
+  /// In en, this message translates to:
+  /// **'Show image'**
+  String get communityThemesShowImage;
+
+  /// Line above the community themes grid once every background image hidden because the user does not follow its author is shown
+  ///
+  /// In en, this message translates to:
+  /// **'Images from people you don\'t follow are shown.'**
+  String get communityThemesUnfollowedShownNotice;
+
+  /// Button next to the line about shown community theme images, which hides again every image from an author the user does not follow
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all'**
+  String get communityThemesHideAll;
+
+  /// Tooltip of the eye button on a community theme whose background image was shown past its warning, which hides it again
+  ///
+  /// In en, this message translates to:
+  /// **'Hide image'**
+  String get communityThemesHideImage;
+
+  /// Button that shows the background image of a community theme hidden by a content warning, or because the user does not follow its author
   ///
   /// In en, this message translates to:
   /// **'Show'**

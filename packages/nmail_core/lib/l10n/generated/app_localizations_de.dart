@@ -431,6 +431,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get communityThemesSensitive => 'Sensibler Inhalt';
 
   @override
+  String get communityThemesUnfollowedImage =>
+      'Bild von jemandem, dem du nicht folgst';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'Bilder von Personen, denen du nicht folgst, sind ausgeblendet.';
+
+  @override
+  String get communityThemesShowAll => 'Alle anzeigen';
+
+  @override
+  String get communityThemesShowImage => 'Bild anzeigen';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'Bilder von Personen, denen du nicht folgst, werden angezeigt.';
+
+  @override
+  String get communityThemesHideAll => 'Alle ausblenden';
+
+  @override
+  String get communityThemesHideImage => 'Bild ausblenden';
+
+  @override
   String get communityThemesShow => 'Anzeigen';
 
   @override

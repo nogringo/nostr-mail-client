@@ -8,6 +8,7 @@ import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/models/community_theme.dart';
 import 'package:nmail_core/services/metadata_service.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
+import 'community_theme_image_toggle.dart';
 import 'community_theme_preview.dart';
 import 'community_theme_warning.dart';
 
@@ -68,10 +69,23 @@ class CommunityThemeCard extends StatelessWidget {
                                 ),
                         ),
                       ),
-                      if (isHidden)
+                      if (isHidden && theme.contentWarning != null)
                         CommunityThemeWarning(
-                          reason: theme.contentWarning!,
+                          theme: theme,
                           onShow: () => controller.reveal(theme),
+                        )
+                      // The notice above the grid says why an image hides
+                      // without a content warning.
+                      else if (isHidden || controller.isRevealed(theme))
+                        Positioned(
+                          right: CommunityThemePreview.windowInset.right + 6,
+                          bottom: CommunityThemePreview.windowInset.bottom + 6,
+                          child: CommunityThemeImageToggle(
+                            isHidden: isHidden,
+                            onPressed: isHidden
+                                ? () => controller.reveal(theme)
+                                : () => controller.hide(theme),
+                          ),
                         ),
                       if (isSelected)
                         DecoratedBox(

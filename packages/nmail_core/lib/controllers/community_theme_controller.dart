@@ -29,6 +29,7 @@ class CommunityThemeController extends ChangeNotifier {
       (theme) => theme.address == address,
     );
     if (theme == null) load();
+    if (_browser == null) _readFollows();
   }
 
   final String pubkey;
@@ -46,6 +47,10 @@ class CommunityThemeController extends ChangeNotifier {
   String? copied;
 
   bool _revealed = false;
+
+  /// Read when the theme opens from a link, not from the themes page.
+  var _follows = <String>{};
+
   bool _isDisposed = false;
 
   SettingsController get _settings => GetIt.I<SettingsController>();
@@ -62,9 +67,17 @@ class CommunityThemeController extends ChangeNotifier {
 
   bool get isHidden {
     final theme = this.theme;
-    if (theme == null || _revealed) return false;
+    if (theme == null) return false;
     return _browser?.isHidden(theme) ??
-        CommunityThemesController.startsHidden(theme);
+        (!_revealed && CommunityThemesController.startsHidden(theme, _follows));
+  }
+
+  /// Shown past its warning, so it can hide again.
+  bool get isRevealed {
+    final theme = this.theme;
+    if (theme == null) return false;
+    return _browser?.isRevealed(theme) ??
+        (_revealed && CommunityThemesController.startsHidden(theme, _follows));
   }
 
   @override
@@ -77,6 +90,19 @@ class CommunityThemeController extends ChangeNotifier {
   void reveal() {
     _revealed = true;
     if (theme case final theme?) _browser?.reveal(theme);
+    notifyListeners();
+  }
+
+  void hide() {
+    _revealed = false;
+    if (theme case final theme?) _browser?.hide(theme);
+    notifyListeners();
+  }
+
+  Future<void> _readFollows() async {
+    final follows = await CommunityThemesController.readFollows();
+    if (_isDisposed) return;
+    _follows = follows;
     notifyListeners();
   }
 

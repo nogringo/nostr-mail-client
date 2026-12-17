@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/models/community_theme.dart';
 
-/// The NIP-36 content warning of a theme whose background image is hidden.
+/// Shown over a theme whose background image is hidden, by its NIP-36 content
+/// warning or because the user does not follow its author.
 class CommunityThemeWarning extends StatelessWidget {
   const CommunityThemeWarning({
     super.key,
-    required this.reason,
+    required this.theme,
     required this.onShow,
   });
 
-  /// Empty when the author gave none.
-  final String reason;
+  final CommunityTheme theme;
   final VoidCallback onShow;
 
   @override
@@ -19,6 +20,11 @@ class CommunityThemeWarning extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final label = switch (theme.contentWarning) {
+      null => l.communityThemesUnfollowedImage,
+      '' => l.communityThemesSensitive,
+      final reason => reason,
+    };
 
     return Center(
       child: Card(
@@ -28,7 +34,7 @@ class CommunityThemeWarning extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                reason.isEmpty ? l.communityThemesSensitive : reason,
+                label,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,

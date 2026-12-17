@@ -409,6 +409,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityThemesSensitive => '敏感内容';
 
   @override
+  String get communityThemesUnfollowedImage => '来自你未关注的人的图片';
+
+  @override
+  String get communityThemesUnfollowedNotice => '你未关注的人的图片已隐藏。';
+
+  @override
+  String get communityThemesShowAll => '全部显示';
+
+  @override
+  String get communityThemesShowImage => '显示图片';
+
+  @override
+  String get communityThemesUnfollowedShownNotice => '正在显示你未关注的人的图片。';
+
+  @override
+  String get communityThemesHideAll => '全部隐藏';
+
+  @override
+  String get communityThemesHideImage => '隐藏图片';
+
+  @override
   String get communityThemesShow => '显示';
 
   @override

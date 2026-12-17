@@ -428,6 +428,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get communityThemesSensitive => 'Деликатный контент';
 
   @override
+  String get communityThemesUnfollowedImage =>
+      'Изображение автора вне ваших подписок';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'Изображения авторов, на которых вы не подписаны, скрыты.';
+
+  @override
+  String get communityThemesShowAll => 'Показать все';
+
+  @override
+  String get communityThemesShowImage => 'Показать изображение';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'Изображения авторов, на которых вы не подписаны, показаны.';
+
+  @override
+  String get communityThemesHideAll => 'Скрыть все';
+
+  @override
+  String get communityThemesHideImage => 'Скрыть изображение';
+
+  @override
   String get communityThemesShow => 'Показать';
 
   @override

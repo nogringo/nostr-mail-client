@@ -427,6 +427,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityThemesSensitive => 'Sensitive content';
 
   @override
+  String get communityThemesUnfollowedImage =>
+      'Image from someone you don\'t follow';
+
+  @override
+  String get communityThemesUnfollowedNotice =>
+      'Images from people you don\'t follow are hidden.';
+
+  @override
+  String get communityThemesShowAll => 'Show all';
+
+  @override
+  String get communityThemesShowImage => 'Show image';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'Images from people you don\'t follow are shown.';
+
+  @override
+  String get communityThemesHideAll => 'Hide all';
+
+  @override
+  String get communityThemesHideImage => 'Hide image';
+
+  @override
   String get communityThemesShow => 'Show';
 
   @override

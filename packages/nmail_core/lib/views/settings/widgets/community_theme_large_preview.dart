@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/controllers/community_theme_controller.dart';
 import 'package:nmail_core/models/community_theme.dart';
+import 'community_theme_image_toggle.dart';
 import 'community_theme_preview.dart';
 import 'community_theme_warning.dart';
 
@@ -23,41 +24,51 @@ class CommunityThemeLargePreview extends StatelessWidget {
       aspectRatio: _cardSize.aspectRatio,
       child: ListenableBuilder(
         listenable: controller,
-        builder: (context, _) {
-          final isHidden = controller.isHidden;
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: FittedBox(
-                  child: SizedBox.fromSize(
-                    size: _cardSize,
-                    child: CommunityThemePreview(
-                      colorScheme: theme.colorScheme,
-                      background: imageUrl == null || isHidden
-                          ? null
-                          : Image(
-                              image: ResizeImage(
-                                NetworkImage(imageUrl),
-                                width: 1600,
+        builder: (context, _) => LayoutBuilder(
+          builder: (context, constraints) {
+            final isHidden = controller.isHidden;
+            final scale = constraints.maxWidth / _cardSize.width;
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: FittedBox(
+                    child: SizedBox.fromSize(
+                      size: _cardSize,
+                      child: CommunityThemePreview(
+                        colorScheme: theme.colorScheme,
+                        background: imageUrl == null || isHidden
+                            ? null
+                            : Image(
+                                image: ResizeImage(
+                                  NetworkImage(imageUrl),
+                                  width: 1600,
+                                ),
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, _) =>
+                                    const SizedBox.shrink(),
                               ),
-                              fit: BoxFit.cover,
-                              errorBuilder: (_, _, _) =>
-                                  const SizedBox.shrink(),
-                            ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              if (isHidden)
-                CommunityThemeWarning(
-                  reason: theme.contentWarning!,
-                  onShow: controller.reveal,
-                ),
-            ],
-          );
-        },
+                if (isHidden)
+                  CommunityThemeWarning(theme: theme, onShow: controller.reveal)
+                else if (controller.isRevealed)
+                  Positioned(
+                    right: CommunityThemePreview.windowInset.right * scale + 6,
+                    bottom:
+                        CommunityThemePreview.windowInset.bottom * scale + 6,
+                    child: CommunityThemeImageToggle(
+                      isHidden: false,
+                      onPressed: controller.hide,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

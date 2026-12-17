@@ -48,24 +48,70 @@ class CommunityThemesController extends ChangeNotifier {
   /// Authors the user muted (NIP-51 kind 10000), in this client or another.
   var _muted = <String>{};
 
-  /// Addresses of the themes shown past their content warning.
+  /// Authors the user follows (NIP-02), whose images show without a tap.
+  var _follows = <String>{};
+
+  /// Addresses of the themes shown past their warning.
   final _revealed = <String>{};
 
   bool _isDisposed = false;
 
   bool isHidden(CommunityTheme theme) =>
-      !_revealed.contains(theme.address) && startsHidden(theme);
+      !_revealed.contains(theme.address) && startsHidden(theme, _follows);
 
-  /// Behind its content warning, unless it is the user's own or applied.
-  static bool startsHidden(CommunityTheme theme) =>
-      theme.contentWarning != null &&
+  /// Shown past its warning, so it can hide again.
+  bool isRevealed(CommunityTheme theme) =>
+      _revealed.contains(theme.address) && startsHidden(theme, _follows);
+
+  /// An image by someone the user does not follow, shown or not.
+  bool hasUnfollowedImage(CommunityTheme theme) =>
+      theme.contentWarning == null && startsHidden(theme, _follows);
+
+  /// Behind a warning when it has a content warning, or an image by someone
+  /// the user does not follow, unless it is the user's own or applied.
+  static bool startsHidden(CommunityTheme theme, Set<String> follows) =>
+      (theme.contentWarning != null ||
+          (theme.backgroundImageUrl != null &&
+              !follows.contains(theme.pubkey))) &&
       theme.pubkey != GetIt.I<Ndk>().accounts.getPublicKey() &&
       theme.address != GetIt.I<SettingsController>().communityTheme.value;
+
+  /// Reads the cache only, so cached themes do not wait on relays.
+  static Future<Set<String>> readFollows() async {
+    final ndk = GetIt.I<Ndk>();
+    final pubkey = ndk.accounts.getPublicKey();
+    if (pubkey == null) return {};
+    try {
+      final list = await ndk.config.cache.loadContactList(pubkey);
+      return {...?list?.contacts};
+    } catch (_) {
+      return {};
+    }
+  }
 
   void reveal(CommunityTheme theme) {
     _revealed.add(theme.address);
     notifyListeners();
   }
+
+  void hide(CommunityTheme theme) {
+    _revealed.remove(theme.address);
+    notifyListeners();
+  }
+
+  /// A theme loaded afterwards still starts hidden.
+  void showUnfollowedImages() {
+    _revealed.addAll(_unfollowedImageAddresses);
+    notifyListeners();
+  }
+
+  void hideUnfollowedImages() {
+    _revealed.removeAll(_unfollowedImageAddresses);
+    notifyListeners();
+  }
+
+  Iterable<String> get _unfollowedImageAddresses =>
+      themes.where(hasUnfollowedImage).map((theme) => theme.address);
 
   /// [filterByImage] is false where backgrounds are never shown.
   List<CommunityTheme> visibleThemes({required bool filterByImage}) {
@@ -102,13 +148,14 @@ class CommunityThemesController extends ChangeNotifier {
     final ndk = GetIt.I<Ndk>();
     try {
       await _readMuted(ndk);
+      _follows = await readFollows();
       final cached = await ndk.config.cache
           .loadEvents(kinds: [CommunityTheme.kind])
           .catchError((_) => <Nip01Event>[]);
       if (_isDisposed) return;
       if (cached.isNotEmpty) _show(cached);
 
-      final mutedRefresh = _refreshMuted(ndk);
+      final listsRefresh = _refreshLists(ndk);
       final fetched = await ndk.requests
           .query(
             name: 'community-themes',
@@ -120,7 +167,7 @@ class CommunityThemesController extends ChangeNotifier {
             cacheRead: false,
           )
           .future;
-      await mutedRefresh;
+      await listsRefresh;
       if (_isDisposed) return;
       _show([...cached, ...fetched]);
     } catch (_) {
@@ -168,20 +215,21 @@ class CommunityThemesController extends ChangeNotifier {
     }
   }
 
-  Future<void> _refreshMuted(Ndk ndk) async {
+  /// Refreshes the mute and follow lists.
+  Future<void> _refreshLists(Ndk ndk) async {
     final pubkey = ndk.accounts.getPublicKey();
     if (pubkey == null) return;
     final outbox = await GetIt.I<NostrMailService>().getOutboxRelays();
     if (outbox.isNotEmpty) {
       try {
-        // The query writes the list to the cache [_readMuted] reads.
+        // The query writes the lists to the cache [_readMuted] and
+        // [readFollows] read. Relays keep one event per replaceable kind.
         await ndk.requests
             .query(
-              name: 'mute-list',
+              name: 'mute-and-follow-lists',
               filter: Filter(
-                kinds: [Nip51List.kMute],
+                kinds: [Nip51List.kMute, ContactList.kKind],
                 authors: [pubkey],
-                limit: 1,
               ),
               explicitRelays: outbox,
               timeout: const Duration(seconds: 5),
@@ -189,10 +237,11 @@ class CommunityThemesController extends ChangeNotifier {
             )
             .future;
       } catch (_) {
-        // The cached list stays in use.
+        // The cached lists stay in use.
       }
     }
     await _readMuted(ndk);
+    _follows = await readFollows();
   }
 
   void _show(List<Nip01Event> events) {

@@ -8,6 +8,7 @@ import 'community_theme_filter.dart';
 import 'community_theme_grid.dart';
 import 'community_theme_image_filter.dart';
 import 'community_theme_search_bar.dart';
+import 'community_themes_unfollowed_notice.dart';
 
 class CommunityThemesList extends StatelessWidget {
   const CommunityThemesList({super.key});
@@ -50,6 +51,9 @@ class CommunityThemesList extends StatelessWidget {
                         ],
                       ),
                     ),
+                  ),
+                  const SliverToBoxAdapter(
+                    child: CommunityThemesUnfollowedNotice(),
                   ),
                   const CommunityThemeGrid(),
                 ],

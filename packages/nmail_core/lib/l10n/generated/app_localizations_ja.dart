@@ -413,6 +413,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get communityThemesSensitive => 'センシティブな内容';
 
   @override
+  String get communityThemesUnfollowedImage => 'フォローしていないユーザーの画像';
+
+  @override
+  String get communityThemesUnfollowedNotice => 'フォローしていないユーザーの画像は非表示になっています。';
+
+  @override
+  String get communityThemesShowAll => 'すべて表示';
+
+  @override
+  String get communityThemesShowImage => '画像を表示';
+
+  @override
+  String get communityThemesUnfollowedShownNotice =>
+      'フォローしていないユーザーの画像を表示しています。';
+
+  @override
+  String get communityThemesHideAll => 'すべて非表示';
+
+  @override
+  String get communityThemesHideImage => '画像を非表示';
+
+  @override
   String get communityThemesShow => '表示';
 
   @override
