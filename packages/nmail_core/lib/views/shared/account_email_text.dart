@@ -15,7 +15,7 @@ class AccountEmailText extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textStyle = Theme.of(
       context,
-    ).textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant);
+    ).textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant);
 
     return ListenableBuilder(
       listenable: Listenable.merge([auth.activeNpub, auth.activePubkey]),

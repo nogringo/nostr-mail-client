@@ -50,15 +50,11 @@ class AccountMenu extends StatelessWidget {
         ),
         const Divider(height: 1),
         CopyMenuItem(
-          label: l.inboxCopyEmail,
-          value: () => auth.primaryEmail,
-          listenable: auth.activeNpub,
-        ),
-        CopyMenuItem(
           label: l.inboxCopyNpub,
           value: () => auth.currentNpub,
           listenable: auth.activeNpub,
         ),
+        const Divider(height: 1),
         MenuItemButton(
           leadingIcon: Icon(Icons.logout, color: colorScheme.error),
           onPressed: () => confirmLogout(context),

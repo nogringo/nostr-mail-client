@@ -7,7 +7,7 @@ import 'package:nmail_core/controllers/auth_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
 import 'package:nmail_core/widgets/nostr_avatar.dart';
-import 'account_email_text.dart';
+import 'account_email_copy_button.dart';
 import 'layout_constants.dart';
 
 class AccountMenuHeader extends StatelessWidget {
@@ -43,10 +43,10 @@ class AccountMenuHeader extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const AccountEmailText(),
+              AccountEmailCopyButton(),
               // Publishing a profile needs the relay list this account lacks.
               if (!auth.needsRelayListSetup.value) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 4),
                 FilledButton.tonalIcon(
                   onPressed: () {
                     MenuController.maybeOf(context)?.close();

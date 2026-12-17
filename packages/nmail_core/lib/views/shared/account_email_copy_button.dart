@@ -4,7 +4,7 @@ import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/controllers/auth_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
-import '../../shared/account_email_text.dart';
+import 'account_email_text.dart';
 
 class AccountEmailCopyButton extends StatelessWidget {
   AccountEmailCopyButton({super.key});
