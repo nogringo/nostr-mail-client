@@ -1759,7 +1759,7 @@ abstract class AppLocalizations {
   /// Account menu entry to log the user out
   ///
   /// In en, this message translates to:
-  /// **'Logout'**
+  /// **'Log out'**
   String get inboxLogout;
 
   /// Tooltip/Semantics label on the account avatar button

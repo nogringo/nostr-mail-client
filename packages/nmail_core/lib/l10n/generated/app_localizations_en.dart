@@ -915,7 +915,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inboxAddAccount => 'Add account';
 
   @override
-  String get inboxLogout => 'Logout';
+  String get inboxLogout => 'Log out';
 
   @override
   String get inboxAccount => 'Account';

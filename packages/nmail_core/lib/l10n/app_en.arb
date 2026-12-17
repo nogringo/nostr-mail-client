@@ -596,7 +596,7 @@
   "@inboxCopyEmail": { "description": "Account menu entry/Semantics label to copy the user's own email address to the clipboard" },
   "inboxAddAccount": "Add account",
   "@inboxAddAccount": { "description": "Account menu entry that opens the login flow to add another account" },
-  "inboxLogout": "Logout",
+  "inboxLogout": "Log out",
   "@inboxLogout": { "description": "Account menu entry to log the user out" },
   "inboxAccount": "Account",
   "@inboxAccount": { "description": "Tooltip/Semantics label on the account avatar button" },
