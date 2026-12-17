@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:ndk/ndk.dart';
 
 import 'package:nmail_core/app/config/app_config.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
@@ -57,12 +56,6 @@ class CommunityThemeDetails extends StatelessWidget {
                   label: l.communityThemeCopyLink,
                   copiedLabel: l.linkCopied,
                   text: '${AppConfig.webAppUrl}/${theme.naddr}',
-                ),
-                CommunityThemeCopyButton(
-                  icon: Icons.copy_outlined,
-                  label: l.inboxCopyNpub,
-                  copiedLabel: l.authCopied,
-                  text: Nip19.encodePubKey(theme.pubkey),
                 ),
               ],
             ),
