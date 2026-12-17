@@ -119,19 +119,26 @@ class AppDrawer extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 16),
+                          const SizedBox(
+                            width: 16 - AccountEmailCopyButton.startPadding,
+                          ),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Text(
-                                  _displayName(),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 16,
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(
+                                    start: AccountEmailCopyButton.startPadding,
                                   ),
-                                  overflow: TextOverflow.ellipsis,
+                                  child: Text(
+                                    _displayName(),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 16,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                                 AccountEmailCopyButton(),
                               ],

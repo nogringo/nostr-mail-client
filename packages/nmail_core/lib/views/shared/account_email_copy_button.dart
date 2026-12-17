@@ -9,6 +9,10 @@ import 'account_email_text.dart';
 class AccountEmailCopyButton extends StatelessWidget {
   AccountEmailCopyButton({super.key});
 
+  /// Fixed, unlike the default that shrinks as the text scales, so that text
+  /// above can line up with the address.
+  static const startPadding = 12.0;
+
   final _copied = ValueNotifier(false);
 
   @override
@@ -27,6 +31,12 @@ class AccountEmailCopyButton extends StatelessWidget {
           onPressed: () => _copy(email),
           style: TextButton.styleFrom(
             foregroundColor: colorScheme.onSurfaceVariant,
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              startPadding,
+              8,
+              16,
+              8,
+            ),
           ),
           iconAlignment: IconAlignment.end,
           icon: Icon(
