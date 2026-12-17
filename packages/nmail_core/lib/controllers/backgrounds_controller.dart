@@ -136,7 +136,7 @@ class BackgroundsController extends ChangeNotifier {
   }
 
   /// Returns the background value of the saved image, without selecting it.
-  Future<String> downloadToGallery(String url) async {
+  Future<String> downloadToGallery(String url, {bool tiled = false}) async {
     final response = await http
         .get(Uri.parse(url))
         .timeout(const Duration(seconds: 10));
@@ -148,10 +148,15 @@ class BackgroundsController extends ChangeNotifier {
     return _addToCachedGallery(
       response.bodyBytes,
       response.headers['content-type'],
+      tiled: tiled,
     );
   }
 
-  Future<String> _addToCachedGallery(Uint8List bytes, String? type) async {
+  Future<String> _addToCachedGallery(
+    Uint8List bytes,
+    String? type, {
+    bool tiled = false,
+  }) async {
     final blob = await GetIt.I<BlossomCache>().put(
       bytes,
       type: type,
@@ -162,6 +167,7 @@ class BackgroundsController extends ChangeNotifier {
     savedImages.insert(0, value);
     notifyListeners();
     await _saveCachedGallery();
+    await _settings.setBackgroundTiled(value, tiled);
     return value;
   }
 
@@ -171,6 +177,7 @@ class BackgroundsController extends ChangeNotifier {
     savedImages.remove(value);
     notifyListeners();
     await _saveCachedGallery();
+    await _settings.setBackgroundTiled(value, false);
   }
 
   Future<void> _saveCachedGallery() {

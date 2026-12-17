@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/controllers/community_theme_controller.dart';
 import 'package:nmail_core/models/community_theme.dart';
+import 'community_theme_background.dart';
 import 'community_theme_image_toggle.dart';
 import 'community_theme_preview.dart';
 import 'community_theme_warning.dart';
@@ -40,14 +41,10 @@ class CommunityThemeLargePreview extends StatelessWidget {
                         colorScheme: theme.colorScheme,
                         background: imageUrl == null || isHidden
                             ? null
-                            : Image(
-                                image: ResizeImage(
-                                  NetworkImage(imageUrl),
-                                  width: 1600,
-                                ),
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) =>
-                                    const SizedBox.shrink(),
+                            : CommunityThemeBackground(
+                                url: imageUrl,
+                                tiled: theme.backgroundImageTiled,
+                                width: 1600,
                               ),
                       ),
                     ),

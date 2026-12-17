@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:nmail_core/controllers/share_theme_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
+import 'package:nmail_core/widgets/background_image.dart';
 import 'package:nmail_core/widgets/background_preset_visual.dart';
 import 'community_theme_preview.dart';
 import 'share_theme_nsfw_tile.dart';
@@ -42,7 +43,11 @@ class ShareThemeDialog extends StatelessWidget {
                   child: CommunityThemePreview(
                     colorScheme: controller.colorScheme,
                     background: customImage != null
-                        ? Image(image: customImage, fit: BoxFit.cover)
+                        ? BackgroundImage(
+                            image: customImage,
+                            tiled: controller.isTiled,
+                            miniature: true,
+                          )
                         : presetVariant != null
                         ? BackgroundPresetVisual(
                             variant: presetVariant,

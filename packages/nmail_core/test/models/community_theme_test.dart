@@ -173,6 +173,7 @@ void main() {
     )!;
 
     expect(image.backgroundImageUrl, url);
+    expect(image.backgroundImageTiled, isFalse);
     expect(video.backgroundImageUrl, isNull);
   });
 
@@ -193,6 +194,20 @@ void main() {
     expect(imageUrl(gif), gif);
     expect(imageUrl(noExtension), noExtension);
     expect(imageUrl('https://example.com/bg.webm'), isNull);
+  });
+
+  test('reads a tiled background', () {
+    final theme = CommunityTheme.fromEvent(
+      _event(
+        _tags(
+          extra: [
+            ['bg', 'url https://example.com/tile.png', 'mode tile'],
+          ],
+        ),
+      ),
+    )!;
+
+    expect(theme.backgroundImageTiled, isTrue);
   });
 
   test('latest keeps the newest version of each theme, newest first', () {
@@ -249,11 +264,12 @@ void main() {
       seedColor: const Color(0xFF3F51B5),
       variant: DynamicSchemeVariant.fruitSalad,
       brightness: Brightness.dark,
-      image: (url: url, type: 'image/webp'),
+      image: (url: url, type: 'image/webp', tiled: true),
     );
     final theme = CommunityTheme.fromEvent(_event(tags))!;
 
     expect(theme.identifier, 'night-owl-abc123');
+    expect(theme.backgroundImageTiled, isTrue);
     expect(theme.title, 'Night Owl');
     expect(theme.seedColor, const Color(0xFF3F51B5));
     expect(theme.variant, DynamicSchemeVariant.fruitSalad);

@@ -32,6 +32,7 @@ class SettingsController {
   static const _dohServerKey = 'doh_server';
   static const defaultDohServer = 'https://cloudflare-dns.com/dns-query';
   static const _backgroundImageKey = 'background_image';
+  static const _tiledBackgroundsKey = 'tiled_backgrounds';
   static const themeModeKey = 'theme_mode';
   static const localeKey = 'locale';
   static const _debugToolsUnlockedKey = 'debug_tools_unlocked';
@@ -60,6 +61,10 @@ class SettingsController {
   /// Null until the user writes one: [signature] then shows the default.
   final emailSignature = ValueNotifier<String?>(null);
   final backgroundImage = ValueNotifier<String?>(null);
+
+  /// Background values of the gallery images repeated as a pattern, on every
+  /// account of this device.
+  final tiledBackgrounds = ValueNotifier<Set<String>>(const {});
   final themeMode = ValueNotifier(ThemeMode.system);
   final locale = ValueNotifier<Locale?>(null);
   final dynamicTheme = ValueNotifier(true);
@@ -118,6 +123,7 @@ class SettingsController {
       notificationsByAccount,
       emailSignature,
       backgroundImage,
+      tiledBackgrounds,
       themeMode,
       locale,
       dynamicTheme,
@@ -146,6 +152,7 @@ class SettingsController {
       _storageService.getSetting<bool>(_debugToolsUnlockedKey),
       _storageService.getSetting<String>(ThemeService.communityThemeKey),
       _storageService.getSetting<bool>(_screenSecurityKey),
+      _storageService.getSetting<List>(_tiledBackgroundsKey),
     ]);
 
     alwaysLoadImages.value = (results[0] as bool?) ?? false;
@@ -154,6 +161,7 @@ class SettingsController {
     emailSignature.value = _cachedSignature;
 
     backgroundImage.value = results[1] as String?;
+    tiledBackgrounds.value = {...?(results[11] as List?)?.cast<String>()};
     themeMode.value = ThemeMode.values[(results[2] as int?) ?? 0];
     dynamicTheme.value = (results[3] as bool?) ?? true;
 
@@ -377,6 +385,18 @@ class SettingsController {
     } else {
       await _storageService.deleteSetting(_backgroundKey);
     }
+  }
+
+  Future<void> setBackgroundTiled(String value, bool tiled) async {
+    final current = tiledBackgrounds.value;
+    if (current.contains(value) == tiled) return;
+    tiledBackgrounds.value = tiled
+        ? {...current, value}
+        : current.difference({value});
+    await _storageService.saveSetting(
+      _tiledBackgroundsKey,
+      tiledBackgrounds.value.toList(),
+    );
   }
 
   Future<void> setThemeMode(ThemeMode value) async {

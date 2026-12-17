@@ -63,6 +63,8 @@ class ShareThemeController extends ChangeNotifier {
         : null;
   }
 
+  bool get isTiled => _settings.tiledBackgrounds.value.contains(_background);
+
   /// False only for a plain color background.
   bool get hasBackgroundImage => presetVariant != null || customImage != null;
 
@@ -117,7 +119,9 @@ class ShareThemeController extends ChangeNotifier {
     }
   }
 
-  Future<({String url, String type})?> _uploadBackground(String pubkey) async {
+  Future<({String url, String type, bool tiled})?> _uploadBackground(
+    String pubkey,
+  ) async {
     final bytes = await _backgroundBytes();
     if (bytes == null) return null;
 
@@ -149,7 +153,11 @@ class ShareThemeController extends ChangeNotifier {
       contentType: type,
       pubkey: pubkey,
     );
-    return (url: blossomBlobUrl(server, blob.sha256, type), type: type);
+    return (
+      url: blossomBlobUrl(server, blob.sha256, type),
+      type: type,
+      tiled: isTiled,
+    );
   }
 
   Future<Uint8List?> _backgroundBytes() async {

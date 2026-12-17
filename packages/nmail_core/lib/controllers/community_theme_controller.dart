@@ -152,7 +152,10 @@ class CommunityThemeController extends ChangeNotifier {
     try {
       final imageUrl = theme.backgroundImageUrl;
       final background = imageUrl != null
-          ? await GetIt.I<BackgroundsController>().downloadToGallery(imageUrl)
+          ? await GetIt.I<BackgroundsController>().downloadToGallery(
+              imageUrl,
+              tiled: theme.backgroundImageTiled,
+            )
           : BackgroundPreset.systemColorStorageValue;
       await _settings.applyCommunityTheme(theme, background: background);
     } catch (_) {

@@ -23,6 +23,7 @@ class CommunityTheme {
     required this.variant,
     required this.colorFamily,
     this.backgroundImageUrl,
+    this.backgroundImageTiled = false,
     this.description,
     this.contentWarning,
   });
@@ -44,6 +45,10 @@ class CommunityTheme {
   final DynamicSchemeVariant variant;
   final ThemeColorFamily colorFamily;
   final String? backgroundImageUrl;
+
+  /// Repeated at its own size from the top left corner, rather than covering
+  /// the window.
+  final bool backgroundImageTiled;
   final String? description;
 
   /// The NIP-36 reason, empty when the author gave none.
@@ -87,7 +92,7 @@ class CommunityTheme {
     required Color seedColor,
     required DynamicSchemeVariant variant,
     required Brightness brightness,
-    ({String url, String type})? image,
+    ({String url, String type, bool tiled})? image,
     String? contentWarning,
   }) {
     final scheme = ColorScheme.fromSeed(
@@ -103,7 +108,12 @@ class CommunityTheme {
       ['color-scheme', brightness.name],
       ['material', _formatColor(seedColor), _variantName(variant)],
       if (image != null)
-        ['bg', 'url ${image.url}', 'mode cover', 'm ${image.type}'],
+        [
+          'bg',
+          'url ${image.url}',
+          'mode ${image.tiled ? 'tile' : 'cover'}',
+          'm ${image.type}',
+        ],
       ['title', title],
       ['alt', 'Custom theme: $title'],
       ['t', 'theme'],
@@ -135,7 +145,7 @@ class CommunityTheme {
     Brightness? scheme;
     Color? materialSeed;
     DynamicSchemeVariant? materialVariant;
-    String? imageUrl;
+    ({String url, bool tiled})? image;
     String? description;
     String? contentWarning;
 
@@ -164,7 +174,7 @@ class CommunityTheme {
           materialSeed = _parseColor(tag[1]);
           materialVariant = tag.length >= 3 ? _parseVariant(tag[2]) : null;
         case 'bg':
-          imageUrl = _imageUrl(tag);
+          image = _image(tag);
       }
     }
 
@@ -202,7 +212,8 @@ class CommunityTheme {
               ? DynamicSchemeVariant.monochrome
               : DynamicSchemeVariant.fidelity),
       colorFamily: colorFamily,
-      backgroundImageUrl: imageUrl,
+      backgroundImageUrl: image?.url,
+      backgroundImageTiled: image?.tiled ?? false,
       description: description == null || description.isEmpty
           ? null
           : description,
@@ -238,7 +249,13 @@ class CommunityTheme {
     return themes.where(kept.contains).toList();
   }
 
-  Object get _look => (seedColor, variant, brightness, backgroundImageUrl);
+  Object get _look => (
+    seedColor,
+    variant,
+    brightness,
+    backgroundImageUrl,
+    backgroundImageTiled,
+  );
 
   static String _formatColor(Color color) =>
       '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
@@ -261,7 +278,7 @@ class CommunityTheme {
 
   /// Video backgrounds are not rendered. Without an `m` field, the URL's
   /// extension tells a video apart, and a URL with none is taken as an image.
-  static String? _imageUrl(List<String> tag) {
+  static ({String url, bool tiled})? _image(List<String> tag) {
     final fields = <String, String>{};
     for (final entry in tag.skip(1)) {
       final space = entry.indexOf(' ');
@@ -274,6 +291,6 @@ class CommunityTheme {
     if (url == null || uri == null || !uri.hasScheme) return null;
     final type = fields['m'] ?? lookupMimeType(uri.path);
     if (type != null && !type.startsWith('image/')) return null;
-    return url;
+    return (url: url, tiled: fields['mode'] == 'tile');
   }
 }

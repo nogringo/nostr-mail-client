@@ -5,6 +5,7 @@ import '../../../controllers/backgrounds_controller.dart';
 import '../../../controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/background_preset.dart';
+import 'package:nmail_core/widgets/background_image.dart';
 import 'background_remove_badge.dart';
 import 'background_thumbnail.dart';
 
@@ -45,21 +46,25 @@ class BackgroundImageThumbnail extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final settings = GetIt.I<SettingsController>();
 
-    return ValueListenableBuilder(
-      valueListenable: settings.backgroundImage,
-      builder: (context, backgroundImage, _) => BackgroundThumbnail(
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        settings.backgroundImage,
+        settings.tiledBackgrounds,
+      ]),
+      builder: (context, _) => BackgroundThumbnail(
         label: l.settingsBackgroundSelectLabel,
         showLabel: false,
-        isSelected: backgroundImage == value,
+        isSelected: settings.backgroundImage.value == value,
         onTap: () => GetIt.I<BackgroundsController>().select(value),
         onLongPress: () => _confirmDelete(context),
         badge: BackgroundRemoveBadge(
           label: l.settingsBackgroundDeleteLabel,
           onTap: () => _confirmDelete(context),
         ),
-        child: Image(
+        child: BackgroundImage(
           image: BackgroundPreset.customImage(value),
-          fit: BoxFit.cover,
+          tiled: settings.tiledBackgrounds.value.contains(value),
+          miniature: true,
           errorBuilder: (_, _, _) => ColoredBox(
             color: colorScheme.errorContainer,
             child: Icon(

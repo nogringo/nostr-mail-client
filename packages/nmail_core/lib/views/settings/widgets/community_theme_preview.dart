@@ -21,7 +21,9 @@ class CommunityThemePreview extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         ColoredBox(color: colorScheme.primaryContainer),
-        ?background,
+        // Positioned, so the intrinsic sizing of a dialog never reaches it.
+        if (background case final background?)
+          Positioned.fill(child: background),
         Padding(
           padding: windowInset,
           child: ClipRRect(

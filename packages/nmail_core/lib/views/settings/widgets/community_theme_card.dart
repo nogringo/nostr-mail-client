@@ -8,6 +8,7 @@ import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/models/community_theme.dart';
 import 'package:nmail_core/services/metadata_service.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
+import 'community_theme_background.dart';
 import 'community_theme_image_toggle.dart';
 import 'community_theme_preview.dart';
 import 'community_theme_warning.dart';
@@ -58,14 +59,10 @@ class CommunityThemeCard extends StatelessWidget {
                           colorScheme: theme.colorScheme,
                           background: imageUrl == null || isHidden
                               ? null
-                              : Image(
-                                  image: ResizeImage(
-                                    NetworkImage(imageUrl),
-                                    width: 480,
-                                  ),
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, _, _) =>
-                                      const SizedBox.shrink(),
+                              : CommunityThemeBackground(
+                                  url: imageUrl,
+                                  tiled: theme.backgroundImageTiled,
+                                  width: 480,
                                 ),
                         ),
                       ),

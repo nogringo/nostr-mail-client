@@ -6,6 +6,7 @@ import '../../controllers/settings_controller.dart';
 import '../../models/background_preset.dart';
 import 'package:nmail_core/utils/platform_helper.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
+import 'package:nmail_core/widgets/background_image.dart';
 import 'package:nmail_core/widgets/background_preset_visual.dart';
 import '../inbox/widgets/app_drawer.dart';
 import 'layouts/shell_desktop.dart';
@@ -18,9 +19,14 @@ class DesktopShell extends StatelessWidget {
   const DesktopShell({super.key, required this.body});
 
   Widget _buildBackground(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: GetIt.I<SettingsController>().backgroundImage,
-      builder: (context, image, _) {
+    final settings = GetIt.I<SettingsController>();
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        settings.backgroundImage,
+        settings.tiledBackgrounds,
+      ]),
+      builder: (context, _) {
+        final image = settings.backgroundImage.value;
         final preset = BackgroundPreset.resolve(image);
 
         if (preset != null) {
@@ -30,11 +36,9 @@ class DesktopShell extends StatelessWidget {
         }
 
         if (BackgroundPreset.isCustomImageValue(image)) {
-          return Image(
+          return BackgroundImage(
             image: BackgroundPreset.customImage(image!),
-            fit: BoxFit.cover,
-            width: double.infinity,
-            height: double.infinity,
+            tiled: settings.tiledBackgrounds.value.contains(image),
             errorBuilder: (_, _, _) => Container(
               color: Theme.of(context).colorScheme.primaryContainer,
             ),
