@@ -27,6 +27,7 @@ import 'package:nmail_core/views/inbox/widgets/delete_permanently_dialog.dart';
 import 'package:nmail_core/views/inbox/widgets/delivery_status_line.dart';
 import 'package:nmail_core/views/inbox/widgets/email_move_to_submenu.dart';
 import 'package:nmail_core/views/inbox/widgets/email_tags_submenu.dart';
+import 'package:nmail_core/views/shared/layout_constants.dart';
 import '../../../widgets/closes_menu_on_back.dart';
 import '../../../widgets/controller_builder.dart';
 import '../../../widgets/selectable_avatar.dart';
@@ -343,10 +344,13 @@ class EmailTile extends StatelessWidget {
           child: MenuTheme(
             data: MenuThemeData(
               style: MenuStyle(
-                elevation: const WidgetStatePropertyAll(8),
+                elevation: const WidgetStatePropertyAll(0),
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(
+                      LayoutConstants.borderRadius,
+                    ),
+                    side: BorderSide(color: colorScheme.outlineVariant),
                   ),
                 ),
               ),

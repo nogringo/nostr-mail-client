@@ -243,11 +243,11 @@ class SelectionActionsBar extends StatelessWidget {
     return MenuAnchor(
       alignmentOffset: const Offset(-8, 0),
       style: MenuStyle(
+        elevation: const WidgetStatePropertyAll(0),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
-              width: 2,
               color: Theme.of(context).colorScheme.outlineVariant,
             ),
           ),

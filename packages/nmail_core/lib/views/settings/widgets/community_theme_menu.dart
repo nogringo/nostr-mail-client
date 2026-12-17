@@ -13,12 +13,10 @@ class CommunityThemeMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return PopupMenuButton<void>(
+      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          width: 2,
-          color: Theme.of(context).colorScheme.outlineVariant,
-        ),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       // The menu is closed by then, so the dialog opens from this context.
       itemBuilder: (_) => [

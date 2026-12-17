@@ -83,11 +83,11 @@ class _MoreButton extends StatelessWidget {
     return MenuAnchor(
       alignmentOffset: const Offset(-110, 4),
       style: MenuStyle(
+        elevation: const WidgetStatePropertyAll(0),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(
-              width: 2,
               color: Theme.of(context).colorScheme.outlineVariant,
             ),
           ),

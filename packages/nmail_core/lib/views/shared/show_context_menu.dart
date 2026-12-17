@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'layout_constants.dart';
+
 /// Shows a desktop right-click menu at [position], kept inside the screen.
 /// Completes with what an item pops the menu with.
 Future<T?> showContextMenu<T>(
@@ -20,10 +22,12 @@ Future<T?> showContextMenu<T>(
         CustomSingleChildLayout(
           delegate: DesktopTextSelectionToolbarLayoutDelegate(anchor: position),
           child: Material(
-            elevation: 8,
-            borderRadius: BorderRadius.circular(12),
+            color: colorScheme.surfaceContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(LayoutConstants.borderRadius),
+              side: BorderSide(color: colorScheme.outlineVariant),
+            ),
             clipBehavior: Clip.antiAlias,
-            surfaceTintColor: colorScheme.surfaceTint,
             child: IntrinsicWidth(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

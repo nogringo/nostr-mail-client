@@ -7,6 +7,7 @@ import 'package:nmail_core/utils/email_person_utils.dart';
 import 'package:nmail_core/utils/format_date.dart';
 import 'package:nmail_core/utils/scheduled_email_extensions.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
+import 'package:nmail_core/views/shared/layout_constants.dart';
 import 'scheduled_email_compact_tile.dart';
 import 'scheduled_email_default_tile.dart';
 
@@ -128,10 +129,14 @@ class ScheduledEmailTile extends StatelessWidget {
             left: position.dx,
             top: position.dy,
             child: Material(
-              elevation: 8,
-              borderRadius: BorderRadius.circular(12),
+              color: colorScheme.surfaceContainer,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(
+                  LayoutConstants.borderRadius,
+                ),
+                side: BorderSide(color: colorScheme.outlineVariant),
+              ),
               clipBehavior: Clip.antiAlias,
-              surfaceTintColor: colorScheme.surfaceTint,
               child: IntrinsicWidth(
                 child: MenuItemButton(
                   leadingIcon: Icon(

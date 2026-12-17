@@ -41,10 +41,11 @@ class SendButtonMenu extends StatelessWidget {
             ? AlignmentDirectional.bottomEnd
             : AlignmentDirectional.bottomStart,
         fixedSize: const WidgetStatePropertyAll(Size.fromWidth(_menuWidth)),
+        elevation: const WidgetStatePropertyAll(0),
         shape: WidgetStatePropertyAll(
           RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(LayoutConstants.borderRadius),
-            side: BorderSide(width: 2, color: colorScheme.outlineVariant),
+            side: BorderSide(color: colorScheme.outlineVariant),
           ),
         ),
       ),

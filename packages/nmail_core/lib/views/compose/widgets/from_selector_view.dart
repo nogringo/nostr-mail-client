@@ -36,12 +36,13 @@ class FromSelectorView extends StatelessWidget {
         Expanded(
           child: MenuAnchor(
             style: MenuStyle(
+              elevation: const WidgetStatePropertyAll(0),
               shape: WidgetStatePropertyAll(
                 RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(
                     LayoutConstants.borderRadius,
                   ),
-                  side: BorderSide(width: 2, color: colorScheme.outlineVariant),
+                  side: BorderSide(color: colorScheme.outlineVariant),
                 ),
               ),
             ),

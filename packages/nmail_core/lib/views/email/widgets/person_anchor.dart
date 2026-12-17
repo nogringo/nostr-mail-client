@@ -10,13 +10,11 @@ import 'person_card_menu.dart';
 import 'person_card_sheet.dart';
 
 MenuStyle personCardMenuStyle(BuildContext context) => MenuStyle(
+  elevation: const WidgetStatePropertyAll(0),
   shape: WidgetStatePropertyAll(
     RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(LayoutConstants.borderRadius),
-      side: BorderSide(
-        width: 2,
-        color: Theme.of(context).colorScheme.outlineVariant,
-      ),
+      side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
     ),
   ),
 );

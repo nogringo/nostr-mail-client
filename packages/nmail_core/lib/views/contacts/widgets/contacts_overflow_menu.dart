@@ -22,12 +22,10 @@ class ContactsOverflowMenu extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final controller = GetIt.I<ContactsController>();
     return PopupMenuButton<_ContactsMenuAction>(
+      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          width: 2,
-          color: Theme.of(context).colorScheme.outlineVariant,
-        ),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       onSelected: (action) {
         switch (action) {
