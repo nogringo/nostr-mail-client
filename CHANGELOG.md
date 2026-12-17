@@ -22,6 +22,8 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show the app language on the profile of a new account, so people who write to you know which language to use. A switch at account creation leaves it out.
 - Change the language from the onboarding and login screens, before logging in.
 - Download Nmail for Android, Windows, macOS or Linux from the web app, with the "Get the app" button of the sidebar.
+- Report a community theme from its menu, and its author too if you choose. Nmail then hides every version of that theme, its copies by others, and every theme of a reported author.
+- Show the tiled backgrounds of community themes as a repeated pattern, in the app and in every preview, instead of one blurred enlargement. Sharing a tiled background keeps it tiled.
 
 ### Changed
 
@@ -30,6 +32,11 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Mark the picked option with a check in the language, theme and other pickers of the settings.
 - Open the PDF viewer at once, and say on the page when a PDF cannot be loaded, as the image viewer does.
 - Keep the file cache in plain files rather than a database on Android, iOS and desktop. The first start moves the files still waiting to upload and those of scheduled emails, and the others download again when needed.
+- Show the images of community themes only from authors you follow. The others stay hidden until you show one, or all of them at once from the line above the themes.
+- Open the account menu as a sheet from the bottom of the screen on phones. Each account shows a short npub under its name, to tell apart accounts with the same name.
+- Copy your email address from the header of the account menu, as in the drawer, instead of from a separate entry.
+- Copy the npub of a theme's author from the "By" line of the theme page.
+- Outline menus with a thin border instead of a shadow.
 
 ### Fixed
 
@@ -38,6 +45,13 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Send attachments whose names hold accents or quotes with their names intact, and keep the line breaks of received text attachments not encoded in base64.
 - Turn notifications on when Firebase cannot be reached, as when offline. The switch failed, and Nmail now subscribes the device once the network is back or the app reopens.
 - Give the delivery details window the same background as the other windows.
+- Close an open menu, the drawer or the selection on back, instead of leaving the page or the app. The send menu no longer loses the email being written.
+- Mark an email read again when it is reopened after being marked unread.
+- List a sent email in Sent without a refresh.
+- Show the background image of community themes that do not give its media type.
+- Keep the scrolled drawer below the status bar, and line up its address with the account name.
+- Stretch the highlight of the selected row or folder with the list when it is pulled past its end.
+- Remove the pale band behind the three-button navigation bar on Android 15 and later, seen when a dialog or the drawer dims the screen.
 
 ## [0.21.1]
 
