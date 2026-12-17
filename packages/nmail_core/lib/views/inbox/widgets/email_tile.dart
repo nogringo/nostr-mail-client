@@ -387,9 +387,14 @@ class EmailTile extends StatelessWidget {
                   child: child,
                 ),
               ),
-              child: isWide
-                  ? _buildCompactTile(context, colorScheme, delivery)
-                  : _buildDefaultTile(context, delivery),
+              // Paints the selected color under the list's stretch overscroll
+              // shader, which skips the scaffold's Material.
+              child: Material(
+                type: MaterialType.transparency,
+                child: isWide
+                    ? _buildCompactTile(context, colorScheme, delivery)
+                    : _buildDefaultTile(context, delivery),
+              ),
             ),
           ),
         ),

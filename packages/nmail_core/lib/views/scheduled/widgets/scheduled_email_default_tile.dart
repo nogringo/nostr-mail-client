@@ -46,73 +46,79 @@ class ScheduledEmailDefaultTile extends StatelessWidget {
       foregroundDecoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
-      child: ListTile(
-        selected: isSelected,
-        selectedColor: colorScheme.onSurface,
-        selectedTileColor: colorScheme.primaryContainer.withValues(alpha: 0.3),
-        onTap: selectionMode ? onToggleSelect : onOpen,
-        onLongPress: onToggleSelect,
-        isThreeLine: true,
-        leading: SelectableAvatar(
-          id: email.packageId,
-          hoveredId: GetIt.I<ScheduledController>().hoveredId,
-          avatar: ScheduledRecipientAvatar(email: email),
-          isSelected: isSelected,
-          onToggle: onToggleSelect,
-          semanticsLabel: AppLocalizations.of(context).emailSelectRow,
-        ),
-        title: Row(
-          children: [
-            Expanded(
-              child: Text(
-                recipientName,
+      // Paints the selected color under the list's stretch overscroll shader.
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          selected: isSelected,
+          selectedColor: colorScheme.onSurface,
+          selectedTileColor: colorScheme.primaryContainer.withValues(
+            alpha: 0.3,
+          ),
+          onTap: selectionMode ? onToggleSelect : onOpen,
+          onLongPress: onToggleSelect,
+          isThreeLine: true,
+          leading: SelectableAvatar(
+            id: email.packageId,
+            hoveredId: GetIt.I<ScheduledController>().hoveredId,
+            avatar: ScheduledRecipientAvatar(email: email),
+            isSelected: isSelected,
+            onToggle: onToggleSelect,
+            semanticsLabel: AppLocalizations.of(context).emailSelectRow,
+          ),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  recipientName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              ScheduledSendTime(sendTime: sendTime, fontSize: 11),
+            ],
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                subject,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
+                  color: colorScheme.onSurface,
                   fontSize: 13,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            ScheduledSendTime(sendTime: sendTime, fontSize: 11),
-          ],
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              subject,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: colorScheme.onSurface,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Row(
-              children: [
-                if (status != null) ...[
-                  ScheduledStatusChip(status: status!),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Text(
-                    email.detail,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: colorScheme.onSurfaceVariant,
-                      fontSize: 13,
+              const SizedBox(height: 2),
+              Row(
+                children: [
+                  if (status != null) ...[
+                    ScheduledStatusChip(status: status!),
+                    const SizedBox(width: 8),
+                  ],
+                  Expanded(
+                    child: Text(
+                      email.detail,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: colorScheme.onSurfaceVariant,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

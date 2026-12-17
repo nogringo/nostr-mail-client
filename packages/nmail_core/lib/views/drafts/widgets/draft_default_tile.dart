@@ -41,69 +41,75 @@ class DraftDefaultTile extends StatelessWidget {
       foregroundDecoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
-      child: ListTile(
-        selected: isSelected,
-        selectedColor: colorScheme.onSurface,
-        selectedTileColor: colorScheme.primaryContainer.withValues(alpha: 0.3),
-        onTap: selectionMode ? onToggleSelect : onOpen,
-        onLongPress: onToggleSelect,
-        isThreeLine: true,
-        leading: SelectableAvatar(
-          id: draft.draftId,
-          hoveredId: GetIt.I<DraftsController>().hoveredId,
-          avatar: DraftRecipientAvatar(draft: draft),
-          isSelected: isSelected,
-          onToggle: onToggleSelect,
-          semanticsLabel: AppLocalizations.of(context).emailSelectRow,
-        ),
-        title: Row(
-          children: [
-            Expanded(
-              child: Text(
-                recipientName,
+      // Paints the selected color under the list's stretch overscroll shader.
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          selected: isSelected,
+          selectedColor: colorScheme.onSurface,
+          selectedTileColor: colorScheme.primaryContainer.withValues(
+            alpha: 0.3,
+          ),
+          onTap: selectionMode ? onToggleSelect : onOpen,
+          onLongPress: onToggleSelect,
+          isThreeLine: true,
+          leading: SelectableAvatar(
+            id: draft.draftId,
+            hoveredId: GetIt.I<DraftsController>().hoveredId,
+            avatar: DraftRecipientAvatar(draft: draft),
+            isSelected: isSelected,
+            onToggle: onToggleSelect,
+            semanticsLabel: AppLocalizations.of(context).emailSelectRow,
+          ),
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  recipientName,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colorScheme.onSurfaceVariant,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                date,
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
+                  fontSize: 11,
+                ),
+              ),
+            ],
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                subject,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colorScheme.onSurface,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text(
+                draft.bodyPreview,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colorScheme.onSurfaceVariant,
                   fontSize: 13,
-                  fontWeight: FontWeight.w400,
                 ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Text(
-              date,
-              style: TextStyle(
-                color: colorScheme.onSurfaceVariant,
-                fontSize: 11,
-              ),
-            ),
-          ],
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              subject,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: colorScheme.onSurface,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              draft.bodyPreview,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: colorScheme.onSurfaceVariant,
-                fontSize: 13,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -33,24 +33,28 @@ class ContactListTile extends StatelessWidget {
         horizontal: LayoutConstants.navigationInset,
         vertical: 2,
       ),
-      child: ListTile(
-        selected: selected,
-        selectedTileColor: colorScheme.secondaryContainer,
-        selectedColor: colorScheme.onSecondaryContainer,
-        shape: const StadiumBorder(),
-        minTileHeight: 2 * (_avatarRadius + _avatarInset),
-        // Below the default 8, so name and email (44 px) fit in 56.
-        minVerticalPadding: 6,
-        contentPadding: const EdgeInsetsDirectional.only(
-          start: _avatarInset,
-          end: 24,
+      // Paints the selected color under the list's stretch overscroll shader.
+      child: Material(
+        type: MaterialType.transparency,
+        child: ListTile(
+          selected: selected,
+          selectedTileColor: colorScheme.secondaryContainer,
+          selectedColor: colorScheme.onSecondaryContainer,
+          shape: const StadiumBorder(),
+          minTileHeight: 2 * (_avatarRadius + _avatarInset),
+          // Below the default 8, so name and email (44 px) fit in 56.
+          minVerticalPadding: 6,
+          contentPadding: const EdgeInsetsDirectional.only(
+            start: _avatarInset,
+            end: 24,
+          ),
+          leading: ContactAvatar(contact: contact, radius: _avatarRadius),
+          title: Text(label, overflow: TextOverflow.ellipsis),
+          subtitle: email.isEmpty
+              ? null
+              : Text(email, overflow: TextOverflow.ellipsis),
+          onTap: onTap,
         ),
-        leading: ContactAvatar(contact: contact, radius: _avatarRadius),
-        title: Text(label, overflow: TextOverflow.ellipsis),
-        subtitle: email.isEmpty
-            ? null
-            : Text(email, overflow: TextOverflow.ellipsis),
-        onTap: onTap,
       ),
     );
   }
