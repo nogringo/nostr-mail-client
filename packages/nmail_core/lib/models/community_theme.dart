@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:mime/mime.dart';
 import 'package:ndk/ndk.dart';
 
 import 'package:nmail_core/config/nostr_config.dart';
@@ -258,7 +259,8 @@ class CommunityTheme {
     return DynamicSchemeVariant.values.asNameMap()[camelCase];
   }
 
-  /// Video backgrounds are not rendered.
+  /// Video backgrounds are not rendered. Without an `m` field, the URL's
+  /// extension tells a video apart, and a URL with none is taken as an image.
   static String? _imageUrl(List<String> tag) {
     final fields = <String, String>{};
     for (final entry in tag.skip(1)) {
@@ -268,9 +270,10 @@ class CommunityTheme {
       }
     }
     final url = fields['url'];
-    final isImage = fields['m']?.startsWith('image/') ?? false;
-    return url != null && isImage && Uri.tryParse(url)?.hasScheme == true
-        ? url
-        : null;
+    final uri = url == null ? null : Uri.tryParse(url);
+    if (url == null || uri == null || !uri.hasScheme) return null;
+    final type = fields['m'] ?? lookupMimeType(uri.path);
+    if (type != null && !type.startsWith('image/')) return null;
+    return url;
   }
 }

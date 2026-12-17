@@ -176,6 +176,25 @@ void main() {
     expect(video.backgroundImageUrl, isNull);
   });
 
+  test('without a media type, the URL extension drops a video only', () {
+    String? imageUrl(String url) => CommunityTheme.fromEvent(
+      _event(
+        _tags(
+          extra: [
+            ['bg', 'url $url', 'mode cover'],
+          ],
+        ),
+      ),
+    )!.backgroundImageUrl;
+
+    const gif = 'https://i.example.com/originals/c4/26/tile.gif';
+    const noExtension = 'https://images.example.com/photo-1519681393784?w=1920';
+
+    expect(imageUrl(gif), gif);
+    expect(imageUrl(noExtension), noExtension);
+    expect(imageUrl('https://example.com/bg.webm'), isNull);
+  });
+
   test('latest keeps the newest version of each theme, newest first', () {
     final themes = CommunityTheme.latest([
       _event(_tags(d: 'a'), createdAt: 10),
