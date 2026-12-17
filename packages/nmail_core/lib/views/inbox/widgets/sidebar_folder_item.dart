@@ -54,47 +54,52 @@ class SidebarFolderItem extends StatelessWidget {
         horizontal: LayoutConstants.navigationInset,
         vertical: 2,
       ),
-      child: GestureDetector(
-        onSecondaryTapUp: onSecondaryTapUp,
-        child: ListTile(
-          leading: Icon(
-            selected ? selectedIcon : icon,
-            color: iconColor ?? foreground,
-          ),
-          title: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: foreground,
-              fontWeight: selected || unread > 0 ? FontWeight.w600 : null,
+      // Paints the tile color under the drawer's stretch overscroll shader,
+      // which skips the drawer's own Material.
+      child: Material(
+        type: MaterialType.transparency,
+        child: GestureDetector(
+          onSecondaryTapUp: onSecondaryTapUp,
+          child: ListTile(
+            leading: Icon(
+              selected ? selectedIcon : icon,
+              color: iconColor ?? foreground,
             ),
-          ),
-          trailing: unread > 0
-              ? Semantics(
-                  label: countLabel ?? l.mailboxUnreadCount(unread),
-                  child: ExcludeSemantics(
-                    child: Text(
-                      '$unread',
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: foreground,
+            title: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: foreground,
+                fontWeight: selected || unread > 0 ? FontWeight.w600 : null,
+              ),
+            ),
+            trailing: unread > 0
+                ? Semantics(
+                    label: countLabel ?? l.mailboxUnreadCount(unread),
+                    child: ExcludeSemantics(
+                      child: Text(
+                        '$unread',
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: foreground,
+                        ),
                       ),
                     ),
-                  ),
-                )
-              : null,
-          selected: selected,
-          selectedTileColor: colorScheme.secondaryContainer,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
+                  )
+                : null,
+            selected: selected,
+            selectedTileColor: colorScheme.secondaryContainer,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            onTap: () {
+              // The same rows fill the mobile drawer, which a tap closes.
+              final scaffold = Scaffold.maybeOf(context);
+              if (scaffold?.isDrawerOpen ?? false) scaffold!.closeDrawer();
+              context.go(path);
+            },
+            onLongPress: onLongPress,
           ),
-          onTap: () {
-            // The same rows fill the mobile drawer, which a tap closes.
-            final scaffold = Scaffold.maybeOf(context);
-            if (scaffold?.isDrawerOpen ?? false) scaffold!.closeDrawer();
-            context.go(path);
-          },
-          onLongPress: onLongPress,
         ),
       ),
     );
