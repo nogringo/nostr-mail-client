@@ -264,6 +264,22 @@ Future<void> _initApp({
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
+  /// Where the app draws behind the navigation bar (Android 15+), drops the
+  /// system's light scrim, which modal barriers could not dim.
+  static SystemUiOverlayStyle _navigationBarStyle(BuildContext context) {
+    if (MediaQuery.viewPaddingOf(context).bottom == 0) {
+      return const SystemUiOverlayStyle();
+    }
+    return SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
+      systemNavigationBarIconBrightness:
+          Theme.of(context).brightness == Brightness.dark
+          ? Brightness.light
+          : Brightness.dark,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final settingsController = GetIt.I<SettingsController>();
@@ -332,6 +348,12 @@ class MainApp extends StatelessWidget {
 
                 if (PlatformHelper.isMacOS) return shell;
                 return DragToResizeArea(child: shell);
+              }
+              if (PlatformHelper.isAndroid) {
+                return AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: _navigationBarStyle(context),
+                  child: child!,
+                );
               }
               return child!;
             },
