@@ -8,9 +8,14 @@ import 'package:nmail_core/widgets/nostr_avatar.dart';
 import 'account_email_copy_button.dart';
 
 class AccountMenuHeader extends StatelessWidget {
-  const AccountMenuHeader({super.key, required this.onEditProfile});
+  const AccountMenuHeader({
+    super.key,
+    required this.onEditProfile,
+    this.nameStyle,
+  });
 
   final VoidCallback onEditProfile;
+  final TextStyle? nameStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +41,7 @@ class AccountMenuHeader extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 metadata?.getBestName() ?? getAnonName(pubkey),
-                style: textTheme.titleMedium,
+                style: nameStyle ?? textTheme.titleMedium,
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

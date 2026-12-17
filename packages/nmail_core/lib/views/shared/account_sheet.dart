@@ -59,47 +59,57 @@ class _AccountSheet extends StatelessWidget {
     final auth = GetIt.I<AuthController>();
 
     return SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AccountMenuHeader(onEditProfile: onEditProfile),
-            const Divider(height: 1),
-            ListenableBuilder(
-              listenable: Listenable.merge([
-                auth.activePubkey,
-                auth.accountPubkeys,
-              ]),
-              builder: (context, _) => Column(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (final pubkey in auth.otherAccountPubkeys)
-                    ListTile(
-                      leading: NostrAvatar(pubkey: pubkey, radius: 20),
-                      title: NostrDisplayName(pubkey: pubkey),
-                      subtitle: Text(shortNpub(pubkey)),
-                      onTap: () => onSwitchAccount(pubkey),
+                  AccountMenuHeader(
+                    onEditProfile: onEditProfile,
+                    nameStyle: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const Divider(height: 1),
+                  ListenableBuilder(
+                    listenable: Listenable.merge([
+                      auth.activePubkey,
+                      auth.accountPubkeys,
+                    ]),
+                    builder: (context, _) => Column(
+                      children: [
+                        for (final pubkey in auth.otherAccountPubkeys)
+                          ListTile(
+                            leading: NostrAvatar(pubkey: pubkey, radius: 20),
+                            title: NostrDisplayName(pubkey: pubkey),
+                            subtitle: Text(shortNpub(pubkey)),
+                            onTap: () => onSwitchAccount(pubkey),
+                          ),
+                      ],
                     ),
+                  ),
+                  ListTile(
+                    leading: const _LeadingIcon(Icons.person_add_outlined),
+                    title: Text(l.inboxAddAccount),
+                    onTap: onAddAccount,
+                  ),
                 ],
               ),
             ),
-            ListTile(
-              leading: const _LeadingIcon(Icons.person_add_outlined),
-              title: Text(l.inboxAddAccount),
-              onTap: onAddAccount,
+          ),
+          const Divider(height: 1),
+          _CopyNpubTile(),
+          const Divider(height: 1),
+          ListTile(
+            leading: _LeadingIcon(Icons.logout, color: colorScheme.error),
+            title: Text(
+              l.inboxLogout,
+              style: TextStyle(color: colorScheme.error),
             ),
-            const Divider(height: 1),
-            _CopyNpubTile(),
-            const Divider(height: 1),
-            ListTile(
-              leading: _LeadingIcon(Icons.logout, color: colorScheme.error),
-              title: Text(
-                l.inboxLogout,
-                style: TextStyle(color: colorScheme.error),
-              ),
-              onTap: onLogout,
-            ),
-          ],
-        ),
+            onTap: onLogout,
+          ),
+        ],
       ),
     );
   }
