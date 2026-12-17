@@ -16,6 +16,16 @@ void main() {
     });
   });
 
+  group('shortNpub', () {
+    test('keeps the start and the end of the npub', () {
+      // NIP-19 example key.
+      const pubkey =
+          '3bf0c63fcb93463407af97a5e5ee64fa883d107ef9e558472c4eb9aaaefa459d';
+
+      expect(shortNpub(pubkey), 'npub180cvv07...yjh6w6');
+    });
+  });
+
   group('nostrEventReferenceFromString', () {
     const eventId =
         '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';

@@ -40,7 +40,17 @@ class AccountMenu extends StatelessWidget {
         ),
       ),
       menuChildren: [
-        const AccountMenuHeader(),
+        Builder(
+          builder: (menuContext) => SizedBox(
+            width: LayoutConstants.accountMenuWidth,
+            child: AccountMenuHeader(
+              onEditProfile: () {
+                MenuController.maybeOf(menuContext)?.close();
+                context.go(AppRoutes.profile);
+              },
+            ),
+          ),
+        ),
         const Divider(height: 1),
         const AccountSwitcherMenuSection(),
         MenuItemButton(

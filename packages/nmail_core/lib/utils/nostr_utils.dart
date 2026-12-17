@@ -16,6 +16,12 @@ String lowercaseNip19Key(String input) {
   return _nip19KeyPrefixes.any(lower.startsWith) ? lower : input;
 }
 
+/// Both ends of the npub, enough to tell two keys apart at a glance.
+String shortNpub(String pubkey) {
+  final npub = Nip19.encodePubKey(pubkey);
+  return '${npub.substring(0, 12)}...${npub.substring(npub.length - 6)}';
+}
+
 /// Extract pubkey from an address (npub1xxx@domain or hex@domain)
 /// Returns null if parsing fails or address is legacy email
 String? extractPubkeyFromAddress(String address) {

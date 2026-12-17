@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:go_router/go_router.dart';
 
-import 'package:nmail_core/app/routes/app_routes.dart';
 import 'package:nmail_core/controllers/auth_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
 import 'package:nmail_core/widgets/nostr_avatar.dart';
 import 'account_email_copy_button.dart';
-import 'layout_constants.dart';
 
 class AccountMenuHeader extends StatelessWidget {
-  const AccountMenuHeader({super.key});
+  const AccountMenuHeader({super.key, required this.onEditProfile});
+
+  final VoidCallback onEditProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -29,8 +28,7 @@ class AccountMenuHeader extends StatelessWidget {
         final metadata = auth.userMetadata.value;
         final pubkey = auth.currentPubkey!;
 
-        return Container(
-          width: LayoutConstants.accountMenuWidth,
+        return Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
@@ -48,10 +46,7 @@ class AccountMenuHeader extends StatelessWidget {
               if (!auth.needsRelayListSetup.value) ...[
                 const SizedBox(height: 4),
                 FilledButton.tonalIcon(
-                  onPressed: () {
-                    MenuController.maybeOf(context)?.close();
-                    context.go(AppRoutes.profile);
-                  },
+                  onPressed: onEditProfile,
                   icon: const Icon(Icons.edit_outlined),
                   label: Text(l.inboxEditProfile),
                 ),

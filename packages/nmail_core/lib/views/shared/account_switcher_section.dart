@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/controllers/auth_controller.dart';
+import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/widgets/nostr_avatar.dart';
 import 'package:nmail_core/widgets/nostr_display_name.dart';
 
@@ -35,10 +36,23 @@ class _AccountMenuItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = GetIt.I<AuthController>();
+    final theme = Theme.of(context);
     return MenuItemButton(
       leadingIcon: NostrAvatar(pubkey: pubkey, radius: 12),
       onPressed: () => auth.switchAccount(pubkey),
-      child: NostrDisplayName(pubkey: pubkey),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          NostrDisplayName(pubkey: pubkey),
+          Text(
+            shortNpub(pubkey),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
