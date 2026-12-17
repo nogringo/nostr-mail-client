@@ -9,6 +9,7 @@ import 'package:nmail_core/models/theme_color_family.dart';
 /// A shareable theme from the Profile Themes spec (kind 36767).
 class CommunityTheme {
   const CommunityTheme({
+    required this.id,
     required this.pubkey,
     required this.identifier,
     required this.createdAt,
@@ -29,6 +30,7 @@ class CommunityTheme {
 
   static final _hexColor = RegExp(r'^#[0-9a-fA-F]{6}$');
 
+  final String id;
   final String pubkey;
   final String identifier;
   final int createdAt;
@@ -181,6 +183,7 @@ class CommunityTheme {
     final colorFamily = ThemeColorFamily.of(seedColor);
 
     return CommunityTheme(
+      id: event.id,
       pubkey: event.pubKey,
       identifier: identifier,
       createdAt: event.createdAt,

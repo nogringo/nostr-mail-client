@@ -523,6 +523,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String get communityThemeMuteError => 'Impossibile silenziare questo autore';
 
   @override
+  String get communityThemeReport => 'Segnala tema';
+
+  @override
+  String get communityThemeReportTitle => 'Segnala questo tema';
+
+  @override
+  String get communityThemeReportNudity => 'Nudità o contenuti sessuali';
+
+  @override
+  String get communityThemeReportProfanity => 'Contenuti offensivi o d\'odio';
+
+  @override
+  String get communityThemeReportIllegal => 'Contenuti illegali';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Altro';
+
+  @override
+  String get communityThemeReportAuthor => 'Segnala anche l\'autore';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Riguarda tutti i suoi contenuti, non solo i temi.';
+
+  @override
+  String get communityThemeReportPublic =>
+      'Tutti potranno vedere la tua segnalazione.';
+
+  @override
+  String get communityThemeReportAction => 'Segnala';
+
+  @override
+  String get communityThemeReportError => 'Impossibile inviare la segnalazione';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Colore di sistema';
 
   @override

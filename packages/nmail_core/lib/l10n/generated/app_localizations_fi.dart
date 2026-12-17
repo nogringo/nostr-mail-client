@@ -522,6 +522,46 @@ class AppLocalizationsFi extends AppLocalizations {
   String get communityThemeMuteError => 'Tekijän mykistäminen epäonnistui';
 
   @override
+  String get communityThemeReport => 'Ilmoita teemasta';
+
+  @override
+  String get communityThemeReportTitle => 'Ilmoita tästä teemasta';
+
+  @override
+  String get communityThemeReportNudity =>
+      'Alastomuutta tai seksuaalista sisältöä';
+
+  @override
+  String get communityThemeReportProfanity =>
+      'Loukkaavaa tai vihamielistä sisältöä';
+
+  @override
+  String get communityThemeReportIllegal => 'Laitonta sisältöä';
+
+  @override
+  String get communityThemeReportSpam => 'Roskapostia';
+
+  @override
+  String get communityThemeReportOther => 'Muu';
+
+  @override
+  String get communityThemeReportAuthor => 'Ilmoita myös tekijästä';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Koskee kaikkea hänen sisältöään, ei vain teemoja.';
+
+  @override
+  String get communityThemeReportPublic => 'Kaikki voivat nähdä ilmoituksesi.';
+
+  @override
+  String get communityThemeReportAction => 'Ilmoita';
+
+  @override
+  String get communityThemeReportError =>
+      'Ilmoituksen lähettäminen epäonnistui';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Järjestelmän väri';
 
   @override

@@ -523,6 +523,44 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось добавить автора в игнорируемые';
 
   @override
+  String get communityThemeReport => 'Пожаловаться на тему';
+
+  @override
+  String get communityThemeReportTitle => 'Пожаловаться на эту тему';
+
+  @override
+  String get communityThemeReportNudity => 'Нагота или сексуальный контент';
+
+  @override
+  String get communityThemeReportProfanity =>
+      'Оскорбительный или ненавистнический контент';
+
+  @override
+  String get communityThemeReportIllegal => 'Незаконный контент';
+
+  @override
+  String get communityThemeReportSpam => 'Спам';
+
+  @override
+  String get communityThemeReportOther => 'Другое';
+
+  @override
+  String get communityThemeReportAuthor => 'Пожаловаться и на автора';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Касается всех публикаций автора, а не только тем.';
+
+  @override
+  String get communityThemeReportPublic => 'Вашу жалобу смогут увидеть все.';
+
+  @override
+  String get communityThemeReportAction => 'Пожаловаться';
+
+  @override
+  String get communityThemeReportError => 'Не удалось отправить жалобу';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Цвет системы';
 
   @override

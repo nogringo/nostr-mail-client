@@ -503,6 +503,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String get communityThemeMuteError => 'この作成者をミュートできませんでした';
 
   @override
+  String get communityThemeReport => 'テーマを報告';
+
+  @override
+  String get communityThemeReportTitle => 'このテーマを報告';
+
+  @override
+  String get communityThemeReportNudity => 'ヌードまたは性的なコンテンツ';
+
+  @override
+  String get communityThemeReportProfanity => '攻撃的または差別的なコンテンツ';
+
+  @override
+  String get communityThemeReportIllegal => '違法なコンテンツ';
+
+  @override
+  String get communityThemeReportSpam => 'スパム';
+
+  @override
+  String get communityThemeReportOther => 'その他';
+
+  @override
+  String get communityThemeReportAuthor => '作成者も報告する';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'テーマだけでなく、このユーザーのすべての投稿が対象になります。';
+
+  @override
+  String get communityThemeReportPublic => 'この報告は誰でも見ることができます。';
+
+  @override
+  String get communityThemeReportAction => '報告';
+
+  @override
+  String get communityThemeReportError => '報告を送信できませんでした';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'システムカラー';
 
   @override

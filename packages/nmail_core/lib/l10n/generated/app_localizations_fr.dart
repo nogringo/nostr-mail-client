@@ -524,6 +524,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String get communityThemeMuteError => 'Impossible de masquer cet auteur';
 
   @override
+  String get communityThemeReport => 'Signaler le thème';
+
+  @override
+  String get communityThemeReportTitle => 'Signaler ce thème';
+
+  @override
+  String get communityThemeReportNudity => 'Nudité ou contenu sexuel';
+
+  @override
+  String get communityThemeReportProfanity => 'Contenu offensant ou haineux';
+
+  @override
+  String get communityThemeReportIllegal => 'Contenu illégal';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Autre';
+
+  @override
+  String get communityThemeReportAuthor => 'Signaler aussi l\'auteur';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Concerne tous ses contenus, pas seulement ses thèmes.';
+
+  @override
+  String get communityThemeReportPublic =>
+      'Tout le monde pourra voir votre signalement.';
+
+  @override
+  String get communityThemeReportAction => 'Signaler';
+
+  @override
+  String get communityThemeReportError =>
+      'Impossible d\'envoyer le signalement';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Couleur système';
 
   @override

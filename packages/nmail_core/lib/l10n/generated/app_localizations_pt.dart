@@ -525,6 +525,43 @@ class AppLocalizationsPt extends AppLocalizations {
   String get communityThemeMuteError => 'Não foi possível silenciar este autor';
 
   @override
+  String get communityThemeReport => 'Denunciar tema';
+
+  @override
+  String get communityThemeReportTitle => 'Denunciar este tema';
+
+  @override
+  String get communityThemeReportNudity => 'Nudez ou conteúdo sexual';
+
+  @override
+  String get communityThemeReportProfanity => 'Conteúdo ofensivo ou de ódio';
+
+  @override
+  String get communityThemeReportIllegal => 'Conteúdo ilegal';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Outro';
+
+  @override
+  String get communityThemeReportAuthor => 'Denunciar também o autor';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Abrange todo o conteúdo desta pessoa, não só os temas.';
+
+  @override
+  String get communityThemeReportPublic => 'Todos poderão ver a sua denúncia.';
+
+  @override
+  String get communityThemeReportAction => 'Denunciar';
+
+  @override
+  String get communityThemeReportError => 'Não foi possível enviar a denúncia';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Cor do sistema';
 
   @override
@@ -3544,6 +3581,43 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get communityThemeMuteError => 'Não foi possível silenciar este autor';
+
+  @override
+  String get communityThemeReport => 'Denunciar tema';
+
+  @override
+  String get communityThemeReportTitle => 'Denunciar este tema';
+
+  @override
+  String get communityThemeReportNudity => 'Nudez ou conteúdo sexual';
+
+  @override
+  String get communityThemeReportProfanity => 'Conteúdo ofensivo ou de ódio';
+
+  @override
+  String get communityThemeReportIllegal => 'Conteúdo ilegal';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Outro';
+
+  @override
+  String get communityThemeReportAuthor => 'Denunciar também o autor';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Abrange todo o conteúdo dessa pessoa, não só os temas.';
+
+  @override
+  String get communityThemeReportPublic => 'Todos poderão ver sua denúncia.';
+
+  @override
+  String get communityThemeReportAction => 'Denunciar';
+
+  @override
+  String get communityThemeReportError => 'Não foi possível enviar a denúncia';
 
   @override
   String get settingsBackgroundDefaultLabel => 'Cor do sistema';

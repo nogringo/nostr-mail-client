@@ -527,6 +527,45 @@ class AppLocalizationsDe extends AppLocalizations {
       'Autor konnte nicht stummgeschaltet werden';
 
   @override
+  String get communityThemeReport => 'Theme melden';
+
+  @override
+  String get communityThemeReportTitle => 'Dieses Theme melden';
+
+  @override
+  String get communityThemeReportNudity => 'Nacktheit oder sexuelle Inhalte';
+
+  @override
+  String get communityThemeReportProfanity =>
+      'Beleidigende oder hasserfüllte Inhalte';
+
+  @override
+  String get communityThemeReportIllegal => 'Illegale Inhalte';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Sonstiges';
+
+  @override
+  String get communityThemeReportAuthor => 'Auch den Autor melden';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Betrifft alle Inhalte dieser Person, nicht nur ihre Themes.';
+
+  @override
+  String get communityThemeReportPublic => 'Alle können deine Meldung sehen.';
+
+  @override
+  String get communityThemeReportAction => 'Melden';
+
+  @override
+  String get communityThemeReportError =>
+      'Meldung konnte nicht gesendet werden';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'Systemfarbe';
 
   @override

@@ -521,6 +521,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String get communityThemeMuteError => 'Couldn\'t mute this author';
 
   @override
+  String get communityThemeReport => 'Report theme';
+
+  @override
+  String get communityThemeReportTitle => 'Report this theme';
+
+  @override
+  String get communityThemeReportNudity => 'Nudity or sexual content';
+
+  @override
+  String get communityThemeReportProfanity => 'Offensive or hateful content';
+
+  @override
+  String get communityThemeReportIllegal => 'Illegal content';
+
+  @override
+  String get communityThemeReportSpam => 'Spam';
+
+  @override
+  String get communityThemeReportOther => 'Other';
+
+  @override
+  String get communityThemeReportAuthor => 'Also report the author';
+
+  @override
+  String get communityThemeReportAuthorHint =>
+      'Covers everything they post, not just their themes.';
+
+  @override
+  String get communityThemeReportPublic =>
+      'Everyone will be able to see your report.';
+
+  @override
+  String get communityThemeReportAction => 'Report';
+
+  @override
+  String get communityThemeReportError => 'Couldn\'t send the report';
+
+  @override
   String get settingsBackgroundDefaultLabel => 'System color';
 
   @override

@@ -1018,6 +1018,78 @@ abstract class AppLocalizations {
   /// **'Couldn\'t mute this author'**
   String get communityThemeMuteError;
 
+  /// Menu item on a community theme page that opens the dialog reporting the theme (NIP-56)
+  ///
+  /// In en, this message translates to:
+  /// **'Report theme'**
+  String get communityThemeReport;
+
+  /// Title of the dialog where the user picks why they report a community theme
+  ///
+  /// In en, this message translates to:
+  /// **'Report this theme'**
+  String get communityThemeReportTitle;
+
+  /// Report reason for a community theme: nudity or sexual content
+  ///
+  /// In en, this message translates to:
+  /// **'Nudity or sexual content'**
+  String get communityThemeReportNudity;
+
+  /// Report reason for a community theme: profanity, offensive or hateful content
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive or hateful content'**
+  String get communityThemeReportProfanity;
+
+  /// Report reason for a community theme: illegal content
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal content'**
+  String get communityThemeReportIllegal;
+
+  /// Report reason for a community theme: spam
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get communityThemeReportSpam;
+
+  /// Report reason for a community theme that fits no other reason
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get communityThemeReportOther;
+
+  /// Checkbox in the report dialog of a community theme that also reports the theme's author (a NIP-56 profile report)
+  ///
+  /// In en, this message translates to:
+  /// **'Also report the author'**
+  String get communityThemeReportAuthor;
+
+  /// Subtitle of the checkbox that also reports the author of a community theme: other clients may then act on all the author's content
+  ///
+  /// In en, this message translates to:
+  /// **'Covers everything they post, not just their themes.'**
+  String get communityThemeReportAuthorHint;
+
+  /// Notice in the report dialog: reports are public Nostr events signed by the user
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone will be able to see your report.'**
+  String get communityThemeReportPublic;
+
+  /// Confirm button of the dialog that reports a community theme
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get communityThemeReportAction;
+
+  /// Error toast when reporting a community theme fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send the report'**
+  String get communityThemeReportError;
+
   /// Accessibility label for the background swatch that follows the device system accent color
   ///
   /// In en, this message translates to:

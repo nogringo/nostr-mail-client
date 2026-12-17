@@ -496,6 +496,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get communityThemeMuteError => '无法屏蔽此作者';
 
   @override
+  String get communityThemeReport => '举报主题';
+
+  @override
+  String get communityThemeReportTitle => '举报此主题';
+
+  @override
+  String get communityThemeReportNudity => '裸露或色情内容';
+
+  @override
+  String get communityThemeReportProfanity => '冒犯性或仇恨内容';
+
+  @override
+  String get communityThemeReportIllegal => '违法内容';
+
+  @override
+  String get communityThemeReportSpam => '垃圾信息';
+
+  @override
+  String get communityThemeReportOther => '其他';
+
+  @override
+  String get communityThemeReportAuthor => '同时举报作者';
+
+  @override
+  String get communityThemeReportAuthorHint => '针对此人发布的所有内容，而不仅是主题。';
+
+  @override
+  String get communityThemeReportPublic => '所有人都能看到你的举报。';
+
+  @override
+  String get communityThemeReportAction => '举报';
+
+  @override
+  String get communityThemeReportError => '无法发送举报';
+
+  @override
   String get settingsBackgroundDefaultLabel => '系统颜色';
 
   @override

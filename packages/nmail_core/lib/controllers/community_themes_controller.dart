@@ -3,6 +3,7 @@ import 'package:get_it/get_it.dart';
 import 'package:ndk/ndk.dart';
 
 import 'package:nmail_core/config/nostr_config.dart';
+import 'package:nmail_core/controllers/community_theme_report_controller.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/models/community_theme.dart';
 import 'package:nmail_core/models/theme_color_family.dart';
@@ -47,6 +48,12 @@ class CommunityThemesController extends ChangeNotifier {
 
   /// Authors the user muted (NIP-51 kind 10000), in this client or another.
   var _muted = <String>{};
+
+  /// Addresses in the user's NIP-56 reports, so every version stays hidden.
+  var _reportedThemes = <String>{};
+
+  /// Authors the user reported as a person, not only for one post.
+  var _reportedAuthors = <String>{};
 
   /// Authors the user follows (NIP-02), whose images show without a tap.
   var _follows = <String>{};
@@ -148,6 +155,7 @@ class CommunityThemesController extends ChangeNotifier {
     final ndk = GetIt.I<Ndk>();
     try {
       await _readMuted(ndk);
+      await _readReports(ndk);
       _follows = await readFollows();
       final cached = await ndk.config.cache
           .loadEvents(kinds: [CommunityTheme.kind])
@@ -197,6 +205,40 @@ class CommunityThemesController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void hideReported(CommunityTheme theme, {required bool author}) {
+    _reportedThemes = {..._reportedThemes, theme.address};
+    if (author) _reportedAuthors = {..._reportedAuthors, theme.pubkey};
+    themes.removeWhere(_isReported);
+    notifyListeners();
+  }
+
+  bool _isReported(CommunityTheme theme) =>
+      _reportedThemes.contains(theme.address) ||
+      _reportedAuthors.contains(theme.pubkey);
+
+  /// Reads the cache only, so cached themes do not wait on relays.
+  Future<void> _readReports(Ndk ndk) async {
+    final pubkey = ndk.accounts.getPublicKey();
+    if (pubkey == null) return;
+    try {
+      final reports = await ndk.config.cache.loadEvents(
+        pubKeys: [pubkey],
+        kinds: [CommunityThemeReportController.kind],
+      );
+      final tags = reports.expand((report) => report.tags).toList();
+      _reportedThemes = {
+        for (final tag in tags)
+          if (tag.length > 1 && tag[0] == 'a') tag[1],
+      };
+      _reportedAuthors = {
+        for (final tag in tags)
+          if (tag.length > 2 && tag[0] == 'p' && tag[2].isNotEmpty) tag[1],
+      };
+    } catch (_) {
+      // Themes still load without the reports.
+    }
+  }
+
   /// Reads the cache only, so cached themes do not wait on relays.
   Future<void> _readMuted(Ndk ndk) async {
     final pubkey = ndk.accounts.getPublicKey();
@@ -215,20 +257,24 @@ class CommunityThemesController extends ChangeNotifier {
     }
   }
 
-  /// Refreshes the mute and follow lists.
+  /// Refreshes the mute and follow lists and the user's reports.
   Future<void> _refreshLists(Ndk ndk) async {
     final pubkey = ndk.accounts.getPublicKey();
     if (pubkey == null) return;
     final outbox = await GetIt.I<NostrMailService>().getOutboxRelays();
     if (outbox.isNotEmpty) {
       try {
-        // The query writes the lists to the cache [_readMuted] and
+        // The query writes to the cache [_readMuted], [_readReports] and
         // [readFollows] read. Relays keep one event per replaceable kind.
         await ndk.requests
             .query(
-              name: 'mute-and-follow-lists',
+              name: 'mute-and-follow-lists-and-reports',
               filter: Filter(
-                kinds: [Nip51List.kMute, ContactList.kKind],
+                kinds: [
+                  Nip51List.kMute,
+                  ContactList.kKind,
+                  CommunityThemeReportController.kind,
+                ],
                 authors: [pubkey],
               ),
               explicitRelays: outbox,
@@ -241,15 +287,17 @@ class CommunityThemesController extends ChangeNotifier {
       }
     }
     await _readMuted(ndk);
+    await _readReports(ndk);
     _follows = await readFollows();
   }
 
   void _show(List<Nip01Event> events) {
     // Before dropping copies, so a copy by someone else is kept.
     final unmuted = events.where((event) => !_muted.contains(event.pubKey));
+    // After dropping copies, so a copy of a reported theme stays hidden.
     themes = CommunityTheme.withoutCopies(
       CommunityTheme.latest(unmuted.toList()),
-    );
+    ).where((theme) => !_isReported(theme)).toList();
     notifyListeners();
   }
 }
