@@ -30,6 +30,7 @@ import 'package:nmail_core/views/inbox/widgets/email_tags_submenu.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
 import '../../../widgets/closes_menu_on_back.dart';
 import '../../../widgets/controller_builder.dart';
+import '../../../widgets/overflow_tooltip_text.dart';
 import '../../../widgets/selectable_avatar.dart';
 import '../../../widgets/tag_chips.dart';
 
@@ -186,17 +187,8 @@ class EmailTile extends StatelessWidget {
   // place once metadata loads or the contact changes.
   String get _displayName => _displayPersons.map(emailPersonName).join(', ');
 
-  Widget _buildDisplayNameText(TextStyle style) {
-    return Tooltip(
-      message: _displayName,
-      child: Text(
-        _displayName,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: style,
-      ),
-    );
-  }
+  Widget _buildDisplayNameText(TextStyle style) =>
+      OverflowTooltipText(_displayName, style: style);
 
   String _subject(AppLocalizations l) {
     if (email.subject.isNotEmpty) return email.subject;

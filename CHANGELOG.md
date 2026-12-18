@@ -17,6 +17,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 ### Changed
 
 - Show the badge of the requests waiting for your signer only once a request has waited two seconds, so a signer that approves on its own no longer makes it blink. Once shown, the badge stays until no request is left.
+- Show the tooltip over a sender or recipient name in the email list only when the name is cut short, so it no longer covers the subject to repeat a name already in full view.
 
 ## [0.22.0]
 
