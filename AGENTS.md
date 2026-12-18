@@ -213,6 +213,7 @@ Current route model:
 - Authenticated shell routes live under a `ShellRoute` that renders `AuthShell`.
 - Folder routes are URL-driven: `/inbox`, `/sent`, `/archive`, `/trash`.
 - Email details are nested under folders as `/<folder>/email/:id`.
+- Each mailbox route sits in a `ShellRoute` of its own, whose navigator holds the list then the open email. `MailboxShell` lays it out: with the reading pane setting on (`SettingsController.readingPane`), a window at least 1200 px wide and any mailbox but requests, the list stays on the left and the navigator shows the open email beside it.
 - Scheduled mail: `/scheduled`.
 - Drafts: `/drafts`; a draft reopens in `/compose`.
 - Contacts: `/contacts`, `/contacts/form`.

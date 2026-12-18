@@ -1100,6 +1100,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get inboxCloseSearch => 'Suche schließen';
 
   @override
+  String get inboxShowReadingPane => 'Lesebereich einblenden';
+
+  @override
+  String get inboxHideReadingPane => 'Lesebereich ausblenden';
+
+  @override
+  String get inboxReadingPaneEmpty => 'E-Mail auswählen';
+
+  @override
   String get inboxSelectAll => 'Alle auswählen';
 
   @override

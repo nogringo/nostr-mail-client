@@ -37,6 +37,13 @@ class EmailTile extends StatelessWidget {
   final EmailSummary email;
   final VoidCallback onTap;
   final bool isSelected;
+
+  /// Shown in the reading pane beside the list.
+  final bool isOpen;
+
+  /// Sender, subject and preview on lines of their own whatever the window
+  /// width, for a list narrowed by a reading pane.
+  final bool isStacked;
   final VoidCallback? onToggleSelect;
 
   /// Selects everything between the last toggled row and this one. Wired to
@@ -56,6 +63,8 @@ class EmailTile extends StatelessWidget {
     required this.email,
     required this.onTap,
     this.isSelected = false,
+    this.isOpen = false,
+    this.isStacked = false,
     this.onToggleSelect,
     this.onExtendSelect,
     this.onReply,
@@ -293,7 +302,7 @@ class EmailTile extends StatelessWidget {
 
   Widget _buildRow(BuildContext context, EmailDeliveryController? delivery) {
     final l = AppLocalizations.of(context);
-    final isWide = ResponsiveHelper.isDesktop(context);
+    final isWide = !isStacked && ResponsiveHelper.isDesktop(context);
     final mailbox = GetIt.I<InboxController>().currentMailbox;
     final swipeRight = _swipeRight(l, mailbox);
     final colorScheme = Theme.of(context).colorScheme;
@@ -721,6 +730,7 @@ class EmailTile extends StatelessWidget {
         selected: isSelected,
         selectedColor: colorScheme.onSurface,
         selectedTileColor: colorScheme.primaryContainer.withValues(alpha: 0.3),
+        tileColor: isOpen ? colorScheme.secondaryContainer : null,
         onTap: () {
           if (_extendRequested) {
             onExtendSelect!();

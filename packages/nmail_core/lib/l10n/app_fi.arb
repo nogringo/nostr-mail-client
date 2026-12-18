@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "Hae kaikista viesteistä...",
   "inboxCloseSearch": "Sulje haku",
+  "inboxShowReadingPane": "Näytä lukuruutu",
+  "inboxHideReadingPane": "Piilota lukuruutu",
+  "inboxReadingPaneEmpty": "Valitse sähköposti",
   "inboxSelectAll": "Valitse kaikki",
   "inboxMoreActions": "Lisää toimintoja",
 

@@ -1102,6 +1102,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get inboxCloseSearch => 'Fechar pesquisa';
 
   @override
+  String get inboxShowReadingPane => 'Mostrar painel de leitura';
+
+  @override
+  String get inboxHideReadingPane => 'Ocultar painel de leitura';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Selecione um email';
+
+  @override
   String get inboxSelectAll => 'Selecionar tudo';
 
   @override
@@ -4157,6 +4166,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get inboxCloseSearch => 'Fechar pesquisa';
+
+  @override
+  String get inboxShowReadingPane => 'Mostrar painel de leitura';
+
+  @override
+  String get inboxHideReadingPane => 'Ocultar painel de leitura';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Selecione um e-mail';
 
   @override
   String get inboxSelectAll => 'Selecionar tudo';

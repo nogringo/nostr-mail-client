@@ -5,8 +5,10 @@ import 'package:nmail_core/views/email/email_controller.dart';
 
 import '../../app/routes/app_routes.dart';
 import '../../controllers/auth_controller.dart';
+import '../../controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
+import '../inbox/widgets/reading_pane_builder.dart';
 import 'widgets/delivery_banner.dart';
 import 'widgets/desktop_actions_bar.dart';
 import 'widgets/email_body_view.dart';
@@ -46,7 +48,10 @@ class EmailView extends StatelessWidget {
     final controller = EmailController.to;
 
     return ListenableBuilder(
-      listenable: controller,
+      listenable: Listenable.merge([
+        controller,
+        GetIt.I<SettingsController>().readingPane,
+      ]),
       builder: (context, _) {
         final l = AppLocalizations.of(context);
         final isWide = ResponsiveHelper.isNotMobile(context);
@@ -56,7 +61,10 @@ class EmailView extends StatelessWidget {
         // The bars stay up while the next email loads.
         return Scaffold(
           appBar: AppBar(
-            leading: BackButton(onPressed: () => _goBack(context, controller)),
+            // Beside its list an email is closed, not left for the list.
+            leading: ReadingPaneBuilder.isActive(context, controller.mailbox)
+                ? CloseButton(onPressed: () => _goBack(context, controller))
+                : BackButton(onPressed: () => _goBack(context, controller)),
             actions: const [SignerRequestsButton(), EmailNavigationButtons()],
             actionsPadding: .only(right: 8),
           ),

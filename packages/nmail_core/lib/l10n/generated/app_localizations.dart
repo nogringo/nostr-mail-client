@@ -1996,6 +1996,24 @@ abstract class AppLocalizations {
   /// **'Close search'**
   String get inboxCloseSearch;
 
+  /// Tooltip on the inbox toolbar button that opens emails beside the list instead of over it
+  ///
+  /// In en, this message translates to:
+  /// **'Show reading pane'**
+  String get inboxShowReadingPane;
+
+  /// Tooltip on the inbox toolbar button that goes back to opening emails over the list
+  ///
+  /// In en, this message translates to:
+  /// **'Hide reading pane'**
+  String get inboxHideReadingPane;
+
+  /// Placeholder in the reading pane beside the email list while no email is open
+  ///
+  /// In en, this message translates to:
+  /// **'Select an email'**
+  String get inboxReadingPaneEmpty;
+
   /// Action label in the selection toolbar to select every visible email
   ///
   /// In en, this message translates to:

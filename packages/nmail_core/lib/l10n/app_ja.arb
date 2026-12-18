@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "すべてのメールを検索...",
   "inboxCloseSearch": "検索を閉じる",
+  "inboxShowReadingPane": "閲覧ウィンドウを表示",
+  "inboxHideReadingPane": "閲覧ウィンドウを非表示",
+  "inboxReadingPaneEmpty": "メールを選択",
   "inboxSelectAll": "すべて選択",
   "inboxMoreActions": "その他の操作",
 

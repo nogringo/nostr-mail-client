@@ -41,6 +41,9 @@ import '../../views/email/email_controller.dart';
 import '../../views/email/email_view.dart';
 import '../../views/identity/create_identity_view.dart';
 import '../../views/inbox/inbox_view.dart';
+import '../../views/inbox/mailbox_shell.dart';
+import '../../views/inbox/widgets/reading_pane_builder.dart';
+import '../../views/inbox/widgets/reading_pane_empty.dart';
 import '../../views/inbox/request_sender_view.dart';
 import '../../views/nostr/profile_share_view.dart';
 import '../../views/onboarding/onboarding_view.dart';
@@ -431,32 +434,60 @@ class AppRouter {
   /// nested child means `context.go('/<mailbox>/email/<id>')` updates the URL
   /// and pushes EmailView on top of the mailbox in the navigator stack, so
   /// `pop()` returns to the mailbox naturally.
-  static GoRoute _mailboxRoute(
+  ///
+  /// That stack is a navigator of its own, which [MailboxShell] lays out
+  /// beside the list when the mailbox has a reading pane.
+  static ShellRoute _mailboxRoute(
     String path,
     Mailbox Function(GoRouterState state) mailboxOf, {
     List<RouteBase> routes = const [],
   }) {
-    return GoRoute(
-      path: path,
+    return ShellRoute(
+      observers: [shellBackObserver.nested()],
       // Mailboxes are lateral peers (tab-like), not a hierarchy. Skip the
       // default slide so switching between them is instant. The nested
       // email child keeps the default transition.
-      pageBuilder: (_, state) => NoTransitionPage(
+      pageBuilder: (_, state, child) => NoTransitionPage(
         key: state.pageKey,
-        child: InboxView(mailbox: mailboxOf(state)),
+        child: MailboxShell(
+          mailbox: mailboxOf(state),
+          openEmailId: state.pathParameters['id'],
+          child: child,
+        ),
       ),
       routes: [
         GoRoute(
-          path: AppRoutes.emailSegment,
-          onExit: _leaveEmail,
-          builder: (_, state) {
-            final id = state.pathParameters['id']!;
-            _ensureEmailController(id, mailboxOf(state), extra: state.extra);
-            // go_router keeps the page when only :id changes.
-            return EmailView(key: ValueKey(id));
+          path: path,
+          pageBuilder: (_, state) {
+            final mailbox = mailboxOf(state);
+            return NoTransitionPage(
+              key: state.pageKey,
+              child: ReadingPaneBuilder(
+                mailbox: mailbox,
+                builder: (_, hasReadingPane) => hasReadingPane
+                    ? const ReadingPaneEmpty()
+                    : InboxView(mailbox: mailbox),
+              ),
+            );
           },
+          routes: [
+            GoRoute(
+              path: AppRoutes.emailSegment,
+              onExit: _leaveEmail,
+              builder: (_, state) {
+                final id = state.pathParameters['id']!;
+                _ensureEmailController(
+                  id,
+                  mailboxOf(state),
+                  extra: state.extra,
+                );
+                // go_router keeps the page when only :id changes.
+                return EmailView(key: ValueKey(id));
+              },
+            ),
+            ...routes,
+          ],
         ),
-        ...routes,
       ],
     );
   }

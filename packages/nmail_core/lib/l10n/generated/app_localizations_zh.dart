@@ -1011,6 +1011,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inboxCloseSearch => '关闭搜索';
 
   @override
+  String get inboxShowReadingPane => '显示阅读窗格';
+
+  @override
+  String get inboxHideReadingPane => '隐藏阅读窗格';
+
+  @override
+  String get inboxReadingPaneEmpty => '选择一封邮件';
+
+  @override
   String get inboxSelectAll => '全选';
 
   @override

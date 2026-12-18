@@ -9,6 +9,21 @@ import 'package:flutter/widgets.dart';
 /// told Android that a back over a lone page with a selection leaves the app.
 class ShellBackObserver extends NavigatorObserver {
   Route<dynamic>? _top;
+  final _nested = <ShellBackObserver>[];
+
+  /// For a navigator nested in the shell, whose top page counts as well.
+  ShellBackObserver nested() {
+    final observer = ShellBackObserver();
+    _nested.add(observer);
+    return observer;
+  }
+
+  bool get _topHoldsBack {
+    final top = _top;
+    return top != null &&
+        top.isActive &&
+        top.popDisposition == RoutePopDisposition.doNotPop;
+  }
 
   @override
   void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
@@ -21,12 +36,10 @@ class ShellBackObserver extends NavigatorObserver {
     if (lifecycle == null || lifecycle == AppLifecycleState.detached) {
       return true;
     }
-    final top = _top;
     SystemNavigator.setFrameworkHandlesBack(
       notification.canHandlePop ||
-          (top != null &&
-              top.isActive &&
-              top.popDisposition == RoutePopDisposition.doNotPop),
+          _topHoldsBack ||
+          _nested.any((observer) => observer._topHoldsBack),
     );
     return true;
   }

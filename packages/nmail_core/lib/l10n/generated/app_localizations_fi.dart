@@ -1094,6 +1094,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get inboxCloseSearch => 'Sulje haku';
 
   @override
+  String get inboxShowReadingPane => 'Näytä lukuruutu';
+
+  @override
+  String get inboxHideReadingPane => 'Piilota lukuruutu';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Valitse sähköposti';
+
+  @override
   String get inboxSelectAll => 'Valitse kaikki';
 
   @override

@@ -1023,6 +1023,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inboxCloseSearch => '検索を閉じる';
 
   @override
+  String get inboxShowReadingPane => '閲覧ウィンドウを表示';
+
+  @override
+  String get inboxHideReadingPane => '閲覧ウィンドウを非表示';
+
+  @override
+  String get inboxReadingPaneEmpty => 'メールを選択';
+
+  @override
   String get inboxSelectAll => 'すべて選択';
 
   @override

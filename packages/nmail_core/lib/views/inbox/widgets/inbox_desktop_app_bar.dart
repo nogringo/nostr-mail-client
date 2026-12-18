@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../../controllers/inbox_controller.dart';
+import '../../../controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/utils/mailbox_title.dart';
+import 'reading_pane_builder.dart';
 import 'search_field.dart';
 import 'selection_actions_bar.dart';
 
@@ -15,6 +17,7 @@ class InboxDesktopAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final settings = GetIt.I<SettingsController>();
 
     return ListenableBuilder(
       listenable: controller,
@@ -66,6 +69,19 @@ class InboxDesktopAppBar extends StatelessWidget {
                   tooltip: l.inboxSync,
                   onPressed: controller.isSyncing ? null : controller.sync,
                 ),
+                if (ReadingPaneBuilder.fits(context, controller.currentMailbox))
+                  ValueListenableBuilder(
+                    valueListenable: settings.readingPane,
+                    builder: (context, hasReadingPane, _) => IconButton(
+                      isSelected: hasReadingPane,
+                      icon: const Icon(Icons.vertical_split_outlined),
+                      selectedIcon: const Icon(Icons.vertical_split),
+                      tooltip: hasReadingPane
+                          ? l.inboxHideReadingPane
+                          : l.inboxShowReadingPane,
+                      onPressed: () => settings.setReadingPane(!hasReadingPane),
+                    ),
+                  ),
               ],
             ],
           );

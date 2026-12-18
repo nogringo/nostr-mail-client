@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 class ResponsiveBreakpoints {
   static const double mobile = 600;
   static const double tablet = 900;
+
+  /// Narrower, an email list and its reading pane no longer fit side by side.
+  static const double readingPane = 1200;
 }
 
 class ResponsiveHelper {

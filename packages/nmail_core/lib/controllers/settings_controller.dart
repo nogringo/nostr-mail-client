@@ -37,6 +37,7 @@ class SettingsController {
   static const localeKey = 'locale';
   static const _debugToolsUnlockedKey = 'debug_tools_unlocked';
   static const _screenSecurityKey = 'screen_security';
+  static const _readingPaneKey = 'reading_pane';
   static const _downloadLimitAllowedKey = 'download_limit_allowed';
   static const _downloadLimitUnknownKey = 'download_limit_unknown';
   static const _noDownloadLimit = -1;
@@ -45,6 +46,10 @@ class SettingsController {
 
   final alwaysLoadImages = ValueNotifier(false);
   final screenSecurity = ValueNotifier(false);
+
+  /// Shows the open email beside the list of its mailbox, on a window wide
+  /// enough for both.
+  final readingPane = ValueNotifier(false);
   final dohServer = ValueNotifier(defaultDohServer);
 
   /// Bytes of an email's Blossom body downloaded on its own on this device,
@@ -116,6 +121,7 @@ class SettingsController {
     for (final notifier in <ChangeNotifier>[
       alwaysLoadImages,
       screenSecurity,
+      readingPane,
       dohServer,
       downloadLimitAllowed,
       downloadLimitUnknown,
@@ -153,10 +159,12 @@ class SettingsController {
       _storageService.getSetting<String>(ThemeService.communityThemeKey),
       _storageService.getSetting<bool>(_screenSecurityKey),
       _storageService.getSetting<List>(_tiledBackgroundsKey),
+      _storageService.getSetting<bool>(_readingPaneKey),
     ]);
 
     alwaysLoadImages.value = (results[0] as bool?) ?? false;
     screenSecurity.value = (results[10] as bool?) ?? false;
+    readingPane.value = (results[12] as bool?) ?? false;
     await ScreenSecurity.apply(screenSecurity.value);
     emailSignature.value = _cachedSignature;
 
@@ -248,6 +256,11 @@ class SettingsController {
   Future<void> setAlwaysLoadImages(bool value) async {
     alwaysLoadImages.value = value;
     await _storageService.saveSetting(_alwaysLoadImagesKey, value);
+  }
+
+  Future<void> setReadingPane(bool value) async {
+    readingPane.value = value;
+    await _storageService.saveSetting(_readingPaneKey, value);
   }
 
   /// What [setDownloadLimitAllowed] and [setDownloadLimitUnknown] saved on
@@ -631,6 +644,7 @@ class SettingsController {
 
     // Reset in-memory state
     alwaysLoadImages.value = false;
+    readingPane.value = false;
     dohServer.value = defaultDohServer;
     downloadLimitAllowed.value = defaultDownloadLimitAllowed;
     downloadLimitUnknown.value = defaultDownloadLimitUnknown;

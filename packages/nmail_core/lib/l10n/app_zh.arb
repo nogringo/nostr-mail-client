@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "搜索所有邮件...",
   "inboxCloseSearch": "关闭搜索",
+  "inboxShowReadingPane": "显示阅读窗格",
+  "inboxHideReadingPane": "隐藏阅读窗格",
+  "inboxReadingPaneEmpty": "选择一封邮件",
   "inboxSelectAll": "全选",
   "inboxMoreActions": "更多操作",
 

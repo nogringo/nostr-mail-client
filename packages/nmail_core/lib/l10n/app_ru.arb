@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "Поиск по всем письмам...",
   "inboxCloseSearch": "Закрыть поиск",
+  "inboxShowReadingPane": "Показать область чтения",
+  "inboxHideReadingPane": "Скрыть область чтения",
+  "inboxReadingPaneEmpty": "Выберите письмо",
   "inboxSelectAll": "Выделить всё",
   "inboxMoreActions": "Больше действий",
 

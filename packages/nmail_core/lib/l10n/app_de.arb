@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "Alle E-Mails durchsuchen...",
   "inboxCloseSearch": "Suche schließen",
+  "inboxShowReadingPane": "Lesebereich einblenden",
+  "inboxHideReadingPane": "Lesebereich ausblenden",
+  "inboxReadingPaneEmpty": "E-Mail auswählen",
   "inboxSelectAll": "Alle auswählen",
   "inboxMoreActions": "Weitere Aktionen",
 

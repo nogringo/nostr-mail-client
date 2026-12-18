@@ -24,6 +24,7 @@ import 'widgets/mailbox_empty_state.dart';
 import 'widgets/pending_senders_banner.dart';
 import 'widgets/requests_banner.dart';
 import 'widgets/requests_sender_list.dart';
+import 'widgets/reveals_open_row.dart';
 import 'widgets/search_field.dart';
 import 'widgets/selection_actions_bar.dart';
 import 'widgets/spam_banner.dart';
@@ -38,7 +39,18 @@ class InboxView extends StatelessWidget {
   /// behaviors) stays driven by the controller.
   final Mailbox mailbox;
 
-  const InboxView({super.key, required this.mailbox});
+  /// The list is a column beside the open email, not the whole page.
+  final bool hasReadingPane;
+
+  /// The email the reading pane shows, if any.
+  final String? openEmailId;
+
+  const InboxView({
+    super.key,
+    required this.mailbox,
+    this.hasReadingPane = false,
+    this.openEmailId,
+  });
 
   InboxController get controller => GetIt.I<InboxController>();
 
@@ -74,26 +86,31 @@ class InboxView extends StatelessWidget {
                         itemCount: controller.emails.length,
                         itemBuilder: (context, index) {
                           final email = controller.emails[index];
-                          return EmailTile(
+                          return RevealsOpenRow(
                             key: ValueKey(email.id),
-                            email: email,
-                            onTap: () => context.go(
-                              AppRoutes.emailPath(mailbox, email.id),
+                            isOpen: email.id == openEmailId,
+                            child: EmailTile(
+                              email: email,
+                              onTap: () => context.go(
+                                AppRoutes.emailPath(mailbox, email.id),
+                              ),
+                              isSelected: controller.isSelected(email.id),
+                              isOpen: email.id == openEmailId,
+                              isStacked: hasReadingPane,
+                              onToggleSelect: () =>
+                                  controller.toggleSelection(email.id),
+                              onExtendSelect: () =>
+                                  controller.extendSelectionTo(email.id),
+                              onReply: () => _replyTo(context, email),
+                              onForward: () => _forward(context, email),
+                              onDelete: () => _deleteEmail(context, email),
+                              onArchive: () => _archiveEmail(context, email),
+                              onRestore: () => _restoreEmail(context, email),
+                              onMoveTo: () => _moveEmail(context, email),
+                              onTag: () => _tagEmail(context, email),
+                              onSenderVerdict: (verdict) =>
+                                  _setSenderVerdict(context, email, verdict),
                             ),
-                            isSelected: controller.isSelected(email.id),
-                            onToggleSelect: () =>
-                                controller.toggleSelection(email.id),
-                            onExtendSelect: () =>
-                                controller.extendSelectionTo(email.id),
-                            onReply: () => _replyTo(context, email),
-                            onForward: () => _forward(context, email),
-                            onDelete: () => _deleteEmail(context, email),
-                            onArchive: () => _archiveEmail(context, email),
-                            onRestore: () => _restoreEmail(context, email),
-                            onMoveTo: () => _moveEmail(context, email),
-                            onTag: () => _tagEmail(context, email),
-                            onSenderVerdict: (verdict) =>
-                                _setSenderVerdict(context, email, verdict),
                           );
                         },
                       ),

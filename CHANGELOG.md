@@ -10,6 +10,10 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 
 ## [Unreleased]
 
+### Added
+
+- Read an email beside the list it comes from on a window at least 1200 px wide: the reading pane button of the list toolbar keeps the list on the left and opens the email on the right, and the up and down arrow keys move from one email to the next. Requests, drafts and scheduled emails open as before.
+
 ### Changed
 
 - Show the badge of the requests waiting for your signer only once a request has waited two seconds, so a signer that approves on its own no longer makes it blink. Once shown, the badge stays until no request is left.

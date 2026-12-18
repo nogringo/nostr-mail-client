@@ -1107,6 +1107,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get inboxCloseSearch => 'Закрыть поиск';
 
   @override
+  String get inboxShowReadingPane => 'Показать область чтения';
+
+  @override
+  String get inboxHideReadingPane => 'Скрыть область чтения';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Выберите письмо';
+
+  @override
   String get inboxSelectAll => 'Выделить всё';
 
   @override

@@ -1099,6 +1099,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inboxCloseSearch => 'Cerrar búsqueda';
 
   @override
+  String get inboxShowReadingPane => 'Mostrar panel de lectura';
+
+  @override
+  String get inboxHideReadingPane => 'Ocultar panel de lectura';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Selecciona un correo';
+
+  @override
   String get inboxSelectAll => 'Seleccionar todo';
 
   @override

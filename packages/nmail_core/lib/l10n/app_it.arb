@@ -387,6 +387,9 @@
   },
   "inboxSearchHint": "Cerca in tutte le email...",
   "inboxCloseSearch": "Chiudi ricerca",
+  "inboxShowReadingPane": "Mostra riquadro di lettura",
+  "inboxHideReadingPane": "Nascondi riquadro di lettura",
+  "inboxReadingPaneEmpty": "Seleziona un'email",
   "inboxSelectAll": "Seleziona tutto",
   "inboxMoreActions": "Altre azioni",
 

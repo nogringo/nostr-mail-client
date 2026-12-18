@@ -1107,6 +1107,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get inboxCloseSearch => 'Fermer la recherche';
 
   @override
+  String get inboxShowReadingPane => 'Afficher le volet de lecture';
+
+  @override
+  String get inboxHideReadingPane => 'Masquer le volet de lecture';
+
+  @override
+  String get inboxReadingPaneEmpty => 'Sélectionnez un e-mail';
+
+  @override
   String get inboxSelectAll => 'Tout sélectionner';
 
   @override
