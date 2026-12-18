@@ -10,7 +10,7 @@ import 'package:nmail_core/models/signer_request_action.dart';
 
 /// Requests the logged account's external signer has not answered yet.
 class SignerRequestsController extends ChangeNotifier {
-  SignerRequestsController() {
+  SignerRequestsController({this.overdueAfter = const Duration(seconds: 2)}) {
     _follow(_ndk.accounts.getLoggedAccount());
     _authSubscription = _ndk.accounts.authStateChanges.listen(_follow);
   }
@@ -19,9 +19,17 @@ class SignerRequestsController extends ChangeNotifier {
 
   StreamSubscription<Account?>? _authSubscription;
   StreamSubscription<List<PendingSignerRequest>>? _requestsSubscription;
+  Timer? _overdueTimer;
   Account? _account;
 
+  /// A signer that answers on its own does so well within this.
+  final Duration overdueAfter;
+
   List<PendingSignerRequest> requests = const [];
+
+  /// Whether a request has waited past [overdueAfter]. Stays true until none
+  /// is left, so a queue the signer works through does not blink.
+  bool isOverdue = false;
 
   int get count => requests.length;
 
@@ -53,13 +61,32 @@ class SignerRequestsController extends ChangeNotifier {
 
   void _follow(Account? account) {
     _requestsSubscription?.cancel();
+    if (account?.pubkey != _account?.pubkey) isOverdue = false;
     _account = account;
     // The stream only reports changes, so start from what is already waiting.
-    requests = account?.pendingRequests ?? const [];
-    _requestsSubscription = account?.pendingRequestsStream.listen((pending) {
-      requests = pending;
-      notifyListeners();
-    });
+    _update(account?.pendingRequests ?? const []);
+    _requestsSubscription = account?.pendingRequestsStream.listen(_update);
+  }
+
+  void _update(List<PendingSignerRequest> pending) {
+    requests = pending;
+    _overdueTimer?.cancel();
+    if (pending.isEmpty) {
+      isOverdue = false;
+    } else if (!isOverdue) {
+      final oldest = pending
+          .map((request) => request.createdAt)
+          .reduce((a, b) => a.isBefore(b) ? a : b);
+      final wait = oldest.add(overdueAfter).difference(DateTime.now());
+      if (wait > Duration.zero) {
+        _overdueTimer = Timer(wait, () {
+          isOverdue = true;
+          notifyListeners();
+        });
+      } else {
+        isOverdue = true;
+      }
+    }
     notifyListeners();
   }
 
@@ -67,6 +94,7 @@ class SignerRequestsController extends ChangeNotifier {
   void dispose() {
     _authSubscription?.cancel();
     _requestsSubscription?.cancel();
+    _overdueTimer?.cancel();
     super.dispose();
   }
 }

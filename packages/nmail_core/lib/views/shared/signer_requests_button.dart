@@ -10,7 +10,7 @@ import 'package:nmail_core/widgets/controller_builder.dart';
 import 'layout_constants.dart';
 
 /// Counts the requests waiting on the account's external signer and opens a
-/// menu to cancel them. Takes no space while nothing waits.
+/// menu to cancel them. Takes no space until one has waited for a moment.
 class SignerRequestsButton extends StatelessWidget {
   /// For an app bar.
   const SignerRequestsButton({super.key, this.hideOnWideScreens = true})
@@ -37,7 +37,7 @@ class SignerRequestsButton extends StatelessWidget {
       create: SignerRequestsController.new,
       builder: (context, controller) {
         // Dropping the anchor also closes its menu once the last request ends.
-        if (controller.count == 0) return const SizedBox.shrink();
+        if (!controller.isOverdue) return const SizedBox.shrink();
 
         final l = AppLocalizations.of(context);
         final colorScheme = Theme.of(context).colorScheme;

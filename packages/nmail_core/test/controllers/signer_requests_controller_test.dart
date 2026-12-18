@@ -41,15 +41,26 @@ class _PendingSigner extends FakeEventSigner {
   }
 }
 
-PendingSignerRequest _request(String id, SignerMethod method) =>
-    PendingSignerRequest(
-      id: id,
-      method: method,
-      createdAt: DateTime(2026),
-      signerPubkey: 'a' * 64,
-    );
+PendingSignerRequest _request(
+  String id,
+  SignerMethod method, {
+  DateTime? createdAt,
+}) => PendingSignerRequest(
+  id: id,
+  method: method,
+  createdAt: createdAt ?? DateTime(2026),
+  signerPubkey: 'a' * 64,
+);
+
+PendingSignerRequest _freshRequest(String id) =>
+    _request(id, SignerMethod.signEvent, createdAt: DateTime.now());
 
 Future<void> _settle() => Future<void>.delayed(Duration.zero);
+
+const _overdueAfter = Duration(milliseconds: 100);
+
+Future<void> _passOverdueDelay() =>
+    Future<void>.delayed(_overdueAfter + const Duration(milliseconds: 50));
 
 void main() {
   late Ndk ndk;
@@ -131,5 +142,61 @@ void main() {
     other.add(_request('2', SignerMethod.nip44Encrypt));
     await _settle();
     expect(controller.countsByAction, {SignerRequestAction.encrypt: 1});
+  });
+
+  test('is overdue at once for a request that already waited', () {
+    ndk.accounts.loginExternalSigner(
+      signer: _PendingSigner('a' * 64, [_request('1', SignerMethod.signEvent)]),
+    );
+
+    controller = SignerRequestsController(overdueAfter: _overdueAfter);
+
+    expect(controller.isOverdue, isTrue);
+  });
+
+  test('becomes overdue once a new request has waited the delay', () async {
+    final signer = _PendingSigner('a' * 64);
+    ndk.accounts.loginExternalSigner(signer: signer);
+    controller = SignerRequestsController(overdueAfter: _overdueAfter);
+
+    signer.add(_freshRequest('1'));
+    await _settle();
+    expect(controller.count, 1);
+    expect(controller.isOverdue, isFalse);
+
+    await _passOverdueDelay();
+    expect(controller.isOverdue, isTrue);
+  });
+
+  test('never becomes overdue for a request answered in time', () async {
+    final signer = _PendingSigner('a' * 64);
+    ndk.accounts.loginExternalSigner(signer: signer);
+    controller = SignerRequestsController(overdueAfter: _overdueAfter);
+    var wasOverdue = false;
+    controller.addListener(() => wasOverdue |= controller.isOverdue);
+
+    signer.add(_freshRequest('1'));
+    await _settle();
+    signer.cancelRequest('1');
+    await _passOverdueDelay();
+
+    expect(wasOverdue, isFalse);
+  });
+
+  test('stays overdue until no request is left', () async {
+    final signer = _PendingSigner('a' * 64, [
+      _request('1', SignerMethod.signEvent),
+    ]);
+    ndk.accounts.loginExternalSigner(signer: signer);
+    controller = SignerRequestsController(overdueAfter: _overdueAfter);
+
+    signer.add(_freshRequest('2'));
+    signer.cancelRequest('1');
+    await _settle();
+    expect(controller.isOverdue, isTrue);
+
+    signer.cancelRequest('2');
+    await _settle();
+    expect(controller.isOverdue, isFalse);
   });
 }
