@@ -8,6 +8,12 @@ When preparing a release, write the notes for the new version under a `## [x.y.z
 
 Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github.com/nogringo/nostr-mail-client/releases).
 
+## [Unreleased]
+
+### Changed
+
+- Show the badge of the requests waiting for your signer only once a request has waited two seconds, so a signer that approves on its own no longer makes it blink. Once shown, the badge stays until no request is left.
+
 ## [0.22.0]
 
 ### Added
