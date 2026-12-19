@@ -29,10 +29,9 @@ class StorageUsageBar extends StatelessWidget {
               )
             : LayoutBuilder(
                 builder: (context, constraints) {
-                  final widths = _segmentWidths(
-                    [for (final segment in shown) segment.bytes],
-                    constraints.maxWidth - _gap * (shown.length - 1),
-                  );
+                  final widths = _segmentWidths([
+                    for (final segment in shown) segment.bytes,
+                  ], constraints.maxWidth - _gap * (shown.length - 1));
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: _gap,
