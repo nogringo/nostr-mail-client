@@ -5,6 +5,13 @@ import 'dart:ui' show TextRange;
 final _token = RegExp(r'[\p{L}\p{N}][\p{L}\p{N}\u0300-\u036f]*', unicode: true);
 final _combiningMark = RegExp(r'[\u0300-\u036f]');
 
+// Left out: scripts where one or two characters make a full word and the next
+// one follows without a space, such as Chinese, Japanese and Korean.
+final _shortWord = RegExp(
+  r'^[\p{Script=Latin}\p{Script=Cyrillic}\p{N}]{1,2}$',
+  unicode: true,
+);
+
 const _accented = {
   'a': 'àáâãäåāăą',
   'c': 'çćĉċč',
@@ -44,16 +51,24 @@ List<String> _tokensOf(String text) => [
 /// Where [text] holds the words of the search [query], found as the mail
 /// index finds them: whole words whatever their case and accents, the last
 /// word of each term standing for any word it starts.
+///
+/// Stricter than the index on one point: a word of one or two letters stands
+/// only for itself once another follows it, or "de" would pick out "demain".
 List<TextRange> searchMatches(String text, String query) {
+  final terms = [
+    for (final term in query.split(RegExp(r'\s+')))
+      if (_tokensOf(term) case final tokens when tokens.isNotEmpty) tokens,
+  ];
+  if (terms.isEmpty) return const [];
+
   final whole = <String>{};
   final prefixes = <String>{};
-  for (final term in query.split(RegExp(r'\s+'))) {
-    final tokens = _tokensOf(term);
-    if (tokens.isEmpty) continue;
-    prefixes.add(tokens.removeLast());
+  for (final tokens in terms) {
+    final last = tokens.removeLast();
     whole.addAll(tokens);
+    final isBeingTyped = identical(tokens, terms.last);
+    (isBeingTyped || !_shortWord.hasMatch(last) ? prefixes : whole).add(last);
   }
-  if (prefixes.isEmpty) return const [];
 
   bool isMatch(String word) =>
       whole.contains(word) || prefixes.any(word.startsWith);

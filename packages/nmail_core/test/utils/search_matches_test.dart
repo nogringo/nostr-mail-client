@@ -18,6 +18,25 @@ void main() {
       ]);
     });
 
+    test('takes a short word as a start only while it is the last one', () {
+      expect(_found('Demain, des mails de test', 'de'), [
+        'Demain',
+        'des',
+        'de',
+      ]);
+      expect(_found('Demain, des mails de test', 'mail de test'), [
+        'mails',
+        'de',
+        'test',
+      ]);
+      expect(_found('На почте, по наследству', 'на почт'), ['На', 'почте']);
+    });
+
+    test('keeps a short word a start in scripts without spaces', () {
+      expect(_found('北京会议 明天', '北京 明天'), ['北京会议', '明天']);
+      expect(_found('회의를 내일', '회의 내일'), ['회의를', '내일']);
+    });
+
     test('ignores accents on both sides', () {
       expect(_found('Numéro 28, numero 29', 'numero'), ['Numéro', 'numero']);
       expect(_found('Numero 28', 'numéro'), ['Numero']);

@@ -68,8 +68,7 @@ Future<void> _pumpTile(
   await tester.pump();
 }
 
-/// The words the row picks out, line by line.
-List<String> _pickedOut(WidgetTester tester) => [
+List<InlineSpan> _pickedOutSpans(WidgetTester tester) => [
   for (final text in tester.widgetList<Text>(
     find.descendant(
       of: find.byType(EmailTile),
@@ -79,7 +78,12 @@ List<String> _pickedOut(WidgetTester tester) => [
     ),
   ))
     for (final span in (text.textSpan! as TextSpan).children!)
-      if (span.style?.backgroundColor != null) span.toPlainText(),
+      if (span.style?.backgroundColor != null) span,
+];
+
+/// The words the row picks out, line by line.
+List<String> _pickedOut(WidgetTester tester) => [
+  for (final span in _pickedOutSpans(tester)) span.toPlainText(),
 ];
 
 void main() {
@@ -154,7 +158,26 @@ void main() {
     ) async {
       await _pumpTile(tester, isStacked: isStacked, searchQuery: 'mail de tes');
 
-      expect(_pickedOut(tester), ['Mail', 'de', 'test', 'mail', 'de', 'test']);
+      expect(_pickedOut(tester), ['Mail de test', 'mail de test']);
+    });
+
+    testWidgets('a $layout row keeps words apart when others part them', (
+      tester,
+    ) async {
+      await _pumpTile(tester, isStacked: isStacked, searchQuery: 'mail test');
+
+      expect(_pickedOut(tester), ['Mail', 'test', 'mail', 'test']);
+    });
+
+    testWidgets('a $layout row leaves the found words in their own color', (
+      tester,
+    ) async {
+      await _pumpTile(tester, isStacked: isStacked, searchQuery: 'mail');
+
+      expect(_pickedOutSpans(tester).map((span) => span.style?.color), [
+        null,
+        null,
+      ]);
     });
   }
 
