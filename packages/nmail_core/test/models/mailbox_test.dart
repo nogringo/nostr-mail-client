@@ -19,6 +19,12 @@ void main() {
       expect(const TagMailbox(tagId).tagParam, tagId);
     });
 
+    test('reads the folder of an email, a user folder by its id', () {
+      expect(Mailbox.ofFolder('inbox'), Mailbox.inbox);
+      expect(Mailbox.ofFolder('trash'), Mailbox.trash);
+      expect(Mailbox.ofFolder(folderId), const FolderMailbox(folderId));
+    });
+
     test('compares by value, a folder never equal to a tag of the same id', () {
       expect(const FolderMailbox(folderId), FolderMailbox(folderId));
       expect(SystemMailbox(MailFolder.archive), Mailbox.archive);

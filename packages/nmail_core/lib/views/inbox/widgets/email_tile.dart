@@ -19,6 +19,7 @@ import 'package:nmail_core/models/mailbox.dart';
 import 'package:nmail_core/utils/email_delivery_summary.dart';
 import 'package:nmail_core/utils/email_person_utils.dart';
 import 'package:nmail_core/utils/get_attachements.dart';
+import 'package:nmail_core/utils/mailbox_title.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/responsive_helper.dart';
 import 'package:nmail_core/utils/run_sender_verdict.dart';
@@ -30,7 +31,9 @@ import 'package:nmail_core/views/inbox/widgets/email_tags_submenu.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
 import '../../../widgets/closes_menu_on_back.dart';
 import '../../../widgets/controller_builder.dart';
+import '../../../widgets/folder_chip.dart';
 import '../../../widgets/overflow_tooltip_text.dart';
+import '../../../widgets/search_match_text.dart';
 import '../../../widgets/selectable_avatar.dart';
 import '../../../widgets/tag_chips.dart';
 
@@ -45,6 +48,9 @@ class EmailTile extends StatelessWidget {
   /// Sender, subject and preview on lines of their own whatever the window
   /// width, for a list narrowed by a reading pane.
   final bool isStacked;
+
+  /// The search that found this row, empty outside one.
+  final String searchQuery;
   final VoidCallback? onToggleSelect;
 
   /// Selects everything between the last toggled row and this one. Wired to
@@ -66,6 +72,7 @@ class EmailTile extends StatelessWidget {
     this.isSelected = false,
     this.isOpen = false,
     this.isStacked = false,
+    this.searchQuery = '',
     this.onToggleSelect,
     this.onExtendSelect,
     this.onReply,
@@ -206,6 +213,24 @@ class EmailTile extends StatelessWidget {
         : l.emailNotDownloadedSized(formatted);
   }
 
+  /// A search spans every folder, so its rows name theirs.
+  Mailbox? get _folder =>
+      searchQuery.isEmpty ? null : Mailbox.ofFolder(email.folder);
+
+  // The placeholders standing in for a missing subject or body are not what
+  // the search read.
+  Widget _subjectText(AppLocalizations l, TextStyle style) => SearchMatchText(
+    _subject(l),
+    query: email.subject.isEmpty ? '' : searchQuery,
+    style: style,
+  );
+
+  Widget _previewText(AppLocalizations l, TextStyle style) => SearchMatchText(
+    _preview(l),
+    query: email.isDownloaded ? searchQuery : '',
+    style: style,
+  );
+
   /// The row as one sentence, for screen readers. The visual tile spreads the
   /// same facts over an avatar, a dot, four text runs and a chip, none of
   /// which announce their role on their own.
@@ -222,6 +247,7 @@ class EmailTile extends StatelessWidget {
       _subject(l),
       _preview(l),
       formatDate(context, email.date),
+      ?_folder?.title(l),
       if (attachmentCount > 0) l.emailAttachmentCount(attachmentCount),
       if (delivery != null) ?emailDeliverySummary(l, delivery),
     ].where((part) => part.isNotEmpty).join(', ');
@@ -574,10 +600,10 @@ class EmailTile extends StatelessWidget {
   ) {
     final l = AppLocalizations.of(context);
     final isUnread = this.isUnread;
-    final subject = _subject(l);
     final preview = _preview(l);
     final attachments = email.attachmentRefs;
     final tagIds = _visibleTagIds;
+    final folder = _folder;
 
     return InkWell(
       // InkWell defaults to adaptiveClickable, an arrow off the web, while
@@ -636,17 +662,19 @@ class EmailTile extends StatelessWidget {
                         UnreadIndicator(),
                         const SizedBox(width: 8),
                       ],
+                      if (folder != null) ...[
+                        FolderChip(mailbox: folder),
+                        const SizedBox(width: 8),
+                      ],
                       if (tagIds.isNotEmpty) ...[
                         TagChips(tagIds: tagIds, maxVisible: 2),
                         const SizedBox(width: 8),
                       ],
                       Flexible(
                         flex: 2,
-                        child: Text(
-                          subject,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
+                        child: _subjectText(
+                          l,
+                          TextStyle(
                             fontWeight: isUnread
                                 ? FontWeight.w700
                                 : FontWeight.w500,
@@ -662,13 +690,9 @@ class EmailTile extends StatelessWidget {
                         const SizedBox(width: 8),
                         Flexible(
                           flex: 3,
-                          child: Text(
-                            preview,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
+                          child: _previewText(
+                            l,
+                            TextStyle(color: colorScheme.onSurfaceVariant),
                           ),
                         ),
                       ],
@@ -705,10 +729,9 @@ class EmailTile extends StatelessWidget {
     final attachments = email.attachmentRefs;
     final controller = GetIt.I<InboxController>();
     final isSelectionMode = controller.hasSelection;
-    final subject = _subject(l);
-    final preview = _preview(l);
-    final hasPreview = preview.isNotEmpty;
+    final hasPreview = _preview(l).isNotEmpty;
     final tagIds = _visibleTagIds;
+    final folder = _folder;
     final hasDeliveryLine =
         delivery != null && emailDeliverySummary(l, delivery) != null;
 
@@ -757,6 +780,10 @@ class EmailTile extends StatelessWidget {
                 ),
               ),
             ),
+            if (folder != null) ...[
+              const SizedBox(width: 8),
+              FolderChip(mailbox: folder),
+            ],
             const SizedBox(width: 8),
             Text(
               formatDate(context, email.date),
@@ -770,11 +797,9 @@ class EmailTile extends StatelessWidget {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              subject,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+            _subjectText(
+              l,
+              TextStyle(
                 color: colorScheme.onSurface,
                 fontSize: 13,
                 fontWeight: isUnread ? FontWeight.w600 : FontWeight.w500,
@@ -782,14 +807,9 @@ class EmailTile extends StatelessWidget {
             ),
             if (hasPreview) ...[
               const SizedBox(height: 2),
-              Text(
-                preview,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontSize: 13,
-                ),
+              _previewText(
+                l,
+                TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
               ),
             ],
             if (hasDeliveryLine) ...[

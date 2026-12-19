@@ -14,6 +14,12 @@ sealed class Mailbox {
   static const archive = SystemMailbox(MailFolder.archive);
   static const spam = SystemMailbox(MailFolder.spam);
 
+  /// The mailbox of an `EmailSummary.folder`.
+  factory Mailbox.ofFolder(String folder) {
+    final system = MailFolder.values.asNameMap()[folder];
+    return system == null ? FolderMailbox(folder) : SystemMailbox(system);
+  }
+
   /// The `folder` argument of `getSummaries` and `watchUnreadCount`.
   String? get folderParam => switch (this) {
     SystemMailbox(:final folder) => folder.name,

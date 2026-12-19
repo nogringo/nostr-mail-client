@@ -97,6 +97,7 @@ class InboxView extends StatelessWidget {
                               isSelected: controller.isSelected(email.id),
                               isOpen: email.id == openEmailId,
                               isStacked: hasReadingPane,
+                              searchQuery: controller.searchQuery,
                               onToggleSelect: () =>
                                   controller.toggleSelection(email.id),
                               onExtendSelect: () =>
