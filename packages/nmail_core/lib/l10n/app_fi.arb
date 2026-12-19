@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "Hae kaikista viesteistä...",
+  "inboxSearchHint": "Hae kaikista viesteistä",
   "inboxCloseSearch": "Sulje haku",
   "inboxShowReadingPane": "Näytä lukuruutu",
   "inboxHideReadingPane": "Piilota lukuruutu",

@@ -1096,7 +1096,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => 'Pesquisar em todos os emails...';
+  String get inboxSearchHint => 'Pesquisar em todos os emails';
 
   @override
   String get inboxCloseSearch => 'Fechar pesquisa';
@@ -4162,7 +4162,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get inboxSearchHint => 'Pesquisar em todos os e-mails...';
+  String get inboxSearchHint => 'Pesquisar em todos os e-mails';
 
   @override
   String get inboxCloseSearch => 'Fechar pesquisa';

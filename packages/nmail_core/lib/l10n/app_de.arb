@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "Alle E-Mails durchsuchen...",
+  "inboxSearchHint": "Alle E-Mails durchsuchen",
   "inboxCloseSearch": "Suche schließen",
   "inboxShowReadingPane": "Lesebereich einblenden",
   "inboxHideReadingPane": "Lesebereich ausblenden",

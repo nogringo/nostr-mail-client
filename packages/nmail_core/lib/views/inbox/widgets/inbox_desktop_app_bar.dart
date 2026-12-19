@@ -25,10 +25,15 @@ class InboxDesktopAppBar extends StatelessWidget {
         builder: (context, constraints) {
           final hasSelection = controller.hasSelection;
           final isSearching = controller.isSearchMode;
+          final isSearchingBesidePane =
+              isSearching &&
+              !hasSelection &&
+              ReadingPaneBuilder.isActive(context, controller.currentMailbox);
 
           return AppBar(
             automaticallyImplyLeading: false,
             centerTitle: false,
+            titleSpacing: isSearchingBesidePane ? 8 : null,
             leading: hasSelection
                 ? IconButton(
                     icon: const Icon(Icons.close),
@@ -51,7 +56,7 @@ class InboxDesktopAppBar extends StatelessWidget {
                   toolbarWidth: constraints.maxWidth,
                   title: l.inboxSelectedCount(controller.selectedIds.length),
                 )
-              else ...[
+              else if (!isSearchingBesidePane) ...[
                 if (!isSearching)
                   IconButton(
                     icon: const Icon(Icons.search),

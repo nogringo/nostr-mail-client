@@ -1088,7 +1088,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => 'Hae kaikista viesteistä...';
+  String get inboxSearchHint => 'Hae kaikista viesteistä';
 
   @override
   String get inboxCloseSearch => 'Sulje haku';

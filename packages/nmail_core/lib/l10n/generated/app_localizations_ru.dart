@@ -1101,7 +1101,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => 'Поиск по всем письмам...';
+  String get inboxSearchHint => 'Поиск по всем письмам';
 
   @override
   String get inboxCloseSearch => 'Закрыть поиск';

@@ -697,7 +697,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "Search all emails...",
+  "inboxSearchHint": "Search all emails",
   "@inboxSearchHint": { "description": "Placeholder text in the inbox search field" },
   "inboxCloseSearch": "Close search",
   "@inboxCloseSearch": { "description": "Tooltip on the X button that exits the search field" },

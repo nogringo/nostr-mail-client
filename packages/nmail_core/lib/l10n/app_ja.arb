@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "すべてのメールを検索...",
+  "inboxSearchHint": "すべてのメールを検索",
   "inboxCloseSearch": "検索を閉じる",
   "inboxShowReadingPane": "閲覧ウィンドウを表示",
   "inboxHideReadingPane": "閲覧ウィンドウを非表示",

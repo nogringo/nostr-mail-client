@@ -1084,7 +1084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => 'Search all emails...';
+  String get inboxSearchHint => 'Search all emails';
 
   @override
   String get inboxCloseSearch => 'Close search';

@@ -1005,7 +1005,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => '搜索所有邮件...';
+  String get inboxSearchHint => '搜索所有邮件';
 
   @override
   String get inboxCloseSearch => '关闭搜索';

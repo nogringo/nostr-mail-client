@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "Buscar en todos los correos...",
+  "inboxSearchHint": "Buscar en todos los correos",
   "inboxCloseSearch": "Cerrar búsqueda",
   "inboxShowReadingPane": "Mostrar panel de lectura",
   "inboxHideReadingPane": "Ocultar panel de lectura",

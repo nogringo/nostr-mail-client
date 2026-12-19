@@ -1017,7 +1017,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get inboxSearchHint => 'すべてのメールを検索...';
+  String get inboxSearchHint => 'すべてのメールを検索';
 
   @override
   String get inboxCloseSearch => '検索を閉じる';

@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "Cerca in tutte le email...",
+  "inboxSearchHint": "Cerca in tutte le email",
   "inboxCloseSearch": "Chiudi ricerca",
   "inboxShowReadingPane": "Mostra riquadro di lettura",
   "inboxHideReadingPane": "Nascondi riquadro di lettura",

@@ -385,7 +385,7 @@
       "count": { "type": "int" }
     }
   },
-  "inboxSearchHint": "搜索所有邮件...",
+  "inboxSearchHint": "搜索所有邮件",
   "inboxCloseSearch": "关闭搜索",
   "inboxShowReadingPane": "显示阅读窗格",
   "inboxHideReadingPane": "隐藏阅读窗格",

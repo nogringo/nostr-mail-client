@@ -1987,7 +1987,7 @@ abstract class AppLocalizations {
   /// Placeholder text in the inbox search field
   ///
   /// In en, this message translates to:
-  /// **'Search all emails...'**
+  /// **'Search all emails'**
   String get inboxSearchHint;
 
   /// Tooltip on the X button that exits the search field
