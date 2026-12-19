@@ -29,7 +29,7 @@ import 'package:nmail_core/views/inbox/widgets/delivery_status_line.dart';
 import 'package:nmail_core/views/inbox/widgets/email_move_to_submenu.dart';
 import 'package:nmail_core/views/inbox/widgets/email_tags_submenu.dart';
 import 'package:nmail_core/views/shared/layout_constants.dart';
-import '../../../widgets/closes_menu_on_back.dart';
+import '../../../widgets/context_menu_anchor.dart';
 import '../../../widgets/controller_builder.dart';
 import '../../../widgets/folder_chip.dart';
 import '../../../widgets/overflow_tooltip_text.dart';
@@ -382,7 +382,7 @@ class EmailTile extends StatelessWidget {
                 ),
               ),
             ),
-            child: MenuAnchor(
+            child: ContextMenuAnchor(
               menuChildren: [
                 for (final (i, action) in _offeredActions(
                   context,
@@ -405,15 +405,6 @@ class EmailTile extends StatelessWidget {
                       ),
                 ],
               ],
-              builder: (context, menuController, child) => ClosesMenuOnBack(
-                child: GestureDetector(
-                  onSecondaryTapUp: (details) =>
-                      menuController.open(position: details.localPosition),
-                  onLongPressStart: (details) =>
-                      menuController.open(position: details.localPosition),
-                  child: child,
-                ),
-              ),
               // Paints the selected color under the list's stretch overscroll
               // shader, which skips the scaffold's Material.
               child: Material(
