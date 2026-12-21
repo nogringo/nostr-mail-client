@@ -18,6 +18,7 @@ import 'package:nmail_core/services/storage_service.dart';
 import 'package:nmail_core/services/theme_service.dart';
 
 import '../helpers/fake_metadata_service.dart';
+import '../helpers/fake_scheduler_dvm_list.dart';
 
 class _FakeMailClient implements NostrMailClient {
   Map<Symbol, dynamic>? scheduled;
@@ -47,7 +48,7 @@ class _FakeMailClient implements NostrMailClient {
   }
 }
 
-class _FakeNostrMailService extends NostrMailService {
+class _FakeNostrMailService extends NostrMailService with FakeSchedulerDvmList {
   _FakeNostrMailService(this._client);
 
   final NostrMailClient _client;
@@ -115,7 +116,7 @@ void main() {
   test('schedules with the default DVM until another is added', () async {
     final arguments = await schedule();
     expect(arguments[#dvmPubkeys], [NostrConfig.schedulerDvm]);
-    expect(arguments[#dvmReadRelays], isEmpty);
+    expect(arguments[#dvmReadRelays], [NostrConfig.schedulerDvmRelay]);
   });
 
   test('schedules with every DVM of the settings and their relays', () async {
@@ -141,6 +142,7 @@ void main() {
       _otherPubkey,
     ]);
     expect(arguments[#dvmReadRelays], [
+      NostrConfig.schedulerDvmRelay,
       'wss://one.example.com',
       'wss://shared.example.com',
       'wss://two.example.com',

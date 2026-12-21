@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:blossom_cache/blossom_cache.dart';
 import 'package:blossom_upload_queue_shim_for_ndk/blossom_upload_queue_shim_for_ndk.dart';
@@ -12,6 +13,7 @@ import 'package:sync_engine_shim_for_ndk/sync_engine_shim_for_ndk.dart';
 
 import 'package:nmail_core/config/nostr_config.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
+import 'package:nmail_core/models/scheduler_dvm.dart';
 import 'package:nmail_core/services/storage_service.dart';
 
 const dmRelayListKind = 10050;
@@ -22,6 +24,13 @@ const blossomInboxServerListKind = 11708;
 
 /// NIP-37 relays for private content, listed encrypted in the content.
 const privateRelayListKind = 10013;
+
+/// Generic Lists, each named by its `d` tag.
+const genericListKind = 36205;
+
+/// Generic list of the DVMs sending what the account schedules, shared by all
+/// its clients and encrypted in the content.
+const schedulerDvmsListName = 'scheduler-dvms';
 
 /// NIP-62 request to vanish.
 const vanishRequestKind = 62;
@@ -115,7 +124,10 @@ class NostrMailService {
   Future<List<String>> getOutboxRelays() async {
     final pubkey = _ndk.accounts.getPublicKey();
     if (pubkey == null) return [];
+    return _outboxRelaysOf(pubkey);
+  }
 
+  Future<List<String>> _outboxRelaysOf(String pubkey) async {
     final userRelayList = await _ndk.config.cache.loadUserRelayList(pubkey);
     return userRelayList?.writeUrls.toList() ?? [];
   }
@@ -147,23 +159,135 @@ class NostrMailService {
     return relays;
   }
 
-  /// Get the user's private relay list (kind 10013) from the outbox relays,
-  /// falling back to the cache when there are none or none answers.
-  ///
-  /// Throws when the list cannot be known, so an edit never overwrites relays
-  /// that were not read.
+  /// Get the user's private relay list (kind 10013), see [_fetchList].
   Future<List<String>> getPrivateRelays() async {
     final account = _ndk.accounts.getLoggedAccount();
     if (account == null) return [];
 
-    final outbox = await getOutboxRelays();
+    final event = await _fetchList(account, privateRelayListKind);
+    if (event == null) return [];
+    return [
+      for (final tag in await _allTags(event, account))
+        if (tag.length > 1 && tag[0] == 'relay') tag[1],
+    ];
+  }
+
+  /// The DVMs of the user's [schedulerDvmsListName] list, empty when there is
+  /// none, see [_fetchList].
+  Future<List<SchedulerDvm>> getSchedulerDvms() async {
+    final account = _ndk.accounts.getLoggedAccount();
+    if (account == null) return [];
+    return _fetchSchedulerDvms(account);
+  }
+
+  /// [getSchedulerDvms] without the relays nor the signer: empty as well when
+  /// this device has not decrypted the list yet.
+  Future<List<SchedulerDvm>> getCachedSchedulerDvms() async {
+    final pubkey = _ndk.accounts.getPublicKey();
+    if (pubkey == null) return [];
+
+    final event = await _cachedList(
+      pubkey,
+      genericListKind,
+      name: schedulerDvmsListName,
+    );
+    if (event == null) return [];
+    final plaintext = await _ndk.decryptedEventPayloads.loadCachedPlaintext(
+      eventId: event.id,
+      viewerPubKey: pubkey,
+    );
+    try {
+      return SchedulerDvm.listFromTags([
+        ...event.tags,
+        if (plaintext != null) ..._decodeTags(plaintext),
+      ]);
+    } on FormatException {
+      return [];
+    }
+  }
+
+  /// Publishes what [edit] makes of the latest [getSchedulerDvms], and returns
+  /// it. Throws when that one cannot be known.
+  Future<List<SchedulerDvm>> updateSchedulerDvms(
+    List<SchedulerDvm> Function(List<SchedulerDvm> dvms) edit,
+  ) async {
+    final account = _ndk.accounts.getLoggedAccount();
+    if (account == null) throw StateError('No account');
+
+    final dvms = await locateSchedulerDvms(
+      edit(await _fetchSchedulerDvms(account)),
+    );
+    await publishPrivateTags(
+      account,
+      kind: genericListKind,
+      name: schedulerDvmsListName,
+      tags: [for (final dvm in dvms) dvm.toTag()],
+    );
+    return dvms;
+  }
+
+  /// Reads the relay list of each DVM into the ndk cache, where the scheduler
+  /// finds it even when no indexer has it, and returns the DVMs with the relay
+  /// that served it. A DVM whose list is not found is returned as is.
+  Future<List<SchedulerDvm>> locateSchedulerDvms(List<SchedulerDvm> dvms) =>
+      Future.wait(dvms.map(_locateSchedulerDvm));
+
+  Future<SchedulerDvm> _locateSchedulerDvm(SchedulerDvm dvm) async {
+    final relays = dvm.relays.isNotEmpty
+        ? dvm.relays
+        : {...NostrConfig.popularRelays, ...NostrConfig.discoveryRelays};
+    final events = await _ndk.requests
+        .query(
+          name: 'scheduler-dvm-relays',
+          filter: ndk_filter.Filter(
+            kinds: [Nip65.kKind],
+            authors: [dvm.pubkey],
+            limit: 1,
+          ),
+          explicitRelays: relays,
+          timeout: const Duration(seconds: 5),
+          cacheRead: false,
+        )
+        .future;
+    if (events.isEmpty) return dvm;
+
+    final sources = await _ndk.config.cache.loadEventSources(
+      _latest(events)!.id,
+    );
+    final serving = relays.where(sources.contains).firstOrNull;
+    if (serving == null) return dvm;
+    return SchedulerDvm(pubkey: dvm.pubkey, relays: [serving]);
+  }
+
+  Future<List<SchedulerDvm>> _fetchSchedulerDvms(Account account) async {
+    final event = await _fetchList(
+      account,
+      genericListKind,
+      name: schedulerDvmsListName,
+    );
+    if (event == null) return [];
+    return SchedulerDvm.listFromTags(await _allTags(event, account));
+  }
+
+  /// The [kind] list of [account] from its outbox relays, falling back to the
+  /// cache when there are none or none answers. Null when there is no list.
+  ///
+  /// Throws when the list cannot be known, so an edit never overwrites entries
+  /// that were not read.
+  Future<Nip01Event?> _fetchList(
+    Account account,
+    int kind, {
+    String? name,
+  }) async {
+    final outbox = await _outboxRelaysOf(account.pubkey);
     var anyRelayAnswered = false;
     if (outbox.isNotEmpty) {
       final response = _ndk.requests.query(
-        name: 'private-relays',
+        name: name ?? 'list-$kind',
         filter: ndk_filter.Filter(
-          kinds: [privateRelayListKind],
+          kinds: [kind],
           authors: [account.pubkey],
+          dTags: name == null ? null : [name],
           limit: 1,
         ),
         explicitRelays: outbox,
@@ -177,42 +301,104 @@ class NostrMailService {
       );
     }
 
-    final events = await _ndk.config.cache.loadEvents(
-      pubKeys: [account.pubkey],
-      kinds: [privateRelayListKind],
-    );
-    if (events.isEmpty) {
-      if (!anyRelayAnswered) {
-        throw StateError('No relay answered the private relay list query');
-      }
-      return [];
+    final event = await _cachedList(account.pubkey, kind, name: name);
+    if (event == null && !anyRelayAnswered) {
+      throw StateError('No relay answered the ${name ?? kind} list query');
     }
+    return event;
+  }
 
-    final latestEvent = events.reduce(
-      (a, b) => a.createdAt > b.createdAt ? a : b,
+  Future<Nip01Event?> _cachedList(
+    String pubkey,
+    int kind, {
+    String? name,
+  }) async {
+    return _latest(
+      await _ndk.config.cache.loadEvents(
+        pubKeys: [pubkey],
+        kinds: [kind],
+        tags: name == null
+            ? null
+            : {
+                'd': [name],
+              },
+      ),
     );
+  }
+
+  static Nip01Event? _latest(List<Nip01Event> events) => events.isEmpty
+      ? null
+      : events.reduce((a, b) => a.createdAt > b.createdAt ? a : b);
+
+  /// The public tags of [event], then those encrypted in its content.
+  Future<List<List<String>>> _allTags(Nip01Event event, Account account) async {
+    if (event.content.isEmpty) return event.tags;
     // The plaintext is kept per event id, so the signer is asked once per
     // version of the list.
-    final privateTags = latestEvent.content.isEmpty
-        ? const []
-        : jsonDecode(
-                (await _ndk.decryptedEventPayloads.loadOrDecrypt(
-                  event: latestEvent,
-                  viewerPubKey: account.pubkey,
-                  scheme: DecryptedPayloadScheme.nip44,
-                  decrypt: () => account.signer.decryptNip44(
-                    ciphertext: latestEvent.content,
-                    senderPubKey: account.pubkey,
-                  ),
-                ))!,
-              )
-              as List<dynamic>;
+    final plaintext = await _ndk.decryptedEventPayloads.loadOrDecrypt(
+      event: event,
+      viewerPubKey: account.pubkey,
+      scheme: DecryptedPayloadScheme.nip44,
+      decrypt: () => account.signer.decryptNip44(
+        ciphertext: event.content,
+        senderPubKey: account.pubkey,
+      ),
+    );
+    return [...event.tags, ..._decodeTags(plaintext!)];
+  }
 
+  /// Throws a [FormatException] when [plaintext] is not a JSON list.
+  static List<List<String>> _decodeTags(String plaintext) {
+    final tags = jsonDecode(plaintext);
+    if (tags is! List) throw FormatException('Not a list of tags', plaintext);
     return [
-      for (final tag in [...latestEvent.tags, ...privateTags])
-        if (tag is List && tag.length > 1 && tag[0] == 'relay')
-          tag[1] as String,
+      for (final tag in tags)
+        if (tag is List) tag.whereType<String>().toList(),
     ];
+  }
+
+  /// Publishes [tags], encrypted in the content, as the whole [kind] list of
+  /// [account] to its outbox relays.
+  Future<void> publishPrivateTags(
+    Account account, {
+    required int kind,
+    required List<List<String>> tags,
+    String? name,
+  }) async {
+    final previous = await _cachedList(account.pubkey, kind, name: name);
+    final plaintext = jsonEncode(tags);
+    final signed = await account.signer.sign(
+      Nip01Event(
+        pubKey: account.pubkey,
+        kind: kind,
+        // Two versions of the same second would tie, and NIP-01 would keep the
+        // lowest id.
+        createdAt: max(
+          DateTime.now().millisecondsSinceEpoch ~/ 1000,
+          (previous?.createdAt ?? 0) + 1,
+        ),
+        tags: [
+          if (name != null) ['d', name],
+        ],
+        content: (await account.signer.encryptNip44(
+          plaintext: plaintext,
+          recipientPubKey: account.pubkey,
+        ))!,
+      ),
+    );
+    await _ndk.config.cache.saveEvent(signed);
+    // Reading back the version just written then never asks the signer.
+    await _ndk.decryptedEventPayloads.loadOrDecrypt(
+      event: signed,
+      viewerPubKey: account.pubkey,
+      scheme: DecryptedPayloadScheme.nip44,
+      decrypt: () async => plaintext,
+    );
+    await GetIt.I<OfflineBroadcast>().broadcast(
+      signed,
+      relaySet: UrlSet.outbox(account.pubkey),
+      pubkey: account.pubkey,
+    );
   }
 
   /// Get the user's Blossom server list

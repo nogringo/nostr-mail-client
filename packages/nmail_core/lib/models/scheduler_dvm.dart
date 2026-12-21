@@ -6,22 +6,17 @@ import 'package:nmail_core/utils/relay_utils.dart';
 
 /// A DVM sending the scheduled emails of the user.
 class SchedulerDvm {
-  const SchedulerDvm({
-    required this.reference,
-    required this.pubkey,
-    this.relays = const [],
-  });
+  const SchedulerDvm({required this.pubkey, this.relays = const []});
 
-  /// The npub or nprofile it was read from.
-  final String reference;
   final String pubkey;
 
-  /// Relays of the nprofile, for a DVM not announced on public relays.
+  /// Where its relay list (kind 10002) is served. An nprofile may name
+  /// several, its entry in the list of the user keeps the first.
   final List<String> relays;
 
-  static final byDefault = SchedulerDvm(
-    reference: Nip19.encodePubKey(NostrConfig.schedulerDvm),
+  static const byDefault = SchedulerDvm(
     pubkey: NostrConfig.schedulerDvm,
+    relays: [NostrConfig.schedulerDvmRelay],
   );
 
   bool get isDefault => pubkey == NostrConfig.schedulerDvm;
@@ -35,18 +30,15 @@ class SchedulerDvm {
     if (reference.startsWith('npub1')) {
       final pubkey = Nip19.decode(reference);
       if (pubkey.length != 64) return null;
-      return SchedulerDvm(reference: reference, pubkey: pubkey);
+      return SchedulerDvm(pubkey: pubkey);
     }
 
     if (reference.startsWith('nprofile1')) {
       try {
         final nprofile = Nip19.decodeNprofile(reference);
         return SchedulerDvm(
-          reference: reference,
           pubkey: nprofile.pubkey,
-          relays: [
-            ...?nprofile.relays,
-          ].map(normalizeRelayUrl).where(isValidRelayUrl).toList(),
+          relays: _validRelays([...?nprofile.relays]),
         );
       } catch (_) {
         return null;
@@ -55,4 +47,27 @@ class SchedulerDvm {
 
     return null;
   }
+
+  /// The DVMs of the `scheduler-dvms` list holding [tags].
+  static List<SchedulerDvm> listFromTags(List<List<String>> tags) {
+    final byPubkey = <String, SchedulerDvm>{};
+    for (final tag in tags) {
+      if (tag.length < 2 || tag[0] != 'p') continue;
+      final pubkey = tag[1].toLowerCase();
+      if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(pubkey)) continue;
+      byPubkey.putIfAbsent(
+        pubkey,
+        () => SchedulerDvm(
+          pubkey: pubkey,
+          relays: _validRelays(tag.skip(2).take(1)),
+        ),
+      );
+    }
+    return byPubkey.values.toList();
+  }
+
+  List<String> toTag() => ['p', pubkey, ...relays.take(1)];
+
+  static List<String> _validRelays(Iterable<String> relays) =>
+      relays.map(normalizeRelayUrl).where(isValidRelayUrl).toList();
 }

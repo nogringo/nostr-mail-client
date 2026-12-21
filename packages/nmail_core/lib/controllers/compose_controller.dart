@@ -908,7 +908,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
         document: document,
       );
 
-      final dvms = GetIt.I<SettingsController>().schedulerDvms.value;
+      final dvms = await GetIt.I<SettingsController>().latestSchedulerDvms();
       await _nostrMailService.client.scheduleMime(
         message,
         to: _toTransportRecipients(recipients),

@@ -159,6 +159,8 @@
   "@settingsSchedulerDvmHelper": { "description": "Helper text under the field of the dialog adding a scheduling service" },
   "settingsSchedulerDvmInvalid": "Enter an npub or an nprofile",
   "@settingsSchedulerDvmInvalid": { "description": "Error under the scheduling service field when the value is neither an npub nor an nprofile" },
+  "settingsSchedulerDvmSaveFailed": "Could not save. Try again.",
+  "@settingsSchedulerDvmSaveFailed": { "description": "Error toast when adding or removing a scheduling service could not be saved" },
   "settingsHosting": "Hosting",
   "@settingsHosting": { "description": "Settings tile and screen title for relays/blossom/bridges" },
   "settingsDebugTools": "Debug Tools",

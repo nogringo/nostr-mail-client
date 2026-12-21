@@ -55,6 +55,7 @@ class NostrConfig {
       "sign_event:27235",
       "sign_event:30078",
       "sign_event:31234",
+      "sign_event:36205",
       "sign_event:36767",
       "sign_event:38522",
     ],
@@ -94,4 +95,7 @@ class NostrConfig {
   /// the user picks others.
   static const schedulerDvm =
       '25c75b8453b318c591ac8a09455fcdf96d9582d1636e4c0df87c5d43963f26d4';
+
+  /// Serves the relay list (kind 10002) of [schedulerDvm].
+  static const schedulerDvmRelay = 'wss://scheduler.nmail.li';
 }

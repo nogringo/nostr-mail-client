@@ -265,6 +265,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => '请输入 npub 或 nprofile';
 
   @override
+  String get settingsSchedulerDvmSaveFailed => '无法保存,请重试。';
+
+  @override
   String get settingsHosting => '托管';
 
   @override

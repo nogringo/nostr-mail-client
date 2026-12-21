@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:broadcast_queue_shim_for_ndk/broadcast_queue_shim_for_ndk.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ndk/ndk.dart';
@@ -77,33 +74,12 @@ class PrivateRelaysController extends ChangeNotifier {
           .where((relay) => !markedForDeletion.contains(relay))
           .toList();
 
-      final ndk = GetIt.I<Ndk>();
-      final account = ndk.accounts.getLoggedAccount()!;
-      final plaintext = jsonEncode(
-        relaysToSave.map((relay) => ['relay', relay]).toList(),
-      );
-      final unsigned = Nip01Event(
-        pubKey: account.pubkey,
+      await GetIt.I<NostrMailService>().publishPrivateTags(
+        GetIt.I<Ndk>().accounts.getLoggedAccount()!,
         kind: privateRelayListKind,
-        tags: [],
-        content: (await account.signer.encryptNip44(
-          plaintext: plaintext,
-          recipientPubKey: account.pubkey,
-        ))!,
-      );
-      final signed = await account.signer.sign(unsigned);
-      await ndk.config.cache.saveEvent(signed);
-      // Reading back the version just written then never asks the signer.
-      await ndk.decryptedEventPayloads.loadOrDecrypt(
-        event: signed,
-        viewerPubKey: account.pubkey,
-        scheme: DecryptedPayloadScheme.nip44,
-        decrypt: () async => plaintext,
-      );
-      await GetIt.I<OfflineBroadcast>().broadcast(
-        signed,
-        relaySet: UrlSet.outbox(account.pubkey),
-        pubkey: account.pubkey,
+        tags: [
+          for (final relay in relaysToSave) ['relay', relay],
+        ],
       );
       if (_isDisposed) return;
 

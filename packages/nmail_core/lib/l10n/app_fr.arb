@@ -81,6 +81,7 @@
   "settingsSchedulerDvmDefault": "Service par défaut",
   "settingsSchedulerDvmHelper": "Saisissez un npub, ou un nprofile pour indiquer aussi ses relais.",
   "settingsSchedulerDvmInvalid": "Saisissez un npub ou un nprofile",
+  "settingsSchedulerDvmSaveFailed": "Impossible d'enregistrer. Réessayez.",
   "settingsHosting": "Hébergement",
   "settingsDebugTools": "Outils de débogage",
   "aboutDebugToolsUnlocked": "Les outils de débogage sont maintenant disponibles dans les paramètres",

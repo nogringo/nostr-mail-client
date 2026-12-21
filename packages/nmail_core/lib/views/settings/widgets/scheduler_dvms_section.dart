@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/scheduler_dvm.dart';
+import 'package:nmail_core/utils/toast_helper.dart';
 import 'hosting_add_tile.dart';
 import 'recommendation_chips.dart';
 import 'scheduler_dvm_dialog.dart';
@@ -19,9 +20,14 @@ class SchedulerDvmsSection extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final settings = GetIt.I<SettingsController>();
 
-    return ValueListenableBuilder(
-      valueListenable: settings.schedulerDvms,
-      builder: (context, dvms, _) {
+    return ListenableBuilder(
+      listenable: Listenable.merge([
+        settings.schedulerDvms,
+        settings.isSavingSchedulerDvms,
+      ]),
+      builder: (context, _) {
+        final dvms = settings.schedulerDvms.value;
+        final isSaving = settings.isSavingSchedulerDvms.value;
         final hasOnlyDefault = dvms.length == 1 && dvms.single.isDefault;
 
         return Column(
@@ -38,22 +44,28 @@ class SchedulerDvmsSection extends StatelessWidget {
                     dvm: dvm,
                     index: index,
                     count: count,
-                    onRemove: hasOnlyDefault
+                    isRemovable: !hasOnlyDefault,
+                    onRemove: isSaving
                         ? null
-                        : () => settings.removeSchedulerDvm(dvm),
+                        : () =>
+                              _save(context, settings.removeSchedulerDvm(dvm)),
                   ),
                 (index, count) => HostingAddTile(
                   label: l.settingsSchedulerDvmAdd,
                   index: index,
                   count: count,
-                  onTap: () => _add(context, settings),
+                  onTap: isSaving ? null : () => _add(context, settings),
                 ),
               ],
             ),
             RecommendationChips(
-              recommendations: [SchedulerDvm.byDefault.reference],
-              isAlreadyAdded: (_) => dvms.any((dvm) => dvm.isDefault),
-              onAdd: (_) => settings.addSchedulerDvm(SchedulerDvm.byDefault),
+              recommendations: [SchedulerDvm.byDefault.pubkey],
+              isAlreadyAdded: (_) =>
+                  isSaving || dvms.any((dvm) => dvm.isDefault),
+              onAdd: (_) => _save(
+                context,
+                settings.addSchedulerDvm(SchedulerDvm.byDefault),
+              ),
               formatLabel: (_) => l.settingsSchedulerDvmDefault,
             ),
           ],
@@ -74,6 +86,18 @@ class SchedulerDvmsSection extends StatelessWidget {
     );
     // The dialog still rebuilds while it animates out.
     route?.completed.then((_) => controller.dispose());
-    if (dvm != null) await settings.addSchedulerDvm(dvm);
+    if (dvm == null || !context.mounted) return;
+    await _save(context, settings.addSchedulerDvm(dvm));
+  }
+
+  Future<void> _save(BuildContext context, Future<void> change) async {
+    final l = AppLocalizations.of(context);
+    try {
+      await change;
+    } catch (_) {
+      if (context.mounted) {
+        ToastHelper.error(context, l.settingsSchedulerDvmSaveFailed);
+      }
+    }
   }
 }

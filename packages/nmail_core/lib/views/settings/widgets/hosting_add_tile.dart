@@ -15,7 +15,9 @@ class HostingAddTile extends StatelessWidget {
   final String label;
   final int index;
   final int count;
-  final VoidCallback onTap;
+
+  /// Null while the row is disabled.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +38,7 @@ class HostingAddTile extends StatelessWidget {
           textColor: colorScheme.primary,
           leading: const Icon(Icons.add),
           title: Text(label),
+          enabled: onTap != null,
           onTap: onTap,
         ),
       ),

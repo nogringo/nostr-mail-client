@@ -78,6 +78,7 @@
   "settingsSchedulerDvmDefault": "Serviço padrão",
   "settingsSchedulerDvmHelper": "Digite um npub, ou um nprofile para indicar também os relays dele.",
   "settingsSchedulerDvmInvalid": "Digite um npub ou um nprofile",
+  "settingsSchedulerDvmSaveFailed": "Não foi possível salvar. Tente de novo.",
   "settingsHosting": "Hospedagem",
   "settingsDebugTools": "Ferramentas de depuração",
   "aboutDebugToolsUnlocked": "As ferramentas de depuração agora estão disponíveis em Configurações",

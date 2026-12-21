@@ -81,6 +81,7 @@
   "settingsSchedulerDvmDefault": "デフォルトのサービス",
   "settingsSchedulerDvmHelper": "npub を入力するか、リレーも指定する場合は nprofile を入力してください。",
   "settingsSchedulerDvmInvalid": "npub または nprofile を入力してください",
+  "settingsSchedulerDvmSaveFailed": "保存できませんでした。もう一度お試しください。",
   "settingsHosting": "ホスティング",
   "settingsDebugTools": "デバッグツール",
   "aboutDebugToolsUnlocked": "デバッグツールが設定で使えるようになりました",

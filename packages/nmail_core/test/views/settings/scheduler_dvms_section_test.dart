@@ -7,30 +7,54 @@ import 'package:sembast/sembast_memory.dart' hide Finder;
 import 'package:nmail_core/config/nostr_config.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/storage_service.dart';
 import 'package:nmail_core/services/theme_service.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/views/settings/widgets/scheduler_dvms_section.dart';
 
+import '../../helpers/fake_scheduler_dvm_list.dart';
+
+class _FakeNostrMailService extends NostrMailService with FakeSchedulerDvmList {
+  @override
+  String? getPublicKey() => 'a' * 64;
+}
+
 const _pubkey =
     '3bf0c63fcb93463407af97a5e5ee64fa883d107ef9e558472c4eb9aaaefa459d';
 
 void main() {
-  late StorageService storage;
+  late _FakeNostrMailService service;
+  late Ndk ndk;
 
   final defaultDvm = find.text(shortNpub(NostrConfig.schedulerDvm));
   final ownDvm = find.text(shortNpub(_pubkey));
   final removeButtons = find.byTooltip('Remove');
 
   setUp(() async {
-    storage = StorageService()
-      ..db = await newDatabaseFactoryMemory().openDatabase('settings');
-    GetIt.I.registerSingleton(storage);
+    ndk = Ndk(
+      NdkConfig(
+        cache: MemCacheManager(),
+        eventVerifier: Bip340EventVerifier(useIsolate: false),
+        bootstrapRelays: const [],
+        logLevel: LogLevel.off,
+      ),
+    );
+    GetIt.I.registerSingleton<Ndk>(ndk);
+    GetIt.I.registerSingleton(
+      StorageService()
+        ..db = await newDatabaseFactoryMemory().openDatabase('settings'),
+    );
+    service = _FakeNostrMailService();
+    GetIt.I.registerSingleton<NostrMailService>(service);
     GetIt.I.registerSingleton(ThemeService());
     GetIt.I.registerSingleton(SettingsController());
   });
 
-  tearDown(() => GetIt.I.reset());
+  tearDown(() async {
+    await GetIt.I.reset();
+    await ndk.destroy();
+  });
 
   Future<void> pump(WidgetTester tester) => tester.pumpWidget(
     const MaterialApp(
@@ -41,12 +65,8 @@ void main() {
     ),
   );
 
-  /// Taps [finder], whose handler writes to the settings store.
-  Future<void> tapAndSave(WidgetTester tester, Finder finder) async {
-    await tester.runAsync(() async {
-      await tester.tap(finder);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
+  Future<void> tap(WidgetTester tester, Finder finder) async {
+    await tester.tap(finder);
     await tester.pumpAndSettle();
   }
 
@@ -55,26 +75,21 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), reference);
     await tester.pump();
-    await tapAndSave(tester, find.text('Add'));
+    await tap(tester, find.text('Add'));
   }
 
-  Future<List?> saved(WidgetTester tester) =>
-      tester.runAsync<List?>(() => storage.getSetting<List>('scheduler_dvms'));
+  List<String> listed() => [for (final dvm in service.listed) dvm.pubkey];
 
   testWidgets('keeps the default beside an added DVM', (tester) async {
     await pump(tester);
     expect(defaultDvm, findsOneWidget);
     expect(removeButtons, findsNothing);
 
-    final npub = Nip19.encodePubKey(_pubkey);
-    await add(tester, npub);
+    await add(tester, Nip19.encodePubKey(_pubkey));
     expect(defaultDvm, findsOneWidget);
     expect(ownDvm, findsOneWidget);
     expect(removeButtons, findsNWidgets(2));
-    expect(await saved(tester), [
-      Nip19.encodePubKey(NostrConfig.schedulerDvm),
-      npub,
-    ]);
+    expect(listed(), [NostrConfig.schedulerDvm, _pubkey]);
   });
 
   testWidgets('adding a known DVM again only changes its relays', (
@@ -97,15 +112,37 @@ void main() {
     await pump(tester);
     await add(tester, Nip19.encodePubKey(_pubkey));
 
-    await tapAndSave(tester, removeButtons.first);
+    await tap(tester, removeButtons.first);
     expect(defaultDvm, findsNothing);
     expect(find.widgetWithText(ActionChip, 'Default service'), findsOneWidget);
 
-    await tapAndSave(tester, removeButtons);
+    await tap(tester, removeButtons);
     expect(ownDvm, findsNothing);
     expect(defaultDvm, findsOneWidget);
     expect(find.byType(ActionChip), findsNothing);
-    expect(await saved(tester), isNull);
+    expect(listed(), isEmpty);
+  });
+
+  testWidgets('leaves the default out of the list when it is alone', (
+    tester,
+  ) async {
+    await pump(tester);
+    await add(tester, Nip19.encodePubKey(_pubkey));
+    await tap(tester, removeButtons.last);
+    expect(defaultDvm, findsOneWidget);
+    expect(listed(), isEmpty);
+  });
+
+  testWidgets('puts the list back when it could not be saved', (tester) async {
+    service.isUnreachable = true;
+    await pump(tester);
+    await add(tester, Nip19.encodePubKey(_pubkey));
+
+    expect(ownDvm, findsNothing);
+    expect(defaultDvm, findsOneWidget);
+    expect(find.text('Could not save. Try again.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('refuses what is not a DVM', (tester) async {

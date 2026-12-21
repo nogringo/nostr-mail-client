@@ -81,6 +81,7 @@
   "settingsSchedulerDvmDefault": "默认服务",
   "settingsSchedulerDvmHelper": "输入 npub，或输入 nprofile 以同时指定其中继。",
   "settingsSchedulerDvmInvalid": "请输入 npub 或 nprofile",
+  "settingsSchedulerDvmSaveFailed": "无法保存,请重试。",
   "settingsHosting": "托管",
   "settingsDebugTools": "调试工具",
   "aboutDebugToolsUnlocked": "调试工具现已在设置中可用",

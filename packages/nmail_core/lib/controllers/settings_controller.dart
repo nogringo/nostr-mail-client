@@ -32,7 +32,6 @@ class SettingsController {
   static const _alwaysLoadImagesKey = 'always_load_images';
   static const _dohServerKey = 'doh_server';
   static const defaultDohServer = 'https://cloudflare-dns.com/dns-query';
-  static const _schedulerDvmsKey = 'scheduler_dvms';
   static const _backgroundImageKey = 'background_image';
   static const _tiledBackgroundsKey = 'tiled_backgrounds';
   static const themeModeKey = 'theme_mode';
@@ -54,8 +53,10 @@ class SettingsController {
   final readingPane = ValueNotifier(false);
   final dohServer = ValueNotifier(defaultDohServer);
 
-  /// DVMs that each get the emails scheduled on this device, never empty.
+  /// DVMs that each get the emails the active account schedules, never empty.
   final schedulerDvms = ValueNotifier([SchedulerDvm.byDefault]);
+  final isSavingSchedulerDvms = ValueNotifier(false);
+  Future<void> _schedulerDvmsRefresh = Future.value();
 
   /// Bytes of an email's Blossom body downloaded on its own on this device,
   /// from accepted senders and from senders with no verdict. Null for any
@@ -129,6 +130,7 @@ class SettingsController {
       readingPane,
       dohServer,
       schedulerDvms,
+      isSavingSchedulerDvms,
       downloadLimitAllowed,
       downloadLimitUnknown,
       notificationsEnabled,
@@ -166,7 +168,6 @@ class SettingsController {
       _storageService.getSetting<bool>(_screenSecurityKey),
       _storageService.getSetting<List>(_tiledBackgroundsKey),
       _storageService.getSetting<bool>(_readingPaneKey),
-      _storageService.getSetting<List>(_schedulerDvmsKey),
     ]);
 
     alwaysLoadImages.value = (results[0] as bool?) ?? false;
@@ -193,7 +194,7 @@ class SettingsController {
     locale.value = _localeFromStorage(savedLocale);
     dohServer.value = (results[7] as String?) ?? defaultDohServer;
     schedulerDvms.value = _dvmsOrDefault(
-      [...?(results[13] as List?)?.cast<String>()].map(SchedulerDvm.tryParse),
+      await _nostrMailService.getCachedSchedulerDvms(),
     );
     debugToolsUnlocked.value = (results[8] as bool?) ?? false;
     final limits = await storedDownloadLimits(_storageService);
@@ -205,6 +206,7 @@ class SettingsController {
     await _refreshTheme();
 
     _refreshSignatureFromRelays();
+    _schedulerDvmsRefresh = _refreshSchedulerDvms();
   }
 
   /// Covers every account on this device, not only the active one: each carries
@@ -253,11 +255,32 @@ class SettingsController {
     }
   }
 
-  /// Pull the synced signature into the reactive value. Called by
+  Future<void> _refreshSchedulerDvms() async {
+    final pubkey = _pubkey;
+    if (pubkey == null) return;
+    try {
+      final dvms = await _nostrMailService.getSchedulerDvms();
+      if (_pubkey != pubkey || isSavingSchedulerDvms.value) return;
+      schedulerDvms.value = _dvmsOrDefault(dvms);
+      await _nostrMailService.locateSchedulerDvms(dvms);
+    } catch (_) {
+      return;
+    }
+  }
+
+  /// [schedulerDvms] once the refresh under way is over: right after a login,
+  /// they are still the default.
+  Future<List<SchedulerDvm>> latestSchedulerDvms() async {
+    await _schedulerDvmsRefresh;
+    return schedulerDvms.value;
+  }
+
+  /// Pull the synced settings into their reactive values. Called by
   /// `AuthController.onLoggedIn` once the client is attached to the new
   /// account, since `authStateChanges` fires before that.
   Future<void> reloadSyncedSettings() async {
     emailSignature.value = _cachedSignature;
+    _schedulerDvmsRefresh = _refreshSchedulerDvms();
     final mailboxes = GetIt.I<MailboxesController>()..applyCached();
     await _refreshSignatureFromRelays();
     mailboxes.applyCached();
@@ -344,39 +367,49 @@ class SettingsController {
     await _storageService.saveSetting(_dohServerKey, server);
   }
 
-  static List<SchedulerDvm> _dvmsOrDefault(Iterable<SchedulerDvm?> dvms) {
-    final known = dvms.nonNulls.toList();
-    return known.isEmpty ? [SchedulerDvm.byDefault] : known;
-  }
+  static List<SchedulerDvm> _dvmsOrDefault(List<SchedulerDvm> dvms) =>
+      dvms.isEmpty ? const [SchedulerDvm.byDefault] : dvms;
 
   /// Takes the place of the same DVM when it is already there, which is how
   /// its relays are given or changed.
-  Future<void> addSchedulerDvm(SchedulerDvm dvm) {
-    final current = schedulerDvms.value;
-    final isKnown = current.any((other) => other.pubkey == dvm.pubkey);
-    return _setSchedulerDvms([
-      for (final other in current) other.pubkey == dvm.pubkey ? dvm : other,
-      if (!isKnown) dvm,
-    ]);
-  }
+  Future<void> addSchedulerDvm(SchedulerDvm dvm) => _editSchedulerDvms(
+    (dvms) => [
+      for (final other in dvms) other.pubkey == dvm.pubkey ? dvm : other,
+      if (!dvms.any((other) => other.pubkey == dvm.pubkey)) dvm,
+    ],
+  );
 
   /// Removing the last one restores the default. Emails already scheduled stay
   /// with the DVMs that hold them.
-  Future<void> removeSchedulerDvm(SchedulerDvm dvm) => _setSchedulerDvms(
-    schedulerDvms.value.where((other) => other.pubkey != dvm.pubkey),
+  Future<void> removeSchedulerDvm(SchedulerDvm dvm) => _editSchedulerDvms(
+    (dvms) => [
+      for (final other in dvms)
+        if (other.pubkey != dvm.pubkey) other,
+    ],
   );
 
-  Future<void> _setSchedulerDvms(Iterable<SchedulerDvm> dvms) async {
-    final value = _dvmsOrDefault(dvms);
-    schedulerDvms.value = value;
-    // Left unsaved, the default follows the one of the next versions.
-    if (value.length == 1 &&
-        value.single.reference == SchedulerDvm.byDefault.reference) {
-      await _storageService.deleteSetting(_schedulerDvmsKey);
-    } else {
-      await _storageService.saveSetting(_schedulerDvmsKey, [
-        for (final dvm in value) dvm.reference,
-      ]);
+  /// Shows what [edit] makes of the list at once, and the list as it was when
+  /// it could not be published.
+  Future<void> _editSchedulerDvms(
+    List<SchedulerDvm> Function(List<SchedulerDvm> dvms) edit,
+  ) async {
+    if (isSavingSchedulerDvms.value) return;
+    final pubkey = _pubkey;
+    final previous = schedulerDvms.value;
+    isSavingSchedulerDvms.value = true;
+    schedulerDvms.value = _dvmsOrDefault(edit(previous));
+    try {
+      final saved = await _nostrMailService.updateSchedulerDvms((listed) {
+        final dvms = edit(_dvmsOrDefault(listed));
+        // Left out, the default follows the one of the next versions.
+        return dvms.length == 1 && dvms.single.isDefault ? const [] : dvms;
+      });
+      if (_pubkey == pubkey) schedulerDvms.value = _dvmsOrDefault(saved);
+    } catch (_) {
+      if (_pubkey == pubkey) schedulerDvms.value = previous;
+      rethrow;
+    } finally {
+      isSavingSchedulerDvms.value = false;
     }
   }
 

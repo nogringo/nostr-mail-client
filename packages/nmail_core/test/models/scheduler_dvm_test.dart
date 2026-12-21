@@ -11,7 +11,6 @@ void main() {
     final dvm = SchedulerDvm.tryParse(npub)!;
     expect(dvm.pubkey, pubkey);
     expect(dvm.relays, isEmpty);
-    expect(dvm.reference, npub);
   });
 
   test('reads the pubkey and the relays of an nprofile', () {
@@ -22,7 +21,6 @@ void main() {
     final dvm = SchedulerDvm.tryParse(nprofile)!;
     expect(dvm.pubkey, pubkey);
     expect(dvm.relays, ['wss://dvm.example.com', 'ws://192.168.1.10:7777']);
-    expect(dvm.reference, nprofile);
   });
 
   test('drops what is not a relay url from an nprofile', () {
@@ -36,7 +34,7 @@ void main() {
   });
 
   test('accepts a nostr: link, surrounding spaces and uppercase', () {
-    expect(SchedulerDvm.tryParse('  nostr:$npub ')!.reference, npub);
+    expect(SchedulerDvm.tryParse('  nostr:$npub ')!.pubkey, pubkey);
     expect(SchedulerDvm.tryParse(npub.toUpperCase())!.pubkey, pubkey);
   });
 
@@ -54,5 +52,36 @@ void main() {
     ]) {
       expect(SchedulerDvm.tryParse(input), isNull, reason: input);
     }
+  });
+
+  test('writes one relay per DVM, as its list entry holds', () {
+    expect(const SchedulerDvm(pubkey: pubkey).toTag(), ['p', pubkey]);
+    expect(
+      const SchedulerDvm(
+        pubkey: pubkey,
+        relays: ['wss://one.example.com', 'wss://two.example.com'],
+      ).toTag(),
+      ['p', pubkey, 'wss://one.example.com'],
+    );
+  });
+
+  test('reads the DVMs of a list, each once', () {
+    final other = 'a' * 64;
+    final dvms = SchedulerDvm.listFromTags([
+      ['d', 'scheduler-dvms'],
+      ['p', pubkey, 'wss://one.example.com', 'ignored'],
+      ['p', other.toUpperCase(), 'https://example.com'],
+      ['p', pubkey, 'wss://two.example.com'],
+      ['p', 'not a pubkey'],
+      ['p'],
+      [],
+    ]);
+    expect(
+      [for (final dvm in dvms) dvm.toTag()],
+      [
+        ['p', pubkey, 'wss://one.example.com'],
+        ['p', other],
+      ],
+    );
   });
 }

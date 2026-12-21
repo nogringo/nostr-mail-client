@@ -81,6 +81,7 @@
   "settingsSchedulerDvmDefault": "Oletuspalvelu",
   "settingsSchedulerDvmHelper": "Anna npub, tai nprofile ilmoittaaksesi myös sen palvelimet.",
   "settingsSchedulerDvmInvalid": "Anna npub tai nprofile",
+  "settingsSchedulerDvmSaveFailed": "Tallennus epäonnistui. Yritä uudelleen.",
   "settingsHosting": "Palvelimet",
   "settingsDebugTools": "Kehittäjätyökalut",
   "aboutDebugToolsUnlocked": "Kehittäjätyökalut ovat nyt käytettävissä asetuksissa",

@@ -277,6 +277,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => 'Anna npub tai nprofile';
 
   @override
+  String get settingsSchedulerDvmSaveFailed =>
+      'Tallennus epäonnistui. Yritä uudelleen.';
+
+  @override
   String get settingsHosting => 'Palvelimet';
 
   @override

@@ -580,6 +580,12 @@ abstract class AppLocalizations {
   /// **'Enter an npub or an nprofile'**
   String get settingsSchedulerDvmInvalid;
 
+  /// Error toast when adding or removing a scheduling service could not be saved
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Try again.'**
+  String get settingsSchedulerDvmSaveFailed;
+
   /// Settings tile and screen title for relays/blossom/bridges
   ///
   /// In en, this message translates to:

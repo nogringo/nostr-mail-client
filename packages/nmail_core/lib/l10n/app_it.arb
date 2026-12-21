@@ -81,6 +81,7 @@
   "settingsSchedulerDvmDefault": "Servizio predefinito",
   "settingsSchedulerDvmHelper": "Inserisci un npub, o un nprofile per indicare anche i suoi relay.",
   "settingsSchedulerDvmInvalid": "Inserisci un npub o un nprofile",
+  "settingsSchedulerDvmSaveFailed": "Salvataggio non riuscito. Riprova.",
   "settingsHosting": "Hosting",
   "settingsDebugTools": "Strumenti di debug",
   "aboutDebugToolsUnlocked": "Gli strumenti di debug sono ora disponibili nelle Impostazioni",

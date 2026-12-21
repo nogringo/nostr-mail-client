@@ -276,6 +276,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => 'Enter an npub or an nprofile';
 
   @override
+  String get settingsSchedulerDvmSaveFailed => 'Could not save. Try again.';
+
+  @override
   String get settingsHosting => 'Hosting';
 
   @override

@@ -276,6 +276,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => 'Введите npub или nprofile';
 
   @override
+  String get settingsSchedulerDvmSaveFailed =>
+      'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
   String get settingsHosting => 'Хостинг';
 
   @override

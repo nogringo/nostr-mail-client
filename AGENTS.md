@@ -243,6 +243,7 @@ The app is deeply coupled to `ndk`, `ndk_flutter`, and `nostr_mail`.
 - Email events are Nostr gift-wraps.
 - Read/unread state uses NIP-32 labels such as `state:read`.
 - DM relay lists, NIP-65 relay lists, Blossom servers, bridge settings, and recommended defaults are centralized in config/services/controllers.
+- The DVMs that send scheduled emails are the account's `scheduler-dvms` [generic list](https://openspecs.uid.ovh/spec/npub1kg4sdvz3l4fr99n2jdz2vdxe2mpacva87hkdetv76ywacsfq5leqquw5te/scheduler-dvm#6-users-dvm-list) (kind 36205, NIP-44 encrypted), shared with its other Nostr clients.
 - Offline Nostr event broadcast and Blossom uploads are queued through the offline queue shim packages.
 - Event verification is enabled by default through `NdkEventVerifier`; the older switchable verifier/no-verifier setup is no longer present in the current bootstrap.
 

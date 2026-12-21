@@ -277,6 +277,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => 'Saisissez un npub ou un nprofile';
 
   @override
+  String get settingsSchedulerDvmSaveFailed =>
+      'Impossible d\'enregistrer. Réessayez.';
+
+  @override
   String get settingsHosting => 'Hébergement';
 
   @override

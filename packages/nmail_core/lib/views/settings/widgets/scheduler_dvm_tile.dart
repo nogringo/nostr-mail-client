@@ -12,6 +12,7 @@ class SchedulerDvmTile extends StatelessWidget {
     required this.dvm,
     required this.index,
     required this.count,
+    required this.isRemovable,
     required this.onRemove,
   });
 
@@ -19,7 +20,9 @@ class SchedulerDvmTile extends StatelessWidget {
   final int index;
   final int count;
 
-  /// Null when the DVM cannot be removed.
+  final bool isRemovable;
+
+  /// Null while the button is disabled.
   final VoidCallback? onRemove;
 
   @override
@@ -46,13 +49,13 @@ class SchedulerDvmTile extends StatelessWidget {
           subtitle: subtitle.isEmpty
               ? null
               : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
-          trailing: onRemove == null
-              ? null
-              : IconButton(
+          trailing: isRemovable
+              ? IconButton(
                   icon: const Icon(Icons.close),
                   tooltip: l.actionRemove,
                   onPressed: onRemove,
-                ),
+                )
+              : null,
         ),
       ),
     );

@@ -268,6 +268,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSchedulerDvmInvalid => 'npub または nprofile を入力してください';
 
   @override
+  String get settingsSchedulerDvmSaveFailed => '保存できませんでした。もう一度お試しください。';
+
+  @override
   String get settingsHosting => 'ホスティング';
 
   @override

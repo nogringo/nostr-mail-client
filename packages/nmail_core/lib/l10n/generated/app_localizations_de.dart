@@ -280,6 +280,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Gib ein npub oder ein nprofile ein';
 
   @override
+  String get settingsSchedulerDvmSaveFailed =>
+      'Speichern fehlgeschlagen. Versuch es noch einmal.';
+
+  @override
   String get settingsHosting => 'Hosting';
 
   @override
