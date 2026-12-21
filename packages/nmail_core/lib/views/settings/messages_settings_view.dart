@@ -8,6 +8,7 @@ import 'package:nmail_core/utils/responsive_helper.dart';
 import 'widgets/always_load_images_tile.dart';
 import 'widgets/doh_server_tile.dart';
 import 'widgets/download_limit_tile.dart';
+import 'widgets/scheduler_dvms_section.dart';
 import 'widgets/screen_security_tile.dart';
 import 'widgets/settings_group.dart';
 import 'widgets/settings_section_header.dart';
@@ -49,6 +50,7 @@ class MessagesSettingsView extends StatelessWidget {
                     (index, count) => DohServerTile(index: index, count: count),
                   ],
                 ),
+                const SchedulerDvmsSection(),
                 SettingsSectionHeader(
                   title: l.settingsAutoDownload,
                   description: l.settingsAutoDownloadDescription,

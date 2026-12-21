@@ -256,6 +256,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsDohServerInvalid => 'Введите адрес https://';
 
   @override
+  String get settingsSchedulerDvms => 'Сервисы отложенной отправки (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Отправляют запланированные письма в выбранное время. Если их несколько, достаточно, чтобы один был в сети.';
+
+  @override
+  String get settingsSchedulerDvmAdd => 'Добавить сервис отложенной отправки';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Сервис по умолчанию';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Введите npub или nprofile, чтобы указать и его реле.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Введите npub или nprofile';
+
+  @override
   String get settingsHosting => 'Хостинг';
 
   @override

@@ -248,6 +248,26 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDohServerInvalid => 'https:// のアドレスを入力してください';
 
   @override
+  String get settingsSchedulerDvms => '予約送信サービス (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      '予約したメールを指定の時刻に送信します。複数ある場合は、1 つでもオンラインなら送信されます。';
+
+  @override
+  String get settingsSchedulerDvmAdd => '予約送信サービスを追加';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'デフォルトのサービス';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'npub を入力するか、リレーも指定する場合は nprofile を入力してください。';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'npub または nprofile を入力してください';
+
+  @override
   String get settingsHosting => 'ホスティング';
 
   @override

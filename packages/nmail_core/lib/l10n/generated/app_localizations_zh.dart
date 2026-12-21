@@ -246,6 +246,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDohServerInvalid => '请输入 https:// 地址';
 
   @override
+  String get settingsSchedulerDvms => '定时发送服务 (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      '在所选时间发送您的定时邮件。如有多个，只需其中一个在线即可。';
+
+  @override
+  String get settingsSchedulerDvmAdd => '添加定时发送服务';
+
+  @override
+  String get settingsSchedulerDvmDefault => '默认服务';
+
+  @override
+  String get settingsSchedulerDvmHelper => '输入 npub，或输入 nprofile 以同时指定其中继。';
+
+  @override
+  String get settingsSchedulerDvmInvalid => '请输入 npub 或 nprofile';
+
+  @override
   String get settingsHosting => '托管';
 
   @override

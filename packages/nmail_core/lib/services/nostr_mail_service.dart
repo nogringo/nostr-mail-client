@@ -69,7 +69,6 @@ class NostrMailService {
       syncEngine: GetIt.I<SyncEngine>(),
       broadcastQueue: GetIt.I<OfflineBroadcast>(),
       blossomUploadQueue: GetIt.I<OfflineBlossomUpload>(),
-      schedulerDvm: NostrConfig.schedulerDvm,
       defaultNip65Relays: NostrConfig.recommendedInboxOutboxRelays,
       downloadLimits: await SettingsController.storedDownloadLimits(
         _storageService,

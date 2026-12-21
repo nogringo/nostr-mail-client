@@ -908,6 +908,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
         document: document,
       );
 
+      final dvms = GetIt.I<SettingsController>().schedulerDvms.value;
       await _nostrMailService.client.scheduleMime(
         message,
         to: _toTransportRecipients(recipients),
@@ -916,6 +917,8 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
         signRumor: mode != SendMode.normal,
         isPublic: mode == SendMode.public,
         at: at,
+        dvmPubkeys: [for (final dvm in dvms) dvm.pubkey],
+        dvmReadRelays: {for (final dvm in dvms) ...dvm.relays}.toList(),
       );
 
       return true;

@@ -14,6 +14,7 @@ import 'mailboxes_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/background_preset.dart';
 import 'package:nmail_core/models/community_theme.dart';
+import 'package:nmail_core/models/scheduler_dvm.dart';
 import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/notification_service.dart';
 import 'package:nmail_core/services/push_registration_service.dart';
@@ -31,6 +32,7 @@ class SettingsController {
   static const _alwaysLoadImagesKey = 'always_load_images';
   static const _dohServerKey = 'doh_server';
   static const defaultDohServer = 'https://cloudflare-dns.com/dns-query';
+  static const _schedulerDvmsKey = 'scheduler_dvms';
   static const _backgroundImageKey = 'background_image';
   static const _tiledBackgroundsKey = 'tiled_backgrounds';
   static const themeModeKey = 'theme_mode';
@@ -51,6 +53,9 @@ class SettingsController {
   /// enough for both.
   final readingPane = ValueNotifier(false);
   final dohServer = ValueNotifier(defaultDohServer);
+
+  /// DVMs that each get the emails scheduled on this device, never empty.
+  final schedulerDvms = ValueNotifier([SchedulerDvm.byDefault]);
 
   /// Bytes of an email's Blossom body downloaded on its own on this device,
   /// from accepted senders and from senders with no verdict. Null for any
@@ -123,6 +128,7 @@ class SettingsController {
       screenSecurity,
       readingPane,
       dohServer,
+      schedulerDvms,
       downloadLimitAllowed,
       downloadLimitUnknown,
       notificationsEnabled,
@@ -160,6 +166,7 @@ class SettingsController {
       _storageService.getSetting<bool>(_screenSecurityKey),
       _storageService.getSetting<List>(_tiledBackgroundsKey),
       _storageService.getSetting<bool>(_readingPaneKey),
+      _storageService.getSetting<List>(_schedulerDvmsKey),
     ]);
 
     alwaysLoadImages.value = (results[0] as bool?) ?? false;
@@ -185,6 +192,9 @@ class SettingsController {
     final savedLocale = results[6] as String?;
     locale.value = _localeFromStorage(savedLocale);
     dohServer.value = (results[7] as String?) ?? defaultDohServer;
+    schedulerDvms.value = _dvmsOrDefault(
+      [...?(results[13] as List?)?.cast<String>()].map(SchedulerDvm.tryParse),
+    );
     debugToolsUnlocked.value = (results[8] as bool?) ?? false;
     final limits = await storedDownloadLimits(_storageService);
     downloadLimitAllowed.value = limits.allowed;
@@ -332,6 +342,42 @@ class SettingsController {
     }
     dohServer.value = server;
     await _storageService.saveSetting(_dohServerKey, server);
+  }
+
+  static List<SchedulerDvm> _dvmsOrDefault(Iterable<SchedulerDvm?> dvms) {
+    final known = dvms.nonNulls.toList();
+    return known.isEmpty ? [SchedulerDvm.byDefault] : known;
+  }
+
+  /// Takes the place of the same DVM when it is already there, which is how
+  /// its relays are given or changed.
+  Future<void> addSchedulerDvm(SchedulerDvm dvm) {
+    final current = schedulerDvms.value;
+    final isKnown = current.any((other) => other.pubkey == dvm.pubkey);
+    return _setSchedulerDvms([
+      for (final other in current) other.pubkey == dvm.pubkey ? dvm : other,
+      if (!isKnown) dvm,
+    ]);
+  }
+
+  /// Removing the last one restores the default. Emails already scheduled stay
+  /// with the DVMs that hold them.
+  Future<void> removeSchedulerDvm(SchedulerDvm dvm) => _setSchedulerDvms(
+    schedulerDvms.value.where((other) => other.pubkey != dvm.pubkey),
+  );
+
+  Future<void> _setSchedulerDvms(Iterable<SchedulerDvm> dvms) async {
+    final value = _dvmsOrDefault(dvms);
+    schedulerDvms.value = value;
+    // Left unsaved, the default follows the one of the next versions.
+    if (value.length == 1 &&
+        value.single.reference == SchedulerDvm.byDefault.reference) {
+      await _storageService.deleteSetting(_schedulerDvmsKey);
+    } else {
+      await _storageService.saveSetting(_schedulerDvmsKey, [
+        for (final dvm in value) dvm.reference,
+      ]);
+    }
   }
 
   Future<void> unlockDebugTools() async {
@@ -646,6 +692,7 @@ class SettingsController {
     alwaysLoadImages.value = false;
     readingPane.value = false;
     dohServer.value = defaultDohServer;
+    schedulerDvms.value = [SchedulerDvm.byDefault];
     downloadLimitAllowed.value = defaultDownloadLimitAllowed;
     downloadLimitUnknown.value = defaultDownloadLimitUnknown;
     _applyDownloadLimits();

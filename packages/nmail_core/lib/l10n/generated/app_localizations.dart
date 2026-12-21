@@ -544,6 +544,42 @@ abstract class AppLocalizations {
   /// **'Enter an https:// address'**
   String get settingsDohServerInvalid;
 
+  /// Title of the settings section listing the Nostr DVMs (Data Vending Machines) that send scheduled emails
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduling services (DVM)'**
+  String get settingsSchedulerDvms;
+
+  /// Line under the title of the scheduling services section
+  ///
+  /// In en, this message translates to:
+  /// **'They send your scheduled emails at the chosen time. With several, one of them being online is enough.'**
+  String get settingsSchedulerDvmsDescription;
+
+  /// Row adding a scheduling service, and title of its dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Add a scheduling service'**
+  String get settingsSchedulerDvmAdd;
+
+  /// Subtitle of the scheduling service the app comes with
+  ///
+  /// In en, this message translates to:
+  /// **'Default service'**
+  String get settingsSchedulerDvmDefault;
+
+  /// Helper text under the field of the dialog adding a scheduling service
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an npub, or an nprofile to give its relays too.'**
+  String get settingsSchedulerDvmHelper;
+
+  /// Error under the scheduling service field when the value is neither an npub nor an nprofile
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an npub or an nprofile'**
+  String get settingsSchedulerDvmInvalid;
+
   /// Settings tile and screen title for relays/blossom/bridges
   ///
   /// In en, this message translates to:

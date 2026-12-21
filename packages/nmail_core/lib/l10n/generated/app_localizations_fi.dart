@@ -257,6 +257,26 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsDohServerInvalid => 'Anna https://-osoite';
 
   @override
+  String get settingsSchedulerDvms => 'Ajastuspalvelut (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Lähettävät ajastetut viestisi valittuna aikana. Jos niitä on useita, riittää että yksi on verkossa.';
+
+  @override
+  String get settingsSchedulerDvmAdd => 'Lisää ajastuspalvelu';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Oletuspalvelu';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Anna npub, tai nprofile ilmoittaaksesi myös sen palvelimet.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Anna npub tai nprofile';
+
+  @override
   String get settingsHosting => 'Palvelimet';
 
   @override

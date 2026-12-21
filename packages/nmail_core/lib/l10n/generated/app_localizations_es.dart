@@ -256,6 +256,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsDohServerInvalid => 'Introduce una dirección https://';
 
   @override
+  String get settingsSchedulerDvms => 'Servicios de programación (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Envían tus correos programados a la hora elegida. Si hay varios, basta con que uno esté en línea.';
+
+  @override
+  String get settingsSchedulerDvmAdd => 'Añadir un servicio de programación';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Servicio predeterminado';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Introduce un npub, o un nprofile para indicar también sus relays.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Introduce un npub o un nprofile';
+
+  @override
   String get settingsHosting => 'Alojamiento';
 
   @override

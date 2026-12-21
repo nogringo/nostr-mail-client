@@ -257,6 +257,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsDohServerInvalid => 'Introduza um endereço https://';
 
   @override
+  String get settingsSchedulerDvms => 'Serviços de agendamento (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Enviam os seus emails agendados à hora escolhida. Se houver vários, basta que um esteja online.';
+
+  @override
+  String get settingsSchedulerDvmAdd => 'Adicionar um serviço de agendamento';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Serviço predefinido';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Introduza um npub, ou um nprofile para indicar também os seus relays.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Introduza um npub ou um nprofile';
+
+  @override
   String get settingsHosting => 'Hospedagem';
 
   @override
@@ -3321,6 +3341,26 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsDohServerInvalid => 'Digite um endereço https://';
+
+  @override
+  String get settingsSchedulerDvms => 'Serviços de agendamento (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Enviam seus e-mails agendados no horário escolhido. Se houver vários, basta que um esteja online.';
+
+  @override
+  String get settingsSchedulerDvmAdd => 'Adicionar um serviço de agendamento';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Serviço padrão';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Digite um npub, ou um nprofile para indicar também os relays dele.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Digite um npub ou um nprofile';
 
   @override
   String get settingsHosting => 'Hospedagem';

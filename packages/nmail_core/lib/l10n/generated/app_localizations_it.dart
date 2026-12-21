@@ -256,6 +256,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsDohServerInvalid => 'Inserisci un indirizzo https://';
 
   @override
+  String get settingsSchedulerDvms => 'Servizi di pianificazione (DVM)';
+
+  @override
+  String get settingsSchedulerDvmsDescription =>
+      'Inviano le tue email programmate all\'ora scelta. Se sono più di uno, basta che uno sia online.';
+
+  @override
+  String get settingsSchedulerDvmAdd =>
+      'Aggiungi un servizio di pianificazione';
+
+  @override
+  String get settingsSchedulerDvmDefault => 'Servizio predefinito';
+
+  @override
+  String get settingsSchedulerDvmHelper =>
+      'Inserisci un npub, o un nprofile per indicare anche i suoi relay.';
+
+  @override
+  String get settingsSchedulerDvmInvalid => 'Inserisci un npub o un nprofile';
+
+  @override
   String get settingsHosting => 'Hosting';
 
   @override
