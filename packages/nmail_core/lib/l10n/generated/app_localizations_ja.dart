@@ -241,21 +241,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDohServer => 'DNS-over-HTTPS サーバー';
 
   @override
-  String get settingsDohServerHelper =>
-      'Nostr アドレスがメールも受信できるかを確認します。空欄にするとデフォルトのサーバーを使用します。';
+  String get settingsDohServerDescription => 'Nostr アドレスがメールも受信できるかを確認します。';
+
+  @override
+  String get settingsDohServerHelper => '空欄にするとデフォルトのサーバーを使用します。';
 
   @override
   String get settingsDohServerInvalid => 'https:// のアドレスを入力してください';
 
   @override
-  String get settingsSchedulerDvms => '予約送信サービス (DVM)';
+  String get settingsSchedulerDvms => '予約送信';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      '予約したメールを指定の時刻に送信します。複数ある場合は、1 つでもオンラインなら送信されます。';
+      'これらのサービスが、指定の時刻にメールを送信します。1 つでもオンラインなら送信されます。';
 
   @override
-  String get settingsSchedulerDvmAdd => '予約送信サービスを追加';
+  String get settingsSchedulerDvmAdd => 'サービスを追加';
 
   @override
   String get settingsSchedulerDvmDefault => 'デフォルトのサービス';
@@ -2764,7 +2766,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      '上限を超えるメールは、ダウンロードするまで待機します。ブロックした差出人のメールは、小さいものだけがダウンロードされます。';
+      '選択したサイズを超えるメールは、ダウンロードするまで待機します。ブロックした差出人のメールは、小さいものだけがダウンロードされます。';
 
   @override
   String get settingsAutoDownloadAccepted => '承認済みの差出人';

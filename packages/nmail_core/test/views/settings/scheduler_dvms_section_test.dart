@@ -7,12 +7,14 @@ import 'package:sembast/sembast_memory.dart' hide Finder;
 import 'package:nmail_core/config/nostr_config.dart';
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import 'package:nmail_core/services/metadata_service.dart';
 import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/storage_service.dart';
 import 'package:nmail_core/services/theme_service.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/views/settings/widgets/scheduler_dvms_section.dart';
 
+import '../../helpers/fake_metadata_service.dart';
 import '../../helpers/fake_scheduler_dvm_list.dart';
 
 class _FakeNostrMailService extends NostrMailService with FakeSchedulerDvmList {
@@ -25,6 +27,7 @@ const _pubkey =
 
 void main() {
   late _FakeNostrMailService service;
+  late FakeMetadataService metadata;
   late Ndk ndk;
 
   final defaultDvm = find.text(shortNpub(NostrConfig.schedulerDvm));
@@ -45,6 +48,8 @@ void main() {
       StorageService()
         ..db = await newDatabaseFactoryMemory().openDatabase('settings'),
     );
+    metadata = FakeMetadataService();
+    GetIt.I.registerSingleton<MetadataService>(metadata);
     service = _FakeNostrMailService();
     GetIt.I.registerSingleton<NostrMailService>(service);
     GetIt.I.registerSingleton(ThemeService());
@@ -71,7 +76,7 @@ void main() {
   }
 
   Future<void> add(WidgetTester tester, String reference) async {
-    await tester.tap(find.text('Add a scheduling service'));
+    await tester.tap(find.text('Add a service'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), reference);
     await tester.pump();
@@ -90,6 +95,19 @@ void main() {
     expect(ownDvm, findsOneWidget);
     expect(removeButtons, findsNWidgets(2));
     expect(listed(), [NostrConfig.schedulerDvm, _pubkey]);
+  });
+
+  testWidgets('names a DVM after its profile once it arrives', (tester) async {
+    await pump(tester);
+    expect(defaultDvm, findsOneWidget);
+
+    metadata.resolve(
+      Metadata(pubKey: NostrConfig.schedulerDvm, name: 'Scheduler'),
+    );
+    await tester.pump();
+    expect(defaultDvm, findsNothing);
+    expect(find.text('Scheduler'), findsOneWidget);
+    expect(find.text('Default service'), findsOneWidget);
   });
 
   testWidgets('adding a known DVM again only changes its relays', (
@@ -147,7 +165,7 @@ void main() {
 
   testWidgets('refuses what is not a DVM', (tester) async {
     await pump(tester);
-    await tester.tap(find.text('Add a scheduling service'));
+    await tester.tap(find.text('Add a service'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'wss://dvm.example.com');
     await tester.pump();

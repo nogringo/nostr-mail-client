@@ -249,21 +249,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsDohServer => 'Сервер DNS-over-HTTPS';
 
   @override
+  String get settingsDohServerDescription =>
+      'Проверяет, принимает ли адрес Nostr также электронную почту.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Проверяет, принимает ли адрес Nostr также электронную почту. Оставьте пустым для сервера по умолчанию.';
+      'Оставьте пустым для сервера по умолчанию.';
 
   @override
   String get settingsDohServerInvalid => 'Введите адрес https://';
 
   @override
-  String get settingsSchedulerDvms => 'Сервисы отложенной отправки (DVM)';
+  String get settingsSchedulerDvms => 'Отложенная отправка';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Отправляют запланированные письма в выбранное время. Если их несколько, достаточно, чтобы один был в сети.';
+      'Эти сервисы отправляют ваши письма в выбранное время. Достаточно, чтобы один был в сети.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Добавить сервис отложенной отправки';
+  String get settingsSchedulerDvmAdd => 'Добавить сервис';
 
   @override
   String get settingsSchedulerDvmDefault => 'Сервис по умолчанию';
@@ -2996,7 +3000,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Письма сверх лимита ждут, пока вы их скачаете. От заблокированных отправителей загружаются только небольшие письма.';
+      'Письмо больше выбранного размера ждёт, пока вы его скачаете. От заблокированных отправителей загружаются только небольшие письма.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Принятые отправители';

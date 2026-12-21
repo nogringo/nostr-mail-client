@@ -250,21 +250,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsDohServer => 'Servidor DNS-over-HTTPS';
 
   @override
+  String get settingsDohServerDescription =>
+      'Verifica se um endereço Nostr também recebe emails.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Verifica se um endereço Nostr também recebe emails. Deixe em branco para usar o servidor predefinido.';
+      'Deixe em branco para usar o servidor predefinido.';
 
   @override
   String get settingsDohServerInvalid => 'Introduza um endereço https://';
 
   @override
-  String get settingsSchedulerDvms => 'Serviços de agendamento (DVM)';
+  String get settingsSchedulerDvms => 'Envio agendado';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Enviam os seus emails agendados à hora escolhida. Se houver vários, basta que um esteja online.';
+      'Estes serviços enviam os seus emails à hora escolhida. Basta que um esteja online.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Adicionar um serviço de agendamento';
+  String get settingsSchedulerDvmAdd => 'Adicionar um serviço';
 
   @override
   String get settingsSchedulerDvmDefault => 'Serviço predefinido';
@@ -2982,7 +2986,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Os emails acima do limite aguardam até os transferir. Dos remetentes bloqueados, só são transferidos os emails pequenos.';
+      'Um email acima do tamanho escolhido aguarda até o transferir. Dos remetentes bloqueados, só são transferidos os emails pequenos.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Remetentes aceites';
@@ -3340,21 +3344,25 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get settingsDohServer => 'Servidor DNS-over-HTTPS';
 
   @override
+  String get settingsDohServerDescription =>
+      'Verifica se um endereço Nostr também recebe e-mails.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Verifica se um endereço Nostr também recebe e-mails. Deixe em branco para usar o servidor padrão.';
+      'Deixe em branco para usar o servidor padrão.';
 
   @override
   String get settingsDohServerInvalid => 'Digite um endereço https://';
 
   @override
-  String get settingsSchedulerDvms => 'Serviços de agendamento (DVM)';
+  String get settingsSchedulerDvms => 'Envio agendado';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Enviam seus e-mails agendados no horário escolhido. Se houver vários, basta que um esteja online.';
+      'Estes serviços enviam seus e-mails no horário escolhido. Basta que um esteja online.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Adicionar um serviço de agendamento';
+  String get settingsSchedulerDvmAdd => 'Adicionar um serviço';
 
   @override
   String get settingsSchedulerDvmDefault => 'Serviço padrão';
@@ -6070,7 +6078,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'E-mails acima do limite aguardam até você baixá-los. De remetentes bloqueados, só e-mails pequenos são baixados.';
+      'Um e-mail acima do tamanho escolhido aguarda até você baixá-lo. De remetentes bloqueados, só e-mails pequenos são baixados.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Remetentes aceitos';

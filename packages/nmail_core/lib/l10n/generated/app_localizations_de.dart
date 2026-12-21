@@ -252,21 +252,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsDohServer => 'DNS-over-HTTPS-Server';
 
   @override
-  String get settingsDohServerHelper =>
-      'Prüft, ob eine Nostr-Adresse auch E-Mails empfängt. Leer lassen für den Standardserver.';
+  String get settingsDohServerDescription =>
+      'Prüft, ob eine Nostr-Adresse auch E-Mails empfängt.';
+
+  @override
+  String get settingsDohServerHelper => 'Leer lassen für den Standardserver.';
 
   @override
   String get settingsDohServerInvalid => 'Gib eine https://-Adresse ein';
 
   @override
-  String get settingsSchedulerDvms => 'Planungsdienste (DVM)';
+  String get settingsSchedulerDvms => 'Geplanter Versand';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Verschicken deine geplanten E-Mails zum gewählten Zeitpunkt. Bei mehreren reicht es, wenn einer davon online ist.';
+      'Diese Dienste verschicken deine E-Mails zum gewählten Zeitpunkt. Es reicht, wenn einer davon online ist.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Planungsdienst hinzufügen';
+  String get settingsSchedulerDvmAdd => 'Dienst hinzufügen';
 
   @override
   String get settingsSchedulerDvmDefault => 'Standarddienst';
@@ -2978,7 +2981,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'E-Mails über dem Limit warten, bis du sie herunterlädst. Von blockierten Absendern werden nur kleine E-Mails heruntergeladen.';
+      'Eine E-Mail über der gewählten Größe wartet, bis du sie herunterlädst. Von blockierten Absendern werden nur kleine E-Mails heruntergeladen.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Akzeptierte Absender';

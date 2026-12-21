@@ -526,16 +526,22 @@ abstract class AppLocalizations {
   /// **'The signature images could not be loaded. The email goes without them.'**
   String get composeSignatureImagesFailed;
 
-  /// Title of the setting holding the DNS-over-HTTPS server URL
+  /// Title of the settings section holding the DNS-over-HTTPS server URL, and of its dialog
   ///
   /// In en, this message translates to:
   /// **'DNS-over-HTTPS server'**
   String get settingsDohServer;
 
-  /// Helper text under the DNS-over-HTTPS server field, saying what it is used for
+  /// Line under the title of the DNS-over-HTTPS server section, saying what it is used for
   ///
   /// In en, this message translates to:
-  /// **'Checks whether a Nostr address also receives email. Leave empty for the default server.'**
+  /// **'Checks whether a Nostr address also receives email.'**
+  String get settingsDohServerDescription;
+
+  /// Helper text under the DNS-over-HTTPS server field
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for the default server.'**
   String get settingsDohServerHelper;
 
   /// Error under the DNS-over-HTTPS server field when the value is not an https URL
@@ -547,19 +553,19 @@ abstract class AppLocalizations {
   /// Title of the settings section listing the Nostr DVMs (Data Vending Machines) that send scheduled emails
   ///
   /// In en, this message translates to:
-  /// **'Scheduling services (DVM)'**
+  /// **'Scheduled sending'**
   String get settingsSchedulerDvms;
 
   /// Line under the title of the scheduling services section
   ///
   /// In en, this message translates to:
-  /// **'They send your scheduled emails at the chosen time. With several, one of them being online is enough.'**
+  /// **'These services send your emails at the chosen time. Only one needs to be online.'**
   String get settingsSchedulerDvmsDescription;
 
   /// Row adding a scheduling service, and title of its dialog
   ///
   /// In en, this message translates to:
-  /// **'Add a scheduling service'**
+  /// **'Add a service'**
   String get settingsSchedulerDvmAdd;
 
   /// Subtitle of the scheduling service the app comes with
@@ -5035,7 +5041,7 @@ abstract class AppLocalizations {
   /// Description under the automatic download section header
   ///
   /// In en, this message translates to:
-  /// **'Emails over the limit wait until you download them. From blocked senders, only small emails are downloaded.'**
+  /// **'An email over the chosen size waits until you download it. From blocked senders, only small emails are downloaded.'**
   String get settingsAutoDownloadDescription;
 
   /// Settings tile title: automatic download limit for senders the user accepted

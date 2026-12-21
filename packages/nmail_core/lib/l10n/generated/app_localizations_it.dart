@@ -249,22 +249,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsDohServer => 'Server DNS-over-HTTPS';
 
   @override
+  String get settingsDohServerDescription =>
+      'Verifica se un indirizzo Nostr riceve anche email.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Verifica se un indirizzo Nostr riceve anche email. Lascia vuoto per il server predefinito.';
+      'Lascia vuoto per il server predefinito.';
 
   @override
   String get settingsDohServerInvalid => 'Inserisci un indirizzo https://';
 
   @override
-  String get settingsSchedulerDvms => 'Servizi di pianificazione (DVM)';
+  String get settingsSchedulerDvms => 'Invio programmato';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Inviano le tue email programmate all\'ora scelta. Se sono più di uno, basta che uno sia online.';
+      'Questi servizi inviano le tue email all\'ora scelta. Basta che uno sia online.';
 
   @override
-  String get settingsSchedulerDvmAdd =>
-      'Aggiungi un servizio di pianificazione';
+  String get settingsSchedulerDvmAdd => 'Aggiungi un servizio';
 
   @override
   String get settingsSchedulerDvmDefault => 'Servizio predefinito';
@@ -2982,7 +2985,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Le email oltre il limite restano in attesa finché non le scarichi. Dai mittenti bloccati vengono scaricate solo le email piccole.';
+      'Un\'email oltre la dimensione scelta resta in attesa finché non la scarichi. Dai mittenti bloccati vengono scaricate solo le email piccole.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Mittenti accettati';

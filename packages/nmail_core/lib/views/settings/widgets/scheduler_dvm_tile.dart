@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/scheduler_dvm.dart';
+import 'package:nmail_core/services/metadata_service.dart';
+import 'package:nmail_core/utils/metadata_extensions.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
 import 'package:nmail_core/utils/relay_utils.dart';
 import 'package:nmail_core/utils/segmented_list_shape.dart';
+import 'package:nmail_core/widgets/nostr_avatar_visual.dart';
 
 class SchedulerDvmTile extends StatelessWidget {
   const SchedulerDvmTile({
@@ -38,24 +42,38 @@ class SchedulerDvmTile extends StatelessWidget {
         horizontal: 16,
         vertical: segmentedListGap / 2,
       ),
-      child: Material(
-        type: MaterialType.transparency,
-        child: ListTile(
-          tileColor: colorScheme.surfaceContainerHigh,
-          shape: segmentedListShape(index: index, count: count),
-          minTileHeight: subtitle.isEmpty ? 56 : 72,
-          leading: const Icon(Icons.schedule_send_outlined),
-          title: Text(shortNpub(dvm.pubkey)),
-          subtitle: subtitle.isEmpty
-              ? null
-              : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
-          trailing: isRemovable
-              ? IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: l.actionRemove,
-                  onPressed: onRemove,
-                )
-              : null,
+      child: ValueListenableBuilder(
+        valueListenable: GetIt.I<MetadataService>().of(
+          dvm.pubkey,
+          hintRelays: dvm.relays,
+        ),
+        builder: (context, metadata, _) => Material(
+          type: MaterialType.transparency,
+          child: ListTile(
+            tileColor: colorScheme.surfaceContainerHigh,
+            shape: segmentedListShape(index: index, count: count),
+            minTileHeight: subtitle.isEmpty ? 56 : 72,
+            leading: NostrAvatarVisual(
+              pubkey: dvm.pubkey,
+              metadata: metadata,
+              radius: 12,
+            ),
+            title: Text(
+              metadata?.realName ?? shortNpub(dvm.pubkey),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: subtitle.isEmpty
+                ? null
+                : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
+            trailing: isRemovable
+                ? IconButton(
+                    icon: const Icon(Icons.close),
+                    tooltip: l.actionRemove,
+                    onPressed: onRemove,
+                  )
+                : null,
+          ),
         ),
       ),
     );

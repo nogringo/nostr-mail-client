@@ -10,8 +10,10 @@ class FakeMetadataService extends MetadataService {
   final _resolved = StreamController<Metadata>.broadcast();
 
   @override
-  ValueNotifier<Metadata?> of(String pubkey) =>
-      _profiles.putIfAbsent(pubkey, () => ValueNotifier<Metadata?>(null));
+  ValueNotifier<Metadata?> of(
+    String pubkey, {
+    List<String> hintRelays = const [],
+  }) => _profiles.putIfAbsent(pubkey, () => ValueNotifier<Metadata?>(null));
 
   @override
   Stream<Metadata> get resolved => _resolved.stream;

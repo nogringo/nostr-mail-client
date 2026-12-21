@@ -47,10 +47,8 @@ class MessagesSettingsView extends StatelessWidget {
                     if (ScreenSecurity.isSupported)
                       (index, count) =>
                           ScreenSecurityTile(index: index, count: count),
-                    (index, count) => DohServerTile(index: index, count: count),
                   ],
                 ),
-                const SchedulerDvmsSection(),
                 SettingsSectionHeader(
                   title: l.settingsAutoDownload,
                   description: l.settingsAutoDownloadDescription,
@@ -73,6 +71,16 @@ class MessagesSettingsView extends StatelessWidget {
                       index: index,
                       count: count,
                     ),
+                  ],
+                ),
+                const SchedulerDvmsSection(),
+                SettingsSectionHeader(
+                  title: l.settingsDohServer,
+                  description: l.settingsDohServerDescription,
+                ),
+                SettingsGroup(
+                  rows: [
+                    (index, count) => DohServerTile(index: index, count: count),
                   ],
                 ),
                 const SizedBox(height: 24),

@@ -38,14 +38,18 @@ class MetadataService {
 
   /// Reactive accessor. Returns immediately with whatever is known (possibly
   /// null) and triggers a background load on the first miss. Listen to it to
-  /// rebuild once the metadata is resolved.
-  ValueListenable<Metadata?> of(String pubkey) {
+  /// rebuild once the metadata is resolved. [hintRelays] only serve that first
+  /// load, see [MetadataReader.read].
+  ValueListenable<Metadata?> of(
+    String pubkey, {
+    List<String> hintRelays = const [],
+  }) {
     final existing = _cache[pubkey];
     if (existing != null) return existing;
 
     final slot = ValueNotifier<Metadata?>(null);
     _cache[pubkey] = slot;
-    _load(pubkey);
+    _load(pubkey, hintRelays);
     return slot;
   }
 
@@ -92,9 +96,10 @@ class MetadataService {
     _discovery.dispose();
   }
 
-  Future<void> _load(String pubkey) async {
+  Future<void> _load(String pubkey, List<String> hintRelays) async {
     try {
-      await for (final value in _reader.read(pubkey).stream) {
+      await for (final value
+          in _reader.read(pubkey, hintRelays: hintRelays).stream) {
         final metadata = value.value;
         if (metadata != null) {
           _cache[pubkey]?.value = metadata;

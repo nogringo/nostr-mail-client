@@ -250,21 +250,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsDohServer => 'Serveur DNS-over-HTTPS';
 
   @override
+  String get settingsDohServerDescription =>
+      'Vérifie si une adresse Nostr reçoit aussi des e-mails.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Vérifie si une adresse Nostr reçoit aussi des emails. Laissez vide pour le serveur par défaut.';
+      'Laissez vide pour le serveur par défaut.';
 
   @override
   String get settingsDohServerInvalid => 'Saisissez une adresse https://';
 
   @override
-  String get settingsSchedulerDvms => 'Services de programmation (DVM)';
+  String get settingsSchedulerDvms => 'Envoi programmé';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Envoient vos e-mails programmés à l\'heure choisie. S\'il y en a plusieurs, il suffit qu\'un seul soit en ligne.';
+      'Ces services envoient vos e-mails à l\'heure choisie. Un seul en ligne suffit.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Ajouter un service de programmation';
+  String get settingsSchedulerDvmAdd => 'Ajouter un service';
 
   @override
   String get settingsSchedulerDvmDefault => 'Service par défaut';
@@ -2991,7 +2995,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Les e-mails au-delà de la limite attendent que vous les téléchargiez. Pour les expéditeurs bloqués, seuls les petits e-mails sont téléchargés.';
+      'Au-delà de la taille choisie, un e-mail attend que vous le téléchargiez. Ceux des expéditeurs bloqués ne sont téléchargés que s\'ils sont petits.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Expéditeurs acceptés';

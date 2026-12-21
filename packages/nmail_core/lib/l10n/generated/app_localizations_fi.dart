@@ -250,21 +250,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsDohServer => 'DNS-over-HTTPS-palvelin';
 
   @override
+  String get settingsDohServerDescription =>
+      'Tarkistaa, vastaanottaako Nostr-osoite myös sähköpostia.';
+
+  @override
   String get settingsDohServerHelper =>
-      'Tarkistaa, vastaanottaako Nostr-osoite myös sähköpostia. Jätä tyhjäksi käyttääksesi oletuspalvelinta.';
+      'Jätä tyhjäksi käyttääksesi oletuspalvelinta.';
 
   @override
   String get settingsDohServerInvalid => 'Anna https://-osoite';
 
   @override
-  String get settingsSchedulerDvms => 'Ajastuspalvelut (DVM)';
+  String get settingsSchedulerDvms => 'Ajastettu lähetys';
 
   @override
   String get settingsSchedulerDvmsDescription =>
-      'Lähettävät ajastetut viestisi valittuna aikana. Jos niitä on useita, riittää että yksi on verkossa.';
+      'Nämä palvelut lähettävät viestisi valittuna aikana. Riittää, että yksi on verkossa.';
 
   @override
-  String get settingsSchedulerDvmAdd => 'Lisää ajastuspalvelu';
+  String get settingsSchedulerDvmAdd => 'Lisää palvelu';
 
   @override
   String get settingsSchedulerDvmDefault => 'Oletuspalvelu';
@@ -2961,7 +2965,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      'Rajan ylittävät sähköpostit odottavat, kunnes lataat ne. Estetyiltä lähettäjiltä ladataan vain pienet sähköpostit.';
+      'Valitun koon ylittävä sähköposti odottaa, kunnes lataat sen. Estetyiltä lähettäjiltä ladataan vain pienet sähköpostit.';
 
   @override
   String get settingsAutoDownloadAccepted => 'Hyväksytyt lähettäjät';

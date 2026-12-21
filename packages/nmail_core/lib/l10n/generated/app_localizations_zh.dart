@@ -240,20 +240,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDohServer => 'DNS-over-HTTPS 服务器';
 
   @override
-  String get settingsDohServerHelper => '检查 Nostr 地址是否也能接收电子邮件。留空则使用默认服务器。';
+  String get settingsDohServerDescription => '检查 Nostr 地址是否也能接收电子邮件。';
+
+  @override
+  String get settingsDohServerHelper => '留空则使用默认服务器。';
 
   @override
   String get settingsDohServerInvalid => '请输入 https:// 地址';
 
   @override
-  String get settingsSchedulerDvms => '定时发送服务 (DVM)';
+  String get settingsSchedulerDvms => '定时发送';
 
   @override
-  String get settingsSchedulerDvmsDescription =>
-      '在所选时间发送您的定时邮件。如有多个，只需其中一个在线即可。';
+  String get settingsSchedulerDvmsDescription => '这些服务会在所选时间发送您的邮件。只需其中一个在线即可。';
 
   @override
-  String get settingsSchedulerDvmAdd => '添加定时发送服务';
+  String get settingsSchedulerDvmAdd => '添加服务';
 
   @override
   String get settingsSchedulerDvmDefault => '默认服务';
@@ -2736,7 +2738,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsAutoDownloadDescription =>
-      '超出上限的邮件会等您手动下载。对于已屏蔽的发件人，只下载小邮件。';
+      '超出所选大小的邮件会等您手动下载。对于已屏蔽的发件人，只下载小邮件。';
 
   @override
   String get settingsAutoDownloadAccepted => '已接受的发件人';

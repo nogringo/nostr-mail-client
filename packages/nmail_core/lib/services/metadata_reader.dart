@@ -38,9 +38,14 @@ class MetadataReader {
     ...NostrConfig.discoveryRelays,
   }.toList();
 
-  NdkDataResponse<Metadata> read(String pubkey, {Duration? timeout}) {
+  /// [hintRelays] are asked too, for an author no indexer knows.
+  NdkDataResponse<Metadata> read(
+    String pubkey, {
+    Duration? timeout,
+    List<String> hintRelays = const [],
+  }) {
     final subject = BehaviorSubject<NdkValue<Metadata>>();
-    unawaited(_read(pubkey, subject, timeout));
+    unawaited(_read(pubkey, subject, timeout, hintRelays));
     return NdkDataResponse(subject);
   }
 
@@ -169,6 +174,7 @@ class MetadataReader {
     String pubkey,
     BehaviorSubject<NdkValue<Metadata>> subject,
     Duration? timeout,
+    List<String> hintRelays,
   ) async {
     Metadata? cached;
     try {
@@ -189,7 +195,7 @@ class MetadataReader {
                   authors: [pubkey],
                   limit: 1,
                 ),
-                explicitRelays: await _writeRelays(pubkey),
+                explicitRelays: {...await _writeRelays(pubkey), ...hintRelays},
                 timeout: timeout,
               )
               .stream) {
