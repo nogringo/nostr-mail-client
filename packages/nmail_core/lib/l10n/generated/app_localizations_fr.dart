@@ -163,6 +163,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bloque les captures d\'écran et masque le contenu dans les applications récentes';
 
   @override
+  String get settingsPreferNostr => 'Recevoir via Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Désactivé, les e-mails envoyés à vos adresses NIP-05 passent par SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Impossible d\'enregistrer. Réessayez.';
+
+  @override
   String get settingsIdentities => 'Identités';
 
   @override

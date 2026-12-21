@@ -156,6 +156,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsScreenSecuritySubtitle => '阻止截屏,并在最近任务中隐藏内容';
 
   @override
+  String get settingsPreferNostr => '通过 Nostr 接收';
+
+  @override
+  String get settingsPreferNostrSubtitle => '关闭时，发往您 NIP-05 地址的邮件将通过 SMTP 送达';
+
+  @override
+  String get settingsPreferNostrSaveFailed => '无法保存,请重试。';
+
+  @override
   String get settingsIdentities => '身份';
 
   @override

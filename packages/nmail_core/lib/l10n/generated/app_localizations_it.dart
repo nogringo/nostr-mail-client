@@ -162,6 +162,17 @@ class AppLocalizationsIt extends AppLocalizations {
       'Blocca gli screenshot e nasconde i contenuti nelle app recenti';
 
   @override
+  String get settingsPreferNostr => 'Ricevi tramite Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Se disattivato, le email inviate ai tuoi indirizzi NIP-05 passano per SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Salvataggio non riuscito. Riprova.';
+
+  @override
   String get settingsIdentities => 'Identità';
 
   @override

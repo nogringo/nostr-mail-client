@@ -162,6 +162,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Block screenshots and hide content in recent apps';
 
   @override
+  String get settingsPreferNostr => 'Receive over Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'When off, emails sent to your NIP-05 addresses go over SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed => 'Could not save. Try again.';
+
+  @override
   String get settingsIdentities => 'Identities';
 
   @override

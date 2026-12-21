@@ -162,6 +162,17 @@ class AppLocalizationsRu extends AppLocalizations {
       'Запрещает снимки экрана и скрывает содержимое в списке недавних приложений';
 
   @override
+  String get settingsPreferNostr => 'Получать через Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Если выключено, письма на ваши адреса NIP-05 идут через SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
   String get settingsIdentities => 'Идентичности';
 
   @override

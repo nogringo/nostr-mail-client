@@ -163,6 +163,17 @@ class AppLocalizationsDe extends AppLocalizations {
       'Blockiert Screenshots und verbirgt Inhalte in den letzten Apps';
 
   @override
+  String get settingsPreferNostr => 'Über Nostr empfangen';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Wenn aus, gehen E-Mails an deine NIP-05-Adressen über SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Speichern fehlgeschlagen. Versuch es noch einmal.';
+
+  @override
   String get settingsIdentities => 'Identitäten';
 
   @override

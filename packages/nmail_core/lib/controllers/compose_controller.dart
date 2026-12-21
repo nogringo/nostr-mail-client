@@ -265,8 +265,8 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     return true;
   }
 
-  /// NIP-05 lookups still running, awaited before sending because they decide
-  /// whether a recipient goes through Nostr or SMTP.
+  /// Lookups of an address and of its owner's settings still running, awaited
+  /// before sending because they decide whether it goes through Nostr or SMTP.
   final _pendingResolutions = <Future<void>>{};
 
   void _trackResolution(Future<void> resolution) {
@@ -274,10 +274,24 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     resolution.whenComplete(() => _pendingResolutions.remove(resolution));
   }
 
+  /// Only when the owner of the address asked for it: it may also be a mailbox
+  /// read without Nostr. See [Transport Preference](https://github.com/nogringo/protocols/blob/main/nostr-mail-settings.md#transport-preference).
   Future<void> _upgradeToNostr(Recipient legacy, List<Recipient> list) async {
     final pubkey = await _resolveNip05(legacy.input);
-    if (pubkey == null) return;
+    if (pubkey == null || !await _prefersNostr(pubkey)) return;
     _promoteToNostr(list, legacy, pubkey);
+  }
+
+  /// A failed lookup counts as no.
+  Future<bool> _prefersNostr(String pubkey) async {
+    try {
+      final settings = await _nostrMailService.client.fetchPublicSettings(
+        pubkey,
+      );
+      return settings?.preferNostr ?? false;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Keeps the legacy address so the user can switch back to SMTP.

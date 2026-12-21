@@ -58,6 +58,11 @@ class SettingsController {
   final isSavingSchedulerDvms = ValueNotifier(false);
   Future<void> _schedulerDvmsRefresh = Future.value();
 
+  /// Whether Nostr Mail apps send over Nostr, rather than SMTP, the emails to
+  /// the NIP-05 addresses of the active account. Null until read.
+  final preferNostr = ValueNotifier<bool?>(null);
+  final isSavingPreferNostr = ValueNotifier(false);
+
   /// Bytes of an email's Blossom body downloaded on its own on this device,
   /// from accepted senders and from senders with no verdict. Null for any
   /// size.
@@ -131,6 +136,8 @@ class SettingsController {
       dohServer,
       schedulerDvms,
       isSavingSchedulerDvms,
+      preferNostr,
+      isSavingPreferNostr,
       downloadLimitAllowed,
       downloadLimitUnknown,
       notificationsEnabled,
@@ -207,6 +214,7 @@ class SettingsController {
 
     _refreshSignatureFromRelays();
     _schedulerDvmsRefresh = _refreshSchedulerDvms();
+    _refreshPreferNostr();
   }
 
   /// Covers every account on this device, not only the active one: each carries
@@ -268,6 +276,44 @@ class SettingsController {
     }
   }
 
+  /// Turns it on for an account that never published its public settings:
+  /// only experienced users want their emails over SMTP.
+  Future<void> _refreshPreferNostr() async {
+    final pubkey = _pubkey;
+    if (pubkey == null) return;
+    try {
+      final settings = await _nostrMailService.client.fetchPublicSettings(
+        pubkey,
+      );
+      if (_pubkey != pubkey || isSavingPreferNostr.value) return;
+      if (settings == null) return await setPreferNostr(true);
+      preferNostr.value = settings.preferNostr;
+    } catch (_) {
+      return;
+    }
+  }
+
+  /// Shows [value] at once, and the previous one when it could not be
+  /// published.
+  Future<void> setPreferNostr(bool value) async {
+    final pubkey = _pubkey;
+    if (pubkey == null || isSavingPreferNostr.value) return;
+    final previous = preferNostr.value;
+    isSavingPreferNostr.value = true;
+    preferNostr.value = value;
+    try {
+      await _nostrMailService.client.updatePublicSettings(
+        preferNostr: value,
+        pubkey: pubkey,
+      );
+    } catch (_) {
+      if (_pubkey == pubkey) preferNostr.value = previous;
+      rethrow;
+    } finally {
+      isSavingPreferNostr.value = false;
+    }
+  }
+
   /// [schedulerDvms] once the refresh under way is over: right after a login,
   /// they are still the default.
   Future<List<SchedulerDvm>> latestSchedulerDvms() async {
@@ -281,6 +327,8 @@ class SettingsController {
   Future<void> reloadSyncedSettings() async {
     emailSignature.value = _cachedSignature;
     _schedulerDvmsRefresh = _refreshSchedulerDvms();
+    preferNostr.value = null;
+    _refreshPreferNostr();
     final mailboxes = GetIt.I<MailboxesController>()..applyCached();
     await _refreshSignatureFromRelays();
     mailboxes.applyCached();
@@ -726,6 +774,7 @@ class SettingsController {
     readingPane.value = false;
     dohServer.value = defaultDohServer;
     schedulerDvms.value = [SchedulerDvm.byDefault];
+    preferNostr.value = null;
     downloadLimitAllowed.value = defaultDownloadLimitAllowed;
     downloadLimitUnknown.value = defaultDownloadLimitUnknown;
     _applyDownloadLimits();

@@ -376,6 +376,24 @@ abstract class AppLocalizations {
   /// **'Block screenshots and hide content in recent apps'**
   String get settingsScreenSecuritySubtitle;
 
+  /// Settings switch title: asks Nostr Mail apps to send over Nostr, rather than SMTP, the emails addressed to the NIP-05 addresses of the account (prefer_nostr public setting)
+  ///
+  /// In en, this message translates to:
+  /// **'Receive over Nostr'**
+  String get settingsPreferNostr;
+
+  /// Subtitle of the receive over Nostr switch, an option for experienced users: it answers whether emails sent to the user's NIP-05 addresses (prefer_nostr) come over Nostr or over SMTP. On by default
+  ///
+  /// In en, this message translates to:
+  /// **'When off, emails sent to your NIP-05 addresses go over SMTP'**
+  String get settingsPreferNostrSubtitle;
+
+  /// Error shown when the receive over Nostr setting could not be published
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Try again.'**
+  String get settingsPreferNostrSaveFailed;
+
   /// Settings section header and identities screen title
   ///
   /// In en, this message translates to:

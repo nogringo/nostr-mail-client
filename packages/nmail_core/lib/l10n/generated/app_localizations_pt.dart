@@ -162,6 +162,17 @@ class AppLocalizationsPt extends AppLocalizations {
       'Bloqueia capturas de ecrã e oculta o conteúdo nas apps recentes';
 
   @override
+  String get settingsPreferNostr => 'Receber por Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Desativado, os emails enviados para os seus endereços NIP-05 passam por SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Não foi possível guardar. Tente novamente.';
+
+  @override
   String get settingsIdentities => 'Identidades';
 
   @override
@@ -3255,6 +3266,17 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get settingsScreenSecuritySubtitle =>
       'Bloqueia capturas de tela e oculta o conteúdo nos apps recentes';
+
+  @override
+  String get settingsPreferNostr => 'Receber por Nostr';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Desativado, os e-mails enviados aos seus endereços NIP-05 passam por SMTP';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Não foi possível salvar. Tente de novo.';
 
   @override
   String get settingsIdentities => 'Identidades';

@@ -162,6 +162,17 @@ class AppLocalizationsFi extends AppLocalizations {
       'Estää kuvakaappaukset ja piilottaa sisällön viimeisimmissä sovelluksissa';
 
   @override
+  String get settingsPreferNostr => 'Vastaanota Nostrin kautta';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'Pois päältä NIP-05-osoitteisiisi lähetetyt sähköpostit kulkevat SMTP:n kautta';
+
+  @override
+  String get settingsPreferNostrSaveFailed =>
+      'Tallennus epäonnistui. Yritä uudelleen.';
+
+  @override
   String get settingsIdentities => 'Henkilöllisyydet';
 
   @override

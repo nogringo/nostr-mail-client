@@ -12,7 +12,7 @@ import 'package:http/testing.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:ndk/ndk.dart';
 import 'package:nostr_mail/nostr_mail.dart'
-    show AttachmentRef, Email, NostrMailClient;
+    show AttachmentRef, Email, NostrMailClient, PublicSettings;
 import 'package:nmail_core/controllers/compose_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/contact.dart';
@@ -27,13 +27,24 @@ import 'package:nmail_core/utils/inline_image_source.dart';
 
 import '../helpers/fake_metadata_service.dart';
 
-/// Serves attachment bytes from [blobs], keyed by sha256.
+/// Serves attachment bytes from [blobs], keyed by sha256, and the public
+/// settings of [publicSettings], keyed by pubkey.
 class _FakeMailClient implements NostrMailClient {
   final blobs = <String, Uint8List>{};
+  final publicSettings = <String, PublicSettings>{};
+
+  /// Makes [fetchPublicSettings] fail, as when no relay answers.
+  bool isUnreachable = false;
 
   @override
   Future<Uint8List?> getAttachmentBytes(Email email, AttachmentRef ref) async =>
       blobs[ref.sha256];
+
+  @override
+  Future<PublicSettings?> fetchPublicSettings(String pubkey) async {
+    if (isUnreachable) throw StateError('No relay answered');
+    return publicSettings[pubkey];
+  }
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -241,6 +252,65 @@ void main() {
       expect(added.pubkey, _pubkey);
       expect(added.input, npub);
     });
+
+    group('addRecipient of an address found through NIP-05', () {
+      Future<Recipient> add(String address) => http.runWithClient(() async {
+        await controller.addRecipient(address);
+        await pumpEventQueue();
+        return controller.recipients.single;
+      }, () => _nip05Everywhere);
+
+      test('sends over Nostr when its owner prefers it', () async {
+        mailClient.publicSettings[_otherPubkey] = PublicSettings(
+          preferNostr: true,
+        );
+
+        final recipient = await add('alice@alice.com');
+
+        expect(recipient.isNostr, isTrue);
+        expect(recipient.pubkey, _otherPubkey);
+        expect(recipient.smtpAddress, 'alice@alice.com');
+      });
+
+      test('stays SMTP when its owner did not ask for Nostr', () async {
+        mailClient.publicSettings[_otherPubkey] = PublicSettings(
+          preferNostr: false,
+        );
+
+        final recipient = await add('alice@alice.com');
+
+        expect(recipient.isLegacy, isTrue);
+        expect(recipient.pubkey, isNull);
+      });
+
+      test('stays SMTP when its owner published no settings', () async {
+        expect((await add('alice@alice.com')).isLegacy, isTrue);
+      });
+
+      test('stays SMTP when the settings cannot be read', () async {
+        mailClient
+          ..publicSettings[_otherPubkey] = PublicSettings(preferNostr: true)
+          ..isUnreachable = true;
+
+        expect((await add('alice@alice.com')).isLegacy, isTrue);
+      });
+    });
+
+    test(
+      'sendViaNostr promotes an address whatever its owner prefers',
+      () async {
+        final recipient = _smtp('alice@alice.com');
+        controller.recipients.add(recipient);
+
+        final result = await http.runWithClient(
+          () => controller.sendViaNostr(RecipientField.to, recipient),
+          () => _nip05Everywhere,
+        );
+
+        expect(result, NostrLookupResult.found);
+        expect(controller.recipients.single.pubkey, _otherPubkey);
+      },
+    );
 
     test('sendViaSmtp turns a promoted recipient back into SMTP in place', () {
       final other = _smtp('bob@example.com');

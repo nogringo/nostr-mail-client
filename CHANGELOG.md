@@ -14,12 +14,17 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 
 - Read an email beside the list it comes from on a window at least 1200 px wide: the reading pane button of the list toolbar keeps the list on the left and opens the email on the right, and the up and down arrow keys move from one email to the next. Requests, drafts and scheduled emails open as before.
 - See where a search found each email: a search covers every folder, so each of its rows now names the folder holding the email, and picks out the words found in its subject and preview.
+- Choose whether the emails sent to your NIP-05 addresses reach you over Nostr or over SMTP, with Receive over Nostr in Settings > Messages. Nmail turns it on for every account that has not chosen yet, so Nostr Mail apps keep writing to you over Nostr.
 
 ### Changed
 
 - Show the badge of the requests waiting for your signer only once a request has waited two seconds, so a signer that approves on its own no longer makes it blink. Once shown, the badge stays until no request is left.
 - Show the tooltip over a sender or recipient name in the email list only when the name is cut short, so it no longer covers the subject to repeat a name already in full view.
 - Give the search field the whole list toolbar when the reading pane is open: the refresh and reading pane buttons step aside until the search is closed, so the hint is no longer cut short.
+
+### Fixed
+
+- Send to an email address over Nostr only when its owner turned on receiving over Nostr. Nmail switched to Nostr any address whose domain links it to a Nostr key (NIP-05), so someone whose NIP-05 address is also their regular mailbox got the email where they might never read it. Choose Send via Nostr on the recipient to send over Nostr anyway.
 
 ## [0.22.0]
 

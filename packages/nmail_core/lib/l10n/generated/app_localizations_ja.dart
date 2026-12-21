@@ -157,6 +157,16 @@ class AppLocalizationsJa extends AppLocalizations {
       'スクリーンショットをブロックし、最近使ったアプリで内容を非表示にします';
 
   @override
+  String get settingsPreferNostr => 'Nostr で受信';
+
+  @override
+  String get settingsPreferNostrSubtitle =>
+      'オフにすると、NIP-05 アドレス宛てのメールは SMTP で届きます';
+
+  @override
+  String get settingsPreferNostrSaveFailed => '保存できませんでした。もう一度お試しください。';
+
+  @override
   String get settingsIdentities => 'アイデンティティ';
 
   @override
