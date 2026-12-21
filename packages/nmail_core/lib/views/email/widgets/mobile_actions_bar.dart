@@ -82,19 +82,23 @@ class _MoreButton extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: actions.map((action) {
-            return ListTile(
-              leading: Icon(action.icon),
-              title: Text(action.label),
-              onTap: () {
-                Navigator.pop(context);
-                action.onPressed();
-              },
-            );
-          }).toList(),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: actions.map((action) {
+              return ListTile(
+                leading: Icon(action.icon),
+                title: Text(action.label),
+                onTap: () {
+                  Navigator.pop(context);
+                  action.onPressed();
+                },
+              );
+            }).toList(),
+          ),
         ),
       ),
     );
