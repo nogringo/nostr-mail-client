@@ -373,10 +373,10 @@ packages:
     dependency: transitive
     description:
       name: enough_mail_plus
-      sha256: d8bb948186755cc4d98153d45d901f65b41d86547bd1d7501fd8e5066ac0759c
+      sha256: "49615091f8a130d9a9cf0b816d4726280f42b8c68ef1f3c2b03453d6eac3dcd5"
       url: "https://pub.dev"
     source: hosted
-    version: "2.3.2"
+    version: "2.3.3"
   equatable:
     dependency: transitive
     description:
@@ -1098,18 +1098,18 @@ packages:
     dependency: transitive
     description:
       name: nostr_event_scheduler
-      sha256: ff9321d7ac5ad0834cb0db36ce973086a37ff55ecc38e1b5d8a5c3c3c46580e6
+      sha256: ad6847ef8c2f3cc7b7ca7333e86a37ee8a7adf05c0cf417ce2c9e3ae0dc2c0bb
       url: "https://pub.dev"
     source: hosted
-    version: "0.8.0"
+    version: "0.8.3"
   nostr_mail:
     dependency: transitive
     description:
       name: nostr_mail
-      sha256: "2082a361336ce3a19ec4b09514dc21f7dc83f373e629da10eb08752e1d62ec03"
+      sha256: "9fe6eaaee308df176e3bb332ea4f025f202800024ad77c72420652e89adbf241"
       url: "https://pub.dev"
     source: hosted
-    version: "10.0.1"
+    version: "11.0.0"
   objective_c:
     dependency: transitive
     description:

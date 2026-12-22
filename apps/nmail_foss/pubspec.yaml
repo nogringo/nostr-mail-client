@@ -22,7 +22,7 @@ dev_dependencies:
   connectivity_plus: ^7.3.1
   crypto: ^3.0.7
   drift: ^2.35.0
-  enough_mail_plus: ^2.3.2
+  enough_mail_plus: ^2.3.3
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
   flutter_secure_storage: ^11.2.0
