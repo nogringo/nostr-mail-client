@@ -455,6 +455,152 @@ void main() {
       FromOption option(String address, FromSource source) =>
           FromOption(mailAddress: MailAddress(null, address), source: source);
 
+      setUp(() => ndk.accounts.loginPublicKey(pubkey: _pubkey));
+
+      /// Replies to an email sent to [to], on a network where the NIP-05
+      /// documents of [names] are served, keyed by domain.
+      Future<void> replyTo(
+        String to, {
+        Map<String, Map<String, String>> names = const {},
+        void Function()? beforeLookup,
+        List<Uri>? requests,
+      }) => http.runWithClient(
+        () async {
+          controller.applyReplyFrom(
+            Email(
+              id: 'id',
+              senderPubkey: _otherPubkey,
+              recipientPubkey: _pubkey,
+              lightMimeText:
+                  'From: alice@alice.com\r\nTo: $to\r\n'
+                  'Subject: Hi\r\n\r\nHello',
+              attachmentRefs: const [],
+              createdAt: DateTime(2026, 9, 18),
+              isBridged: true,
+            ),
+          );
+          beforeLookup?.call();
+          await pumpEventQueue();
+        },
+        () => MockClient((request) async {
+          requests?.add(request.url);
+          final served = names[request.url.host];
+          return served == null
+              ? http.Response('', 404)
+              : http.Response(jsonEncode({'names': served}), 200);
+        }),
+      );
+
+      FromOption useMainAddress() {
+        final main = option('main@uid.ovh', FromSource.customIdentity);
+        controller.fromOptions = [
+          option('$npub@nostr', FromSource.npubNostr),
+          main,
+        ];
+        controller.selectedFrom = main;
+        return main;
+      }
+
+      test('selects an option that is added later', () async {
+        useMainAddress();
+        final late = option('me@late.com', FromSource.nip05Bridge);
+
+        await replyTo('me@late.com');
+        controller.fromOptions = [...controller.fromOptions, late];
+
+        expect(controller.selectedFrom, same(late));
+      });
+
+      test('keeps the From the user picked over a later option', () async {
+        final main = useMainAddress();
+
+        await replyTo('me@late.com');
+        controller.selectFrom(main);
+        controller.fromOptions = [
+          ...controller.fromOptions,
+          option('me@late.com', FromSource.nip05Bridge),
+        ];
+
+        expect(controller.selectedFrom, same(main));
+      });
+
+      test('adds the npub address of a bridge not in the settings', () async {
+        useMainAddress();
+
+        await replyTo(
+          '$npub@other.com',
+          names: {
+            'other.com': {'_smtp': _otherPubkey},
+          },
+        );
+
+        expect(controller.selectedFrom?.address, '$npub@other.com');
+        expect(controller.fromOptions, contains(controller.selectedFrom));
+      });
+
+      test('adds an alias whose NIP-05 leads to the account', () async {
+        useMainAddress();
+
+        await replyTo(
+          'Alias@other.com',
+          names: {
+            'other.com': {'_smtp': _otherPubkey, 'alias': _pubkey},
+          },
+        );
+
+        expect(controller.selectedFrom?.address, 'alias@other.com');
+      });
+
+      test('ignores the address of someone else', () async {
+        final main = useMainAddress();
+
+        await replyTo(
+          'bob@other.com, ${Nip19.encodePubKey(_otherPubkey)}@other.com',
+          names: {
+            'other.com': {'_smtp': _otherPubkey, 'bob': _otherPubkey},
+          },
+        );
+
+        expect(controller.selectedFrom, same(main));
+        expect(controller.fromOptions, hasLength(2));
+      });
+
+      test('ignores an own address whose domain cannot send', () async {
+        final main = useMainAddress();
+
+        await replyTo(
+          'me@other.com',
+          names: {
+            'other.com': {'me': _pubkey},
+          },
+        );
+
+        expect(controller.selectedFrom, same(main));
+      });
+
+      test('keeps the From the user picked during the lookup', () async {
+        final main = useMainAddress();
+
+        await replyTo(
+          '$npub@other.com',
+          names: {
+            'other.com': {'_smtp': _otherPubkey},
+          },
+          beforeLookup: () => controller.selectFrom(main),
+        );
+
+        expect(controller.selectedFrom, same(main));
+      });
+
+      test('looks nothing up when the address is configured', () async {
+        useMainAddress();
+        final requests = <Uri>[];
+
+        await replyTo('main@uid.ovh', requests: requests);
+
+        expect(requests, isEmpty);
+      });
+
       test('replies from the identity the email reached', () {
         final bridge = option('$npub@uid.ovh', FromSource.npubBridge);
         final identity = option('me@uid.ovh', FromSource.customIdentity);

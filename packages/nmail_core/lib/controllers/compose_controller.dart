@@ -122,10 +122,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
   List<FromOption> get fromOptions => _fromOptions;
   set fromOptions(List<FromOption> value) {
     _fromOptions = value;
-    if (_pendingFrom case final addresses?) {
-      _pendingFrom = null;
-      _applyFrom(addresses);
-    }
+    _selectWantedFrom();
     notifyListeners();
   }
 
@@ -199,7 +196,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     );
 
     // Load from options
-    loadFromOptions();
+    _fromOptionsLoaded = loadFromOptions();
 
     _draftAccount = _nostrMailService.getPublicKey();
     _draftId = editingDraft?.draftId;
@@ -1130,7 +1127,8 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
           picture: metadata?.picture,
           source: FromSource.nip05Bridge,
         );
-        fromOptions = [...fromOptions, option];
+        if (_isDisposed) return;
+        _prefill(() => fromOptions = [...fromOptions, option]);
       }
     }
   }
@@ -1182,6 +1180,7 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
   }
 
   void selectFrom(FromOption option) {
+    _wantedFrom = null;
     selectedFrom = option;
     _autoSelectedBridge = null;
   }
@@ -1247,10 +1246,15 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
   @visibleForTesting
   void applyReplyFrom(Email email) {
     final mime = email.mime;
+    final isOwn = email.senderPubkey == _nostrMailService.getPublicKey();
     // npub@nostr is the default already, and must not replace the bridge a
     // legacy recipient selected.
     _applyFrom([
-      for (final address in [...?mime.from, ...?mime.to, ...?mime.cc])
+      for (final address in [
+        if (isOwn) ...?mime.from,
+        ...?mime.to,
+        ...?mime.cc,
+      ])
         if (!address.email.endsWith('@nostr')) address.email,
     ]);
   }
@@ -1694,29 +1698,75 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     AppRouter.popOrGoInbox();
   }
 
-  /// Select the From option of the first of [addresses] that has one, as soon
-  /// as the options are loaded (they load asynchronously in [init]).
+  /// Selects the From option of the first of [addresses] that has one. Options
+  /// load asynchronously, so this holds until the user picks a From.
   void _applyFrom(List<String> addresses) {
     if (addresses.isEmpty) return;
-    if (fromOptions.isEmpty) {
-      _pendingFrom = addresses;
-      return;
-    }
-    final match = addresses
-        .map(
-          (address) => fromOptions.firstWhereOrNull(
-            (o) => o.address.toLowerCase() == address.toLowerCase(),
-          ),
-        )
-        .nonNulls
-        .firstOrNull;
-    if (match == null) return;
-    selectedFrom = match;
-    _autoSelectedBridge = null;
+    _wantedFrom = addresses;
+    _selectWantedFrom();
+    _trackResolution(_addOwnFrom(addresses));
   }
 
-  /// The addresses [_applyFrom] got before the From options loaded.
-  List<String>? _pendingFrom;
+  List<String>? _wantedFrom;
+
+  Future<void>? _fromOptionsLoaded;
+
+  FromOption? _wantedOption() => _wantedFrom
+      ?.map(
+        (address) => fromOptions.firstWhereOrNull(
+          (o) => o.address.toLowerCase() == address.toLowerCase(),
+        ),
+      )
+      .nonNulls
+      .firstOrNull;
+
+  void _selectWantedFrom() {
+    final option = _wantedOption();
+    if (option == null) return;
+    _autoSelectedBridge = null;
+    if (!identical(option, selectedFrom)) selectedFrom = option;
+  }
+
+  /// When none of [addresses] is configured in Nmail, adds the first one that
+  /// belongs to the account and can send.
+  Future<void> _addOwnFrom(List<String> addresses) async {
+    try {
+      await _fromOptionsLoaded;
+    } catch (_) {
+      return;
+    }
+    bool isSettled() =>
+        _isDisposed ||
+        !identical(_wantedFrom, addresses) ||
+        fromOptions.isEmpty ||
+        _wantedOption() != null;
+    if (isSettled()) return;
+
+    final candidates = {for (final a in addresses) a.toLowerCase()}.toList();
+    final canSend = await Future.wait(candidates.map(_isOwnBridgeAddress));
+    if (isSettled()) return;
+
+    final index = canSend.indexOf(true);
+    if (index == -1) return;
+    final address = candidates[index];
+    final profile = fromOptions.first;
+    final option = FromOption(
+      mailAddress: MailAddress(profile.displayName, address),
+      picture: profile.picture,
+      source: extractPubkeyFromAddress(address) != null
+          ? FromSource.npubBridge
+          : FromSource.nip05Bridge,
+    );
+    _prefill(() => fromOptions = [...fromOptions, option]);
+  }
+
+  Future<bool> _isOwnBridgeAddress(String address) async {
+    final myPubkey = _nostrMailService.getPublicKey();
+    if (myPubkey == null || !isEmail(address)) return false;
+    final owner =
+        extractPubkeyFromAddress(address) ?? await _resolveNip05(address);
+    return owner == myPubkey && await _isDomainBridge(address.split('@').last);
+  }
 
   /// The HTML part is the source of truth, as in other rich-text clients.
   void _setBodyFromMime(MimeMessage mime) {
