@@ -83,6 +83,7 @@
   "settingsSchedulerDvmsDescription": "Ces services envoient vos e-mails à l'heure choisie. Un seul en ligne suffit.",
   "settingsSchedulerDvmAdd": "Ajouter un service",
   "settingsSchedulerDvmDefault": "Service par défaut",
+  "settingsSchedulerDvmSilent": "Ne répond pas",
   "settingsSchedulerDvmHelper": "Saisissez un npub, ou un nprofile pour indiquer aussi ses relais.",
   "settingsSchedulerDvmInvalid": "Saisissez un npub ou un nprofile",
   "settingsSchedulerDvmSaveFailed": "Impossible d'enregistrer. Réessayez.",

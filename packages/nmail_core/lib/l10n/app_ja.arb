@@ -83,6 +83,7 @@
   "settingsSchedulerDvmsDescription": "これらのサービスが、指定の時刻にメールを送信します。1 つでもオンラインなら送信されます。",
   "settingsSchedulerDvmAdd": "サービスを追加",
   "settingsSchedulerDvmDefault": "デフォルトのサービス",
+  "settingsSchedulerDvmSilent": "応答がありません",
   "settingsSchedulerDvmHelper": "npub を入力するか、リレーも指定する場合は nprofile を入力してください。",
   "settingsSchedulerDvmInvalid": "npub または nprofile を入力してください",
   "settingsSchedulerDvmSaveFailed": "保存できませんでした。もう一度お試しください。",

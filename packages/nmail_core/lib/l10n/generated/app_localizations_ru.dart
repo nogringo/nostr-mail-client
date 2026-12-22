@@ -284,6 +284,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsSchedulerDvmDefault => 'Сервис по умолчанию';
 
   @override
+  String get settingsSchedulerDvmSilent => 'Не отвечает';
+
+  @override
   String get settingsSchedulerDvmHelper =>
       'Введите npub или nprofile, чтобы указать и его реле.';
 

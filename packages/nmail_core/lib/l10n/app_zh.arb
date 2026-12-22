@@ -83,6 +83,7 @@
   "settingsSchedulerDvmsDescription": "这些服务会在所选时间发送您的邮件。只需其中一个在线即可。",
   "settingsSchedulerDvmAdd": "添加服务",
   "settingsSchedulerDvmDefault": "默认服务",
+  "settingsSchedulerDvmSilent": "没有响应",
   "settingsSchedulerDvmHelper": "输入 npub，或输入 nprofile 以同时指定其中继。",
   "settingsSchedulerDvmInvalid": "请输入 npub 或 nprofile",
   "settingsSchedulerDvmSaveFailed": "无法保存,请重试。",

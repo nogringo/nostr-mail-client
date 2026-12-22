@@ -16,6 +16,7 @@ class SchedulerDvmTile extends StatelessWidget {
     required this.dvm,
     required this.index,
     required this.count,
+    required this.isSilent,
     required this.isRemovable,
     required this.onRemove,
   });
@@ -24,6 +25,7 @@ class SchedulerDvmTile extends StatelessWidget {
   final int index;
   final int count;
 
+  final bool isSilent;
   final bool isRemovable;
 
   /// Null while the button is disabled.
@@ -52,7 +54,7 @@ class SchedulerDvmTile extends StatelessWidget {
           child: ListTile(
             tileColor: colorScheme.surfaceContainerHigh,
             shape: segmentedListShape(index: index, count: count),
-            minTileHeight: subtitle.isEmpty ? 56 : 72,
+            minTileHeight: subtitle.isEmpty && !isSilent ? 56 : 72,
             leading: NostrAvatarVisual(
               pubkey: dvm.pubkey,
               metadata: metadata,
@@ -63,9 +65,24 @@ class SchedulerDvmTile extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
-            subtitle: subtitle.isEmpty
+            subtitle: subtitle.isEmpty && !isSilent
                 ? null
-                : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (subtitle.isNotEmpty)
+                        Text(
+                          subtitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      if (isSilent)
+                        Text(
+                          l.settingsSchedulerDvmSilent,
+                          style: TextStyle(color: colorScheme.error),
+                        ),
+                    ],
+                  ),
             trailing: isRemovable
                 ? IconButton(
                     icon: const Icon(Icons.close),

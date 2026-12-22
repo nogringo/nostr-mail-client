@@ -285,6 +285,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsSchedulerDvmDefault => 'Serviço predefinido';
 
   @override
+  String get settingsSchedulerDvmSilent => 'Não responde';
+
+  @override
   String get settingsSchedulerDvmHelper =>
       'Introduza um npub, ou um nprofile para indicar também os seus relays.';
 
@@ -3388,6 +3391,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get settingsSchedulerDvmDefault => 'Serviço padrão';
+
+  @override
+  String get settingsSchedulerDvmSilent => 'Não responde';
 
   @override
   String get settingsSchedulerDvmHelper =>

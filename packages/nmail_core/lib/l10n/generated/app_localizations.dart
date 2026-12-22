@@ -592,6 +592,12 @@ abstract class AppLocalizations {
   /// **'Default service'**
   String get settingsSchedulerDvmDefault;
 
+  /// Line on a scheduling service that sent nothing back for a scheduled email while another service did
+  ///
+  /// In en, this message translates to:
+  /// **'Not responding'**
+  String get settingsSchedulerDvmSilent;
+
   /// Helper text under the field of the dialog adding a scheduling service
   ///
   /// In en, this message translates to:

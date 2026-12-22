@@ -282,6 +282,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSchedulerDvmDefault => 'Default service';
 
   @override
+  String get settingsSchedulerDvmSilent => 'Not responding';
+
+  @override
   String get settingsSchedulerDvmHelper =>
       'Enter an npub, or an nprofile to give its relays too.';
 

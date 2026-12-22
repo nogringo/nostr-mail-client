@@ -273,6 +273,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSchedulerDvmDefault => 'デフォルトのサービス';
 
   @override
+  String get settingsSchedulerDvmSilent => '応答がありません';
+
+  @override
   String get settingsSchedulerDvmHelper =>
       'npub を入力するか、リレーも指定する場合は nprofile を入力してください。';
 

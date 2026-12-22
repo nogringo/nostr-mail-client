@@ -270,6 +270,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSchedulerDvmDefault => '默认服务';
 
   @override
+  String get settingsSchedulerDvmSilent => '没有响应';
+
+  @override
   String get settingsSchedulerDvmHelper => '输入 npub，或输入 nprofile 以同时指定其中继。';
 
   @override

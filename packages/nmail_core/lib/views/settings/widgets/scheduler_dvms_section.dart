@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:nmail_core/controllers/settings_controller.dart';
+import 'package:nmail_core/controllers/silent_scheduler_dvms_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/scheduler_dvm.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
+import 'package:nmail_core/widgets/controller_builder.dart';
 import 'hosting_add_tile.dart';
 import 'recommendation_chips.dart';
 import 'scheduler_dvm_dialog.dart';
@@ -16,7 +18,12 @@ class SchedulerDvmsSection extends StatelessWidget {
   const SchedulerDvmsSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ControllerBuilder(
+    create: SilentSchedulerDvmsController.new,
+    builder: (context, silentDvms) => _build(context, silentDvms.pubkeys),
+  );
+
+  Widget _build(BuildContext context, Set<String> silentDvms) {
     final l = AppLocalizations.of(context);
     final settings = GetIt.I<SettingsController>();
 
@@ -44,6 +51,7 @@ class SchedulerDvmsSection extends StatelessWidget {
                     dvm: dvm,
                     index: index,
                     count: count,
+                    isSilent: silentDvms.contains(dvm.pubkey),
                     isRemovable: !hasOnlyDefault,
                     onRemove: isSaving
                         ? null

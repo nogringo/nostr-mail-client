@@ -80,6 +80,7 @@
   "settingsSchedulerDvmsDescription": "Estes serviços enviam os seus emails à hora escolhida. Basta que um esteja online.",
   "settingsSchedulerDvmAdd": "Adicionar um serviço",
   "settingsSchedulerDvmDefault": "Serviço predefinido",
+  "settingsSchedulerDvmSilent": "Não responde",
   "settingsSchedulerDvmHelper": "Introduza um npub, ou um nprofile para indicar também os seus relays.",
   "settingsSchedulerDvmInvalid": "Introduza um npub ou um nprofile",
   "settingsSchedulerDvmSaveFailed": "Não foi possível guardar. Tente novamente.",

@@ -285,6 +285,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settingsSchedulerDvmDefault => 'Oletuspalvelu';
 
   @override
+  String get settingsSchedulerDvmSilent => 'Ei vastaa';
+
+  @override
   String get settingsSchedulerDvmHelper =>
       'Anna npub, tai nprofile ilmoittaaksesi myös sen palvelimet.';
 

@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:nostr_mail/nostr_mail.dart';
+
 import 'package:nmail_core/models/scheduler_dvm.dart';
 import 'package:nmail_core/services/nostr_mail_service.dart';
 
@@ -7,6 +11,12 @@ mixin FakeSchedulerDvmList on NostrMailService {
 
   /// Makes the next edits fail, as when no relay answers.
   bool isUnreachable = false;
+
+  final scheduledEmails = StreamController<List<ScheduledEmail>>.broadcast();
+
+  @override
+  Stream<List<ScheduledEmail>> watchSyncedScheduledEmails() =>
+      scheduledEmails.stream;
 
   @override
   Future<List<SchedulerDvm>> updateSchedulerDvms(

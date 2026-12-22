@@ -83,6 +83,7 @@
   "settingsSchedulerDvmsDescription": "Nämä palvelut lähettävät viestisi valittuna aikana. Riittää, että yksi on verkossa.",
   "settingsSchedulerDvmAdd": "Lisää palvelu",
   "settingsSchedulerDvmDefault": "Oletuspalvelu",
+  "settingsSchedulerDvmSilent": "Ei vastaa",
   "settingsSchedulerDvmHelper": "Anna npub, tai nprofile ilmoittaaksesi myös sen palvelimet.",
   "settingsSchedulerDvmInvalid": "Anna npub tai nprofile",
   "settingsSchedulerDvmSaveFailed": "Tallennus epäonnistui. Yritä uudelleen.",

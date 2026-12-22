@@ -172,6 +172,18 @@ class NostrMailService {
     ];
   }
 
+  /// The scheduled emails, once the feedback of their DVMs has been looked for:
+  /// before that, a DVM that answered can look silent.
+  Stream<List<ScheduledEmail>> watchSyncedScheduledEmails() async* {
+    if (!hasAccount) return;
+    try {
+      await client.startScheduling();
+    } catch (_) {
+      return;
+    }
+    yield* client.watchScheduledEmails();
+  }
+
   /// The DVMs of the user's [schedulerDvmsListName] list, empty when there is
   /// none, see [_fetchList].
   Future<List<SchedulerDvm>> getSchedulerDvms() async {

@@ -163,6 +163,8 @@
   "@settingsSchedulerDvmAdd": { "description": "Row adding a scheduling service, and title of its dialog" },
   "settingsSchedulerDvmDefault": "Default service",
   "@settingsSchedulerDvmDefault": { "description": "Subtitle of the scheduling service the app comes with" },
+  "settingsSchedulerDvmSilent": "Not responding",
+  "@settingsSchedulerDvmSilent": { "description": "Line on a scheduling service that sent nothing back for a scheduled email while another service did" },
   "settingsSchedulerDvmHelper": "Enter an npub, or an nprofile to give its relays too.",
   "@settingsSchedulerDvmHelper": { "description": "Helper text under the field of the dialog adding a scheduling service" },
   "settingsSchedulerDvmInvalid": "Enter an npub or an nprofile",

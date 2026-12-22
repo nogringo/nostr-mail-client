@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:ndk/ndk.dart';
+import 'package:nostr_mail/nostr_mail.dart';
 import 'package:sembast/sembast_memory.dart' hide Finder;
 
 import 'package:nmail_core/config/nostr_config.dart';
@@ -161,6 +162,57 @@ void main() {
     expect(find.text('Could not save. Try again.'), findsOneWidget);
     await tester.pump(const Duration(seconds: 10));
     await tester.pumpAndSettle();
+  });
+
+  testWidgets('marks a DVM that stopped answering until it answers again', (
+    tester,
+  ) async {
+    await pump(tester);
+    await add(tester, Nip19.encodePubKey(_pubkey));
+    final now = DateTime.now();
+
+    Future<void> emit(ScheduledEmailStatus own) async {
+      service.scheduledEmails.add([
+        ScheduledEmail(
+          packageId: 'package',
+          scheduleAt: now,
+          from: null,
+          to: const [],
+          cc: const [],
+          bcc: const [],
+          subject: '',
+          bodyPreview: '',
+          isPublic: false,
+          attachmentNames: const [],
+          status: ScheduledEmailStatus.published,
+          dvms: [
+            const ScheduledEmailDvm(
+              pubkey: NostrConfig.schedulerDvm,
+              status: ScheduledEmailStatus.published,
+            ),
+            ScheduledEmailDvm(pubkey: _pubkey, status: own),
+          ],
+          createdAt: now.subtract(const Duration(hours: 2)),
+        ),
+      ]);
+      await tester.pumpAndSettle();
+    }
+
+    final silent = find.text('Not responding');
+    expect(silent, findsNothing);
+
+    await emit(ScheduledEmailStatus.pending);
+    expect(silent, findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.ancestor(of: silent, matching: find.byType(ListTile)),
+        matching: ownDvm,
+      ),
+      findsOneWidget,
+    );
+
+    await emit(ScheduledEmailStatus.published);
+    expect(silent, findsNothing);
   });
 
   testWidgets('refuses what is not a DVM', (tester) async {

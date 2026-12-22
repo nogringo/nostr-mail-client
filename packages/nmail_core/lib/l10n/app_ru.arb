@@ -83,6 +83,7 @@
   "settingsSchedulerDvmsDescription": "Эти сервисы отправляют ваши письма в выбранное время. Достаточно, чтобы один был в сети.",
   "settingsSchedulerDvmAdd": "Добавить сервис",
   "settingsSchedulerDvmDefault": "Сервис по умолчанию",
+  "settingsSchedulerDvmSilent": "Не отвечает",
   "settingsSchedulerDvmHelper": "Введите npub или nprofile, чтобы указать и его реле.",
   "settingsSchedulerDvmInvalid": "Введите npub или nprofile",
   "settingsSchedulerDvmSaveFailed": "Не удалось сохранить. Попробуйте ещё раз.",
