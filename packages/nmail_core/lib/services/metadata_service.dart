@@ -54,6 +54,19 @@ class MetadataService {
     return slot;
   }
 
+  /// Puts [metadata] on screen wherever its profile is shown.
+  ///
+  /// Only a newer copy replaces the shown one: every read builds a new object,
+  /// and notifying for the same profile would loop a listener that reads again.
+  void show(Metadata metadata) {
+    final slot = _cache[metadata.pubKey];
+    if (slot == null) return;
+    final shown = slot.value?.updatedAt;
+    final updatedAt = metadata.updatedAt;
+    if (shown != null && updatedAt != null && updatedAt <= shown) return;
+    slot.value = metadata;
+  }
+
   /// Drops the slot for [pubkey] and blanks it first, so widgets still holding
   /// the old reference stop showing a profile the app has just erased.
   void forget(String pubkey) {
@@ -84,23 +97,12 @@ class MetadataService {
     try {
       final loaded = await _reader.loadMany(pubkeys, timeout: timeout);
       for (final entry in loaded.entries) {
-        _show(entry.value);
+        show(entry.value);
       }
       return loaded;
     } catch (_) {
       return const {};
     }
-  }
-
-  /// Only a newer copy replaces the shown one: every read builds a new object,
-  /// and notifying for the same profile would loop a listener that reads again.
-  void _show(Metadata metadata) {
-    final slot = _cache[metadata.pubKey];
-    if (slot == null) return;
-    final shown = slot.value?.updatedAt;
-    final updatedAt = metadata.updatedAt;
-    if (shown != null && updatedAt != null && updatedAt <= shown) return;
-    slot.value = metadata;
   }
 
   void dispose() {
@@ -114,7 +116,7 @@ class MetadataService {
           in _reader.read(pubkey, hintRelays: hintRelays).stream) {
         final metadata = value.value;
         if (metadata != null) {
-          _show(metadata);
+          show(metadata);
           _resolved.add(metadata);
         }
       }

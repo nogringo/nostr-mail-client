@@ -252,10 +252,10 @@ class ProfileController extends ChangeNotifier {
         pubkey: account.pubkey,
       );
 
-      // The shown profile may be this very object: cleared first to notify.
-      final authController = GetIt.I<AuthController>();
-      authController.userMetadata.value = null;
-      authController.userMetadata.value = metadata;
+      // A copy, since [metadata] is edited in place by the next save.
+      final saved = Metadata.fromEvent(signed);
+      GetIt.I<AuthController>().userMetadata.value = saved;
+      GetIt.I<MetadataService>().show(saved);
       _currentMetadata = metadata;
     } catch (e) {
       if (!_isDisposed) {
