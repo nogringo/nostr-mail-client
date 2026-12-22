@@ -252,7 +252,7 @@ class ProfileController extends ChangeNotifier {
         pubkey: account.pubkey,
       );
 
-      // Metadata equality only compares the pubkey: cleared first to notify.
+      // The shown profile may be this very object: cleared first to notify.
       final authController = GetIt.I<AuthController>();
       authController.userMetadata.value = null;
       authController.userMetadata.value = metadata;

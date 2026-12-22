@@ -21,6 +21,7 @@ import 'package:nmail_core/services/nostr_mail_service.dart';
 import 'package:nmail_core/services/push_subscription_service.dart';
 import 'package:nmail_core/utils/language_tags.dart';
 import 'package:nmail_core/utils/primary_email.dart';
+import 'package:nmail_core/utils/profile_notifier.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
 import 'package:flutter/material.dart';
 import 'drafts_controller.dart';
@@ -42,7 +43,7 @@ class AuthController {
   final needsRelayListSetup = ValueNotifier(false);
   final usernameController = TextEditingController();
   final shareLanguage = ValueNotifier(true);
-  final userMetadata = ValueNotifier<Metadata?>(null);
+  final userMetadata = ProfileNotifier();
   final accountPubkeys = ValueNotifier<List<String>>(const []);
   final activePubkey = ValueNotifier<String?>(null);
   final activeNpub = ValueNotifier<String?>(null);

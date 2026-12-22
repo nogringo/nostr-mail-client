@@ -8,13 +8,14 @@ import 'package:nmail_core/models/ndk_data_response.dart';
 import 'package:nmail_core/services/device_connectivity_service.dart';
 import 'package:nmail_core/services/metadata_reader.dart';
 import 'package:nmail_core/services/relay_list_discovery.dart';
+import 'package:nmail_core/utils/profile_notifier.dart';
 
 /// Reactive, in-RAM cache of Nostr profile metadata (kind 0).
 ///
 /// NDK resolves metadata asynchronously - even a cache hit goes through the
 /// async Sembast cache - so avatars and names "flash" from a placeholder to
 /// the real value on every widget build. This service keeps one
-/// [ValueNotifier] per pubkey for the whole app lifetime: the first lookup
+/// [ProfileNotifier] per pubkey for the whole app lifetime: the first lookup
 /// returns null and kicks off a one-shot load, every later lookup is
 /// synchronous, so the value never flashes again once resolved.
 ///
@@ -29,7 +30,7 @@ class MetadataService {
   late final MetadataReader _reader = MetadataReader(_ndk, _discovery);
 
   /// One reactive slot per pubkey, kept for the app's lifetime.
-  final Map<String, ValueNotifier<Metadata?>> _cache = {};
+  final Map<String, ProfileNotifier> _cache = {};
 
   final _resolved = StreamController<Metadata>.broadcast();
 
@@ -47,7 +48,7 @@ class MetadataService {
     final existing = _cache[pubkey];
     if (existing != null) return existing;
 
-    final slot = ValueNotifier<Metadata?>(null);
+    final slot = ProfileNotifier();
     _cache[pubkey] = slot;
     _load(pubkey, hintRelays);
     return slot;
@@ -83,12 +84,23 @@ class MetadataService {
     try {
       final loaded = await _reader.loadMany(pubkeys, timeout: timeout);
       for (final entry in loaded.entries) {
-        _cache[entry.key]?.value = entry.value;
+        _show(entry.value);
       }
       return loaded;
     } catch (_) {
       return const {};
     }
+  }
+
+  /// Only a newer copy replaces the shown one: every read builds a new object,
+  /// and notifying for the same profile would loop a listener that reads again.
+  void _show(Metadata metadata) {
+    final slot = _cache[metadata.pubKey];
+    if (slot == null) return;
+    final shown = slot.value?.updatedAt;
+    final updatedAt = metadata.updatedAt;
+    if (shown != null && updatedAt != null && updatedAt <= shown) return;
+    slot.value = metadata;
   }
 
   void dispose() {
@@ -102,7 +114,7 @@ class MetadataService {
           in _reader.read(pubkey, hintRelays: hintRelays).stream) {
         final metadata = value.value;
         if (metadata != null) {
-          _cache[pubkey]?.value = metadata;
+          _show(metadata);
           _resolved.add(metadata);
         }
       }
