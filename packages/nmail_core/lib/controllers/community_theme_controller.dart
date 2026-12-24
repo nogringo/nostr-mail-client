@@ -154,6 +154,7 @@ class CommunityThemeController extends ChangeNotifier {
       final background = imageUrl != null
           ? await GetIt.I<BackgroundsController>().downloadToGallery(
               imageUrl,
+              author: theme.pubkey,
               tiled: theme.backgroundImageTiled,
             )
           : BackgroundPreset.systemColorStorageValue;

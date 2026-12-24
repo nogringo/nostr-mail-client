@@ -43,6 +43,7 @@ class CommunityThemeLargePreview extends StatelessWidget {
                             ? null
                             : CommunityThemeBackground(
                                 url: imageUrl,
+                                author: theme.pubkey,
                                 tiled: theme.backgroundImageTiled,
                                 width: 1600,
                               ),

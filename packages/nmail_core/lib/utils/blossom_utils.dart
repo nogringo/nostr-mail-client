@@ -37,6 +37,12 @@ bool isValidBlossomUrl(String url) {
   return true;
 }
 
+final _sha256 = RegExp(r'(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])');
+
+/// The hash a blob URL carries: the last one it holds, as BUD-03 asks.
+String? sha256FromBlobUrl(String url) =>
+    _sha256.allMatches(url).lastOrNull?[0]!.toLowerCase();
+
 /// URL of a blob on a Blossom server, as BUD-01 serves it (`/<sha256>.<ext>`)
 String blossomBlobUrl(String server, String sha256, String mimeType) {
   final base = server.replaceFirst(RegExp(r'/$'), '');

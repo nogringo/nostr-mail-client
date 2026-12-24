@@ -180,6 +180,7 @@ The shared entry point is `packages/nmail_core/lib/app/bootstrap.dart`.
 - Initializes `StorageService`.
 - Creates `Ndk` with `NdkEventVerifier`, `NdkEventSignerFactory`, and a `DriftCacheManager` over an `NdkCacheDatabase` it registers too. It gets no bootstrap relays: every request names its relays.
 - Registers `Ndk`, `NdkFlutter`, `MetadataService`, `NostrMailService`, `DeliveryAlertService`, `AuthController`, `ThemeService`, `SettingsController`, `NotificationService`, and `PushRegistrationService`.
+- Registers `AuthorBlobService`, which downloads the pictures events link to and, when a URL is dead, looks the file up by its hash on the Blossom servers of its author (BUD-03). Widgets show them with `AuthorImage`, not `NetworkImage`.
 - Initializes Blossom cache plus offline broadcast/upload queues as singletons.
 - Registers `DeviceConnectivityService`, which forces NDK relays past their connect backoff when the OS regains a network.
 - Registers `StorageUsageService` once the mail store is open. It measures the mail store, the NDK cache and the Blossom cache for the storage page, and runs a `VACUUM` at startup on either database whose free pages make up a fifth of it.

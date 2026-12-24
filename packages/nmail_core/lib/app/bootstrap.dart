@@ -32,6 +32,7 @@ import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/services/account_local_data_service.dart';
 import 'package:nmail_core/services/address_book_service.dart';
 import 'package:nmail_core/services/app_update_service.dart';
+import 'package:nmail_core/services/author_blob_service.dart';
 import 'package:nmail_core/services/blossom_cache_factory_io.dart'
     if (dart.library.html) 'package:nmail_core/services/blossom_cache_factory_web.dart'
     as blossom_cache_factory;
@@ -154,6 +155,10 @@ Future<void> _initApp({
   // Reactive in-RAM metadata cache so avatars/names resolve without flashing.
   GetIt.I.registerSingleton(
     MetadataService(),
+    dispose: (service) => service.dispose(),
+  );
+  GetIt.I.registerSingleton(
+    AuthorBlobService(),
     dispose: (service) => service.dispose(),
   );
   GetIt.I.registerSingleton(

@@ -105,6 +105,10 @@ class MetadataService {
     }
   }
 
+  /// See [MetadataReader.writeRelays].
+  Future<List<String>> writeRelaysOf(String pubkey) =>
+      _reader.writeRelays(pubkey);
+
   void dispose() {
     _resolved.close();
     _discovery.dispose();

@@ -81,6 +81,29 @@ void main() {
       });
     });
 
+    group('sha256FromBlobUrl', () {
+      final hash = 'b1' * 32;
+
+      test('should read the hash with or without an extension', () {
+        expect(sha256FromBlobUrl('https://example.com/$hash'), hash);
+        expect(sha256FromBlobUrl('https://example.com/$hash.png'), hash);
+      });
+
+      test('should take the last hash of the URL, in lower case', () {
+        expect(
+          sha256FromBlobUrl(
+            'https://example.com/${'a' * 64}/${hash.toUpperCase()}.png?w=80',
+          ),
+          hash,
+        );
+      });
+
+      test('should return null when no part is a sha256', () {
+        expect(sha256FromBlobUrl('https://example.com/me.png'), isNull);
+        expect(sha256FromBlobUrl('https://example.com/$hash$hash'), isNull);
+      });
+    });
+
     group('blossomBlobUrl', () {
       const sha256 =
           'b1674191a88ec5cdd733e4240a81803105dc412d6c6708d53ab94fc248f4f553';

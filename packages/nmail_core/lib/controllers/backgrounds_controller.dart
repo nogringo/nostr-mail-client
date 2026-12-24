@@ -4,11 +4,12 @@ import 'package:blossom_cache/blossom_cache.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:http/http.dart' as http;
+import 'package:mime/mime.dart';
 
 import 'package:nmail_core/controllers/settings_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/models/background_preset.dart';
+import 'package:nmail_core/services/author_blob_service.dart';
 import 'package:nmail_core/services/storage_service.dart';
 import 'package:nmail_core/utils/toast_helper.dart';
 
@@ -136,18 +137,25 @@ class BackgroundsController extends ChangeNotifier {
   }
 
   /// Returns the background value of the saved image, without selecting it.
-  Future<String> downloadToGallery(String url, {bool tiled = false}) async {
-    final response = await http
-        .get(Uri.parse(url))
-        .timeout(const Duration(seconds: 10));
-    if (response.statusCode != 200) {
-      throw Exception('Failed to download image');
-    }
-    (await decodeImageFromList(response.bodyBytes)).dispose();
+  ///
+  /// [author] is the pubkey of the event that links [url], if any.
+  Future<String> downloadToGallery(
+    String url, {
+    String? author,
+    bool tiled = false,
+  }) async {
+    final bytes = await GetIt.I<AuthorBlobService>().load(
+      url,
+      author: author,
+      read: (bytes) async {
+        (await decodeImageFromList(bytes)).dispose();
+        return bytes;
+      },
+    );
 
     return _addToCachedGallery(
-      response.bodyBytes,
-      response.headers['content-type'],
+      bytes,
+      lookupMimeType('', headerBytes: bytes),
       tiled: tiled,
     );
   }

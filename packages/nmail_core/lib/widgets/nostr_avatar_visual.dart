@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:ndk/ndk.dart';
 
+import 'package:nmail_core/utils/author_image.dart';
 import 'package:nmail_core/utils/nostr_avatar_colors.dart';
 
-/// Pure presentation of a Nostr avatar: the profile picture when available,
+/// Pure presentation of a Nostr avatar: the profile picture when it loads,
 /// otherwise a deterministic colored initial derived from the pubkey.
 ///
 /// Stateless and synchronous. [NostrAvatar] feeds it the metadata, either
@@ -30,28 +31,33 @@ class NostrAvatarVisual extends StatelessWidget {
     final avatarColor = getAvatarColorFromPubkey(pubkey);
     final pictureUrl = metadata?.picture;
 
-    if (pictureUrl != null && pictureUrl.isNotEmpty) {
-      return CircleAvatar(
-        radius: radius,
-        backgroundImage: NetworkImage(pictureUrl),
-        backgroundColor: avatarColor.background,
-        onBackgroundImageError: (e, s) {},
-      );
-    }
     final givenName = name?.trim() ?? '';
+
+    final initial = Text(
+      givenName.isNotEmpty
+          ? givenName[0].toUpperCase()
+          : getInitialFromMetadata(pubkey, metadata),
+      style: TextStyle(
+        color: avatarColor.text,
+        fontWeight: FontWeight.bold,
+        fontSize: radius * 0.8,
+      ),
+    );
+
     return CircleAvatar(
       radius: radius,
       backgroundColor: avatarColor.background,
-      child: Text(
-        givenName.isNotEmpty
-            ? givenName[0].toUpperCase()
-            : getInitialFromMetadata(pubkey, metadata),
-        style: TextStyle(
-          color: avatarColor.text,
-          fontWeight: FontWeight.bold,
-          fontSize: radius * 0.8,
-        ),
-      ),
+      child: pictureUrl == null || pictureUrl.isEmpty
+          ? initial
+          : Image(
+              image: AuthorImage(pictureUrl, author: pubkey),
+              width: radius * 2,
+              height: radius * 2,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              frameBuilder: (_, picture, _, _) => ClipOval(child: picture),
+              errorBuilder: (_, _, _) => initial,
+            ),
     );
   }
 }

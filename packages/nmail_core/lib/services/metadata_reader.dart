@@ -195,7 +195,7 @@ class MetadataReader {
                   authors: [pubkey],
                   limit: 1,
                 ),
-                explicitRelays: {...await _writeRelays(pubkey), ...hintRelays},
+                explicitRelays: {...await writeRelays(pubkey), ...hintRelays},
                 timeout: timeout,
               )
               .stream) {
@@ -238,7 +238,8 @@ class MetadataReader {
     await _ndk.config.cache.saveEvent(event);
   }
 
-  Future<List<String>> _writeRelays(String pubkey) async {
+  /// Where [pubkey] publishes, or popular relays when its list is unknown.
+  Future<List<String>> writeRelays(String pubkey) async {
     final cached = await _ndk.config.cache.loadUserRelayList(pubkey);
     final known = _writeUrls(cached?.relays);
     if (known != null) return known;
