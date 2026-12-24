@@ -32,7 +32,7 @@ dev_dependencies:
   image: ^4.13.1
   ndk: ^0.11.0-dev.3
   ndk_flutter: ^0.10.3-dev.3
-  nostr_mail: ^11.0.0
+  nostr_mail: ^11.1.0
   sembast: ^3.8.9+1
   sync_engine_shim_for_ndk: ^0.10.0
 
