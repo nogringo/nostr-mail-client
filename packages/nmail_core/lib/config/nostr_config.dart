@@ -78,9 +78,11 @@ class NostrConfig {
 
   static const recommendedPrivateRelays = ['wss://private.nmail.li'];
 
+  /// The first one is linked in profiles, so it has to take pictures, which
+  /// blossom.nmail.li refuses.
   static const recommendedBlossomServers = [
-    'https://blossom.nmail.li',
     'https://blossom.ditto.pub',
+    'https://blossom.nmail.li',
     'https://blossom.yakihonne.com',
     'https://blossom.primal.net',
   ];
