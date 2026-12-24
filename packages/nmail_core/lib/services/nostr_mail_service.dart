@@ -94,10 +94,57 @@ class NostrMailService {
   }
 
   /// Primes the private-settings cache so `cachedPrivateSettings` is readable
-  /// synchronously right after an account becomes active.
+  /// synchronously right after an account becomes active, and starts
+  /// [republishMissingLists].
   Future<void> activateForCurrentAccount() async {
     if (!hasAccount) return;
+    republishMissingLists().ignore();
     await client.getLocalPrivateSettings();
+  }
+
+  /// Sends the lists that only this device holds to the outbox relays of the
+  /// account, as they were signed.
+  ///
+  /// Up to 0.22.0, registration queued them for no relay at all, and the queue
+  /// never retries that.
+  Future<void> republishMissingLists() async {
+    final pubkey = getPublicKey();
+    if (pubkey == null) return;
+    final outbox = await _outboxRelaysOf(pubkey);
+    if (outbox.isEmpty) return;
+
+    const kinds = [
+      dmRelayListKind,
+      blossomServerListKind,
+      privateRelayListKind,
+    ];
+    final response = _ndk.requests.query(
+      name: 'own-lists',
+      filter: ndk_filter.Filter(kinds: kinds, authors: [pubkey]),
+      explicitRelays: outbox,
+      timeout: const Duration(seconds: 10),
+      cacheRead: false,
+    );
+    final published = await response.future;
+    final outcomes = await response.relayOutcomesDone;
+    if (!outcomes.values.any((o) => o.status == RelayRequestStatus.eose)) {
+      return;
+    }
+
+    for (final kind in kinds) {
+      final list = await _cachedList(pubkey, kind);
+      if (list == null) continue;
+      final isPublished = published.any(
+        (event) => event.kind == kind && event.createdAt >= list.createdAt,
+      );
+      // The account may have been removed from the device meanwhile.
+      if (isPublished || !_ndk.accounts.hasAccount(pubkey)) continue;
+      await GetIt.I<OfflineBroadcast>().broadcast(
+        list,
+        relaySet: UrlSet.explicit(outbox),
+        pubkey: pubkey,
+      );
+    }
   }
 
   String? getPublicKey() {
