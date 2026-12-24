@@ -84,22 +84,24 @@ class DeliveryDetailsSheet extends StatelessWidget {
                 ),
               ),
             Flexible(
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.only(bottom: 16),
-                children: [
-                  for (final recipient in delivery.recipients)
-                    RecipientDeliverySection(
-                      recipient: recipient,
-                      isDeviceOffline: delivery.isDeviceOffline,
-                    ),
-                  if (selfCopy != null)
-                    RecipientDeliverySection(
-                      recipient: selfCopy,
-                      isSelfCopy: true,
-                      isDeviceOffline: delivery.isDeviceOffline,
-                    ),
-                ],
+              child: SelectionArea(
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.only(bottom: 16),
+                  children: [
+                    for (final recipient in delivery.recipients)
+                      RecipientDeliverySection(
+                        recipient: recipient,
+                        isDeviceOffline: delivery.isDeviceOffline,
+                      ),
+                    if (selfCopy != null)
+                      RecipientDeliverySection(
+                        recipient: selfCopy,
+                        isSelfCopy: true,
+                        isDeviceOffline: delivery.isDeviceOffline,
+                      ),
+                  ],
+                ),
               ),
             ),
           ],

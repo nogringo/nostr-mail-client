@@ -15,6 +15,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Read an email beside the list it comes from on a window at least 1200 px wide: the reading pane button of the list toolbar keeps the list on the left and opens the email on the right, and the up and down arrow keys move from one email to the next. Requests, drafts and scheduled emails open as before.
 - See where a search found each email: a search covers every folder, so each of its rows now names the folder holding the email, and picks out the words found in its subject and preview.
 - Choose whether the emails sent to your NIP-05 addresses reach you over Nostr or over SMTP, with Receive over Nostr in Settings > Messages. Nmail turns it on for every account that has not chosen yet, so Nostr Mail apps keep writing to you over Nostr.
+- Copy an error: every error notification now has a copy button, and the text of the delivery status of a sent email can be selected.
 
 ### Changed
 
