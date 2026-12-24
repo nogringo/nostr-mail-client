@@ -61,4 +61,59 @@ void main() {
       expect(find.text('Failed to send'), findsNothing);
     });
   }
+
+  final toasts = {
+    'success': ToastHelper.success,
+    'error': ToastHelper.error,
+    'info': ToastHelper.info,
+  };
+  for (final MapEntry(key: type, value: show) in toasts.entries) {
+    for (final brightness in Brightness.values) {
+      testWidgets('the $type toast follows the ${brightness.name} theme', (
+        tester,
+      ) async {
+        final colorScheme = ColorScheme.fromSeed(
+          seedColor: Colors.blue,
+          brightness: brightness,
+        );
+        final navigatorKey = GlobalKey<NavigatorState>();
+        await tester.pumpWidget(
+          ToastificationWrapper(
+            child: MaterialApp(
+              navigatorKey: navigatorKey,
+              theme: ThemeData.from(colorScheme: colorScheme),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(),
+            ),
+          ),
+        );
+        show(navigatorKey.currentContext!, 'Title', description: 'Details');
+        await tester.pumpAndSettle();
+
+        final title = find.text('Title');
+        final card = tester
+            .widgetList<Container>(
+              find.ancestor(of: title, matching: find.byType(Container)),
+            )
+            .map((container) => container.decoration)
+            .whereType<BoxDecoration>()
+            .first;
+        expect(
+          card.color,
+          isSameColorAs(switch (brightness) {
+            Brightness.dark => colorScheme.surfaceContainerHigh,
+            Brightness.light => colorScheme.surfaceContainerLowest,
+          }),
+        );
+        expect(
+          DefaultTextStyle.of(tester.element(title)).style.color,
+          isSameColorAs(colorScheme.onSurface),
+        );
+
+        toastification.dismissAll(delayForAnimation: false);
+        await tester.pumpAndSettle(const Duration(seconds: 1));
+      });
+    }
+  }
 }

@@ -11,13 +11,12 @@ class ToastHelper {
     String? description,
     Duration duration = const Duration(seconds: 5),
   }) {
-    toastification.show(
-      context: context,
-      title: Text(message),
-      description: description != null ? Text(description) : null,
+    _show(
+      context,
+      message,
+      description: description,
       type: ToastificationType.success,
-      alignment: Alignment.bottomRight,
-      autoCloseDuration: duration,
+      duration: duration,
     );
   }
 
@@ -30,13 +29,12 @@ class ToastHelper {
     // The toast can sit above the app's localizations.
     final copyLabel = AppLocalizations.of(context).actionCopy;
     final closeLabel = MaterialLocalizations.of(context).closeButtonTooltip;
-    toastification.show(
-      context: context,
-      title: Text(message),
-      description: description != null ? Text(description) : null,
+    _show(
+      context,
+      message,
+      description: description,
       type: ToastificationType.error,
-      alignment: Alignment.bottomRight,
-      autoCloseDuration: duration,
+      duration: duration,
       closeButton: ToastCloseButton(
         buttonBuilder: (_, onClose) => ErrorToastButtons(
           error: [message, ?description].join('\n'),
@@ -54,13 +52,37 @@ class ToastHelper {
     String? description,
     Duration duration = const Duration(seconds: 5),
   }) {
+    _show(
+      context,
+      message,
+      description: description,
+      type: ToastificationType.info,
+      duration: duration,
+    );
+  }
+
+  static void _show(
+    BuildContext context,
+    String message, {
+    required String? description,
+    required ToastificationType type,
+    required Duration duration,
+    ToastCloseButton closeButton = const ToastCloseButton(),
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
     toastification.show(
       context: context,
       title: Text(message),
       description: description != null ? Text(description) : null,
-      type: ToastificationType.info,
+      type: type,
       alignment: Alignment.bottomRight,
       autoCloseDuration: duration,
+      backgroundColor: colorScheme.brightness == Brightness.dark
+          ? colorScheme.surfaceContainerHigh
+          : colorScheme.surfaceContainerLowest,
+      foregroundColor: colorScheme.onSurface,
+      borderSide: BorderSide(color: colorScheme.outlineVariant),
+      closeButton: closeButton,
     );
   }
 }
