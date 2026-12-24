@@ -29,6 +29,8 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show the profile picture of a new account, and the background of a theme it shares, to everyone. Nmail linked them to blossom.nmail.li, the first server of its list, which refuses pictures. The list of a new account now starts with blossom.ditto.pub, which takes them.
 - Show notifications in the colors of the theme: in dark mode, they were bright white cards over the dark interface.
 - Show a profile picture, or the background of a shared theme, whose link stopped working: Nmail now looks for the same file on the other Blossom servers of its author, or on the recommended ones when the author has no list. When none has it, the avatar shows the initial instead of an empty circle.
+- Publish the DM relays, Blossom servers and private relays of a new account. Most of the time they never left the device, so other apps could not tell where to write to the account.
+- Send an edited relay list to the relays it adds, and keep it on screen: the previous list could come back until the relays returned the new one.
 
 ## [0.22.0]
 

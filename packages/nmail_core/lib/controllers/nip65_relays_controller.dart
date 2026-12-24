@@ -109,7 +109,7 @@ class Nip65RelaysController extends ChangeNotifier {
       final signed = await account.signer.sign(
         userRelayList.toNip65().toEvent(),
       );
-      await ndk.config.cache.saveUserRelayList(userRelayList);
+      await ndk.config.cache.saveEvent(signed);
       // TODO: a relay added here receives only this list, so it hosts a relay
       // list pointing at itself and nothing else. Worse, rotating relays drops
       // data: add B, later remove the A that held the kind 30078, and the

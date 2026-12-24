@@ -253,9 +253,13 @@ class AuthController {
     // been found, so the outbox relays it names are enough.
     final outboxTargets = UrlSet.outbox(account.pubkey);
 
-    // The queue resolves the outbox sets from the cache, so the list must be
-    // there before the first broadcast.
-    await ndk.config.cache.saveUserRelayList(userRelayList);
+    // The queue resolves the outbox sets from the events in the cache, so the
+    // signed list must be there before the first broadcast. saveUserRelayList
+    // would not do: it stores no event.
+    final signedNip65 = await account.signer.sign(
+      userRelayList.toNip65().toEvent(),
+    );
+    await ndk.config.cache.saveEvent(signedNip65);
 
     // Metadata (kind 0)
     final signedMetadata = await account.signer.sign(metadata.toEvent());
@@ -267,9 +271,6 @@ class AuthController {
     );
 
     // NIP-65 relay list (kind 10002)
-    final signedNip65 = await account.signer.sign(
-      userRelayList.toNip65().toEvent(),
-    );
     await broadcastQueue.broadcast(
       signedNip65,
       relaySet: signalingTargets,

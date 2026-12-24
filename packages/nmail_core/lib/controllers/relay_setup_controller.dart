@@ -266,7 +266,7 @@ class RelaySetupController extends ChangeNotifier {
       final signed = await account.signer.sign(
         userRelayList.toNip65().toEvent(),
       );
-      await _ndk.config.cache.saveUserRelayList(userRelayList);
+      await _ndk.config.cache.saveEvent(signed);
       await GetIt.I<OfflineBroadcast>().broadcast(
         signed,
         relaySet: UrlSet.union([
