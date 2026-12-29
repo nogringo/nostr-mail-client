@@ -668,12 +668,13 @@ packages:
     source: hosted
     version: "11.6.0"
   flutter_quill_delta_from_html:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: flutter_quill_delta_from_html
-      sha256: "0eb801ea8dd498cadc057507af5da794d4c9599ce58b2569cb3d4bb53ba8bed2"
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: apps
+      resolved-ref: "345ea23a0be94b2cb300761a49d5f19408aa7c12"
+      url: "https://github.com/nogringo/flutter_quill_delta_from_html.git"
+    source: git
     version: "1.5.3"
   flutter_secure_storage:
     dependency: transitive

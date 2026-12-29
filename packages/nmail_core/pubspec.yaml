@@ -80,6 +80,14 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
 
+# An override because flutter_quill depends on the hosted package.
+# Kept here: a root pubspec_overrides.yaml would hide it in the root pubspec.
+dependency_overrides:
+  flutter_quill_delta_from_html:
+    git:
+      url: https://github.com/nogringo/flutter_quill_delta_from_html.git
+      ref: apps
+
 flutter:
   generate: true
   assets:
