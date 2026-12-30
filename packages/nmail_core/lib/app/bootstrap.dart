@@ -23,8 +23,10 @@ import 'package:window_manager/window_manager.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
 import 'package:nmail_core/app/config/distribution_config.dart';
+import 'package:nmail_core/app/widgets/app_menu_bar.dart';
 import 'package:nmail_core/app/widgets/window_caption_bar.dart';
 import 'package:nmail_core/app/routes/app_router.dart';
+import 'package:nmail_core/app/routes/app_routes.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/controllers/auth_controller.dart';
 import 'package:nmail_core/controllers/mailboxes_controller.dart';
@@ -351,7 +353,13 @@ class MainApp extends StatelessWidget {
                   ),
                 );
 
-                if (PlatformHelper.isMacOS) return shell;
+                if (PlatformHelper.isMacOS) {
+                  return AppMenuBar(
+                    onOpenSettings: () =>
+                        AppRouter.router.go(AppRoutes.settings),
+                    child: shell,
+                  );
+                }
                 return DragToResizeArea(child: shell);
               }
               if (PlatformHelper.isAndroid) {

@@ -3099,4 +3099,43 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'Todas las descargas en GitHub';
+
+  @override
+  String get menuAbout => 'Acerca de Nmail';
+
+  @override
+  String get menuHide => 'Ocultar Nmail';
+
+  @override
+  String get menuHideOthers => 'Ocultar otros';
+
+  @override
+  String get menuShowAll => 'Mostrar todo';
+
+  @override
+  String get menuQuit => 'Salir de Nmail';
+
+  @override
+  String get menuEdit => 'Edición';
+
+  @override
+  String get menuRedo => 'Rehacer';
+
+  @override
+  String get menuView => 'Visualización';
+
+  @override
+  String get menuWindow => 'Ventana';
+
+  @override
+  String get menuMinimize => 'Minimizar';
+
+  @override
+  String get menuZoom => 'Zoom';
+
+  @override
+  String get menuBringAllToFront => 'Traer todo al frente';
+
+  @override
+  String get menuHelp => 'Ayuda';
 }

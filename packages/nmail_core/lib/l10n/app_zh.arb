@@ -1013,5 +1013,18 @@
   "getAppBody": "使用同一账户登录,即可查看您的全部邮件。",
   "getAppInstallZapstore": "通过 Zapstore 安装",
   "getAppDownloadApk": "下载 APK",
-  "getAppAllDownloads": "GitHub 上的全部下载"
+  "getAppAllDownloads": "GitHub 上的全部下载",
+  "menuAbout": "关于 Nmail",
+  "menuHide": "隐藏 Nmail",
+  "menuHideOthers": "隐藏其他",
+  "menuShowAll": "全部显示",
+  "menuQuit": "退出 Nmail",
+  "menuEdit": "编辑",
+  "menuRedo": "重做",
+  "menuView": "显示",
+  "menuWindow": "窗口",
+  "menuMinimize": "最小化",
+  "menuZoom": "缩放",
+  "menuBringAllToFront": "前置全部窗口",
+  "menuHelp": "帮助"
 }

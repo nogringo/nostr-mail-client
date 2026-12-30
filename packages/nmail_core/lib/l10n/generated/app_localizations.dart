@@ -5187,6 +5187,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All downloads on GitHub'**
   String get getAppAllDownloads;
+
+  /// macOS menu bar, Nmail menu: opens the About window. Use the wording of Apple apps for every menu* key
+  ///
+  /// In en, this message translates to:
+  /// **'About Nmail'**
+  String get menuAbout;
+
+  /// macOS menu bar, Nmail menu: hides the windows of Nmail
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Nmail'**
+  String get menuHide;
+
+  /// macOS menu bar, Nmail menu: hides the other apps
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Others'**
+  String get menuHideOthers;
+
+  /// macOS menu bar, Nmail menu: shows the hidden apps again
+  ///
+  /// In en, this message translates to:
+  /// **'Show All'**
+  String get menuShowAll;
+
+  /// macOS menu bar, Nmail menu: quits Nmail
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Nmail'**
+  String get menuQuit;
+
+  /// Title of the Edit menu in the macOS menu bar
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get menuEdit;
+
+  /// macOS menu bar, Edit menu: does again what Undo reverted
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get menuRedo;
+
+  /// Title of the View menu in the macOS menu bar, which holds Enter Full Screen
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get menuView;
+
+  /// Title of the Window menu in the macOS menu bar
+  ///
+  /// In en, this message translates to:
+  /// **'Window'**
+  String get menuWindow;
+
+  /// macOS menu bar, Window menu: minimizes the window to the Dock
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize'**
+  String get menuMinimize;
+
+  /// macOS menu bar, Window menu: toggles the window between its size and the largest one
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom'**
+  String get menuZoom;
+
+  /// macOS menu bar, Window menu: brings all the windows of Nmail in front of those of other apps
+  ///
+  /// In en, this message translates to:
+  /// **'Bring All to Front'**
+  String get menuBringAllToFront;
+
+  /// Title of the Help menu in the macOS menu bar
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get menuHelp;
 }
 
 class _AppLocalizationsDelegate

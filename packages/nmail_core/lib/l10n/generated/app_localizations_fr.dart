@@ -3123,4 +3123,43 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'Tous les téléchargements sur GitHub';
+
+  @override
+  String get menuAbout => 'À propos de Nmail';
+
+  @override
+  String get menuHide => 'Masquer Nmail';
+
+  @override
+  String get menuHideOthers => 'Masquer les autres';
+
+  @override
+  String get menuShowAll => 'Tout afficher';
+
+  @override
+  String get menuQuit => 'Quitter Nmail';
+
+  @override
+  String get menuEdit => 'Édition';
+
+  @override
+  String get menuRedo => 'Rétablir';
+
+  @override
+  String get menuView => 'Présentation';
+
+  @override
+  String get menuWindow => 'Fenêtre';
+
+  @override
+  String get menuMinimize => 'Placer dans le Dock';
+
+  @override
+  String get menuZoom => 'Réduire/agrandir';
+
+  @override
+  String get menuBringAllToFront => 'Tout ramener au premier plan';
+
+  @override
+  String get menuHelp => 'Aide';
 }

@@ -1013,5 +1013,18 @@
   "getAppBody": "同じアカウントでログインすれば、すべてのメールが見つかります。",
   "getAppInstallZapstore": "Zapstore でインストール",
   "getAppDownloadApk": "APK をダウンロード",
-  "getAppAllDownloads": "GitHub のすべてのダウンロード"
+  "getAppAllDownloads": "GitHub のすべてのダウンロード",
+  "menuAbout": "Nmailについて",
+  "menuHide": "Nmailを非表示",
+  "menuHideOthers": "ほかを非表示",
+  "menuShowAll": "すべてを表示",
+  "menuQuit": "Nmailを終了",
+  "menuEdit": "編集",
+  "menuRedo": "やり直す",
+  "menuView": "表示",
+  "menuWindow": "ウインドウ",
+  "menuMinimize": "しまう",
+  "menuZoom": "拡大/縮小",
+  "menuBringAllToFront": "すべてを手前に移動",
+  "menuHelp": "ヘルプ"
 }

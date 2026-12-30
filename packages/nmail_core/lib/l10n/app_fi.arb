@@ -1018,5 +1018,18 @@
   "getAppBody": "Kirjaudu samalla tilillä, niin löydät kaikki viestisi.",
   "getAppInstallZapstore": "Asenna Zapstoren kautta",
   "getAppDownloadApk": "Lataa APK",
-  "getAppAllDownloads": "Kaikki lataukset GitHubissa"
+  "getAppAllDownloads": "Kaikki lataukset GitHubissa",
+  "menuAbout": "Tietoja Nmailista",
+  "menuHide": "Kätke Nmail",
+  "menuHideOthers": "Kätke muut",
+  "menuShowAll": "Näytä kaikki",
+  "menuQuit": "Lopeta Nmail",
+  "menuEdit": "Muokkaa",
+  "menuRedo": "Tee sittenkin",
+  "menuView": "Näytä",
+  "menuWindow": "Ikkuna",
+  "menuMinimize": "Pienennä",
+  "menuZoom": "Zoomaa",
+  "menuBringAllToFront": "Tuo kaikki eteen",
+  "menuHelp": "Ohje"
 }

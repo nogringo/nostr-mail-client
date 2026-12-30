@@ -1013,5 +1013,18 @@
   "getAppBody": "Войдите в тот же аккаунт, чтобы увидеть всю свою почту.",
   "getAppInstallZapstore": "Установить через Zapstore",
   "getAppDownloadApk": "Скачать APK",
-  "getAppAllDownloads": "Все загрузки на GitHub"
+  "getAppAllDownloads": "Все загрузки на GitHub",
+  "menuAbout": "О программе Nmail",
+  "menuHide": "Скрыть Nmail",
+  "menuHideOthers": "Скрыть остальные",
+  "menuShowAll": "Показать все",
+  "menuQuit": "Завершить Nmail",
+  "menuEdit": "Правка",
+  "menuRedo": "Повторить",
+  "menuView": "Вид",
+  "menuWindow": "Окно",
+  "menuMinimize": "Свернуть",
+  "menuZoom": "Изменить масштаб",
+  "menuBringAllToFront": "Все окна на передний план",
+  "menuHelp": "Справка"
 }

@@ -26,7 +26,7 @@ SingleActivator plainPasteShortcut() {
 Map<ShortcutActivator, Intent> plainPasteShortcuts() => {
   if (!kIsWeb) plainPasteShortcut(): const PasteAsPlainTextIntent(),
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.macOS)
-    // The shortcut of "Paste and Match Style" in the menu bar.
+    // The shortcut of "Paste and Match Style" in Apple apps.
     const SingleActivator(
       LogicalKeyboardKey.keyV,
       shift: true,

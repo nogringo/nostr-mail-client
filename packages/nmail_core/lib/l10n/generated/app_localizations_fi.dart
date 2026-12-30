@@ -3093,4 +3093,43 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'Kaikki lataukset GitHubissa';
+
+  @override
+  String get menuAbout => 'Tietoja Nmailista';
+
+  @override
+  String get menuHide => 'Kätke Nmail';
+
+  @override
+  String get menuHideOthers => 'Kätke muut';
+
+  @override
+  String get menuShowAll => 'Näytä kaikki';
+
+  @override
+  String get menuQuit => 'Lopeta Nmail';
+
+  @override
+  String get menuEdit => 'Muokkaa';
+
+  @override
+  String get menuRedo => 'Tee sittenkin';
+
+  @override
+  String get menuView => 'Näytä';
+
+  @override
+  String get menuWindow => 'Ikkuna';
+
+  @override
+  String get menuMinimize => 'Pienennä';
+
+  @override
+  String get menuZoom => 'Zoomaa';
+
+  @override
+  String get menuBringAllToFront => 'Tuo kaikki eteen';
+
+  @override
+  String get menuHelp => 'Ohje';
 }

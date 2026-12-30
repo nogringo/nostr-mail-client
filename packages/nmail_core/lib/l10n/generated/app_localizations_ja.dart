@@ -2862,4 +2862,43 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'GitHub のすべてのダウンロード';
+
+  @override
+  String get menuAbout => 'Nmailについて';
+
+  @override
+  String get menuHide => 'Nmailを非表示';
+
+  @override
+  String get menuHideOthers => 'ほかを非表示';
+
+  @override
+  String get menuShowAll => 'すべてを表示';
+
+  @override
+  String get menuQuit => 'Nmailを終了';
+
+  @override
+  String get menuEdit => '編集';
+
+  @override
+  String get menuRedo => 'やり直す';
+
+  @override
+  String get menuView => '表示';
+
+  @override
+  String get menuWindow => 'ウインドウ';
+
+  @override
+  String get menuMinimize => 'しまう';
+
+  @override
+  String get menuZoom => '拡大/縮小';
+
+  @override
+  String get menuBringAllToFront => 'すべてを手前に移動';
+
+  @override
+  String get menuHelp => 'ヘルプ';
 }

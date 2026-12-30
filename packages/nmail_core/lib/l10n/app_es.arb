@@ -1013,5 +1013,18 @@
   "getAppBody": "Inicia sesión con la misma cuenta para encontrar todo tu correo.",
   "getAppInstallZapstore": "Instalar con Zapstore",
   "getAppDownloadApk": "Descargar el APK",
-  "getAppAllDownloads": "Todas las descargas en GitHub"
+  "getAppAllDownloads": "Todas las descargas en GitHub",
+  "menuAbout": "Acerca de Nmail",
+  "menuHide": "Ocultar Nmail",
+  "menuHideOthers": "Ocultar otros",
+  "menuShowAll": "Mostrar todo",
+  "menuQuit": "Salir de Nmail",
+  "menuEdit": "Edición",
+  "menuRedo": "Rehacer",
+  "menuView": "Visualización",
+  "menuWindow": "Ventana",
+  "menuMinimize": "Minimizar",
+  "menuZoom": "Zoom",
+  "menuBringAllToFront": "Traer todo al frente",
+  "menuHelp": "Ayuda"
 }

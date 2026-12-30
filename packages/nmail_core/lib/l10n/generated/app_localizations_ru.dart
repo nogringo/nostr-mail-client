@@ -3138,4 +3138,43 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'Все загрузки на GitHub';
+
+  @override
+  String get menuAbout => 'О программе Nmail';
+
+  @override
+  String get menuHide => 'Скрыть Nmail';
+
+  @override
+  String get menuHideOthers => 'Скрыть остальные';
+
+  @override
+  String get menuShowAll => 'Показать все';
+
+  @override
+  String get menuQuit => 'Завершить Nmail';
+
+  @override
+  String get menuEdit => 'Правка';
+
+  @override
+  String get menuRedo => 'Повторить';
+
+  @override
+  String get menuView => 'Вид';
+
+  @override
+  String get menuWindow => 'Окно';
+
+  @override
+  String get menuMinimize => 'Свернуть';
+
+  @override
+  String get menuZoom => 'Изменить масштаб';
+
+  @override
+  String get menuBringAllToFront => 'Все окна на передний план';
+
+  @override
+  String get menuHelp => 'Справка';
 }

@@ -3114,6 +3114,45 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'Todas as transferências no GitHub';
+
+  @override
+  String get menuAbout => 'Acerca do Nmail';
+
+  @override
+  String get menuHide => 'Ocultar Nmail';
+
+  @override
+  String get menuHideOthers => 'Ocultar outras';
+
+  @override
+  String get menuShowAll => 'Mostrar tudo';
+
+  @override
+  String get menuQuit => 'Sair do Nmail';
+
+  @override
+  String get menuEdit => 'Edição';
+
+  @override
+  String get menuRedo => 'Refazer';
+
+  @override
+  String get menuView => 'Visualização';
+
+  @override
+  String get menuWindow => 'Janela';
+
+  @override
+  String get menuMinimize => 'Minimizar';
+
+  @override
+  String get menuZoom => 'Zoom';
+
+  @override
+  String get menuBringAllToFront => 'Passar tudo para a frente';
+
+  @override
+  String get menuHelp => 'Ajuda';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -6223,4 +6262,43 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get getAppAllDownloads => 'Todos os downloads no GitHub';
+
+  @override
+  String get menuAbout => 'Sobre o Nmail';
+
+  @override
+  String get menuHide => 'Ocultar Nmail';
+
+  @override
+  String get menuHideOthers => 'Ocultar Outros';
+
+  @override
+  String get menuShowAll => 'Mostrar Tudo';
+
+  @override
+  String get menuQuit => 'Encerrar Nmail';
+
+  @override
+  String get menuEdit => 'Editar';
+
+  @override
+  String get menuRedo => 'Refazer';
+
+  @override
+  String get menuView => 'Visualizar';
+
+  @override
+  String get menuWindow => 'Janela';
+
+  @override
+  String get menuMinimize => 'Minimizar';
+
+  @override
+  String get menuZoom => 'Zoom';
+
+  @override
+  String get menuBringAllToFront => 'Trazer Tudo para a Frente';
+
+  @override
+  String get menuHelp => 'Ajuda';
 }

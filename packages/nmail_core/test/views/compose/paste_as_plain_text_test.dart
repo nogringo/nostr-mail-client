@@ -111,7 +111,9 @@ void main() {
     expect(controller.selection, const TextSelection.collapsed(offset: 30));
   }, variant: desktop);
 
-  testWidgets('the shortcut of the macOS menu bar works too', (tester) async {
+  testWidgets('the shortcut of "Paste and Match Style" works on macOS too', (
+    tester,
+  ) async {
     final controller = await pumpEditor(tester, Delta()..insert('\n'));
     clipboard = 'text';
 

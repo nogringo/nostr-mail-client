@@ -23,6 +23,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show the badge of the requests waiting for your signer only once a request has waited two seconds, so a signer that approves on its own no longer makes it blink. Once shown, the badge stays until no request is left.
 - Show the tooltip over a sender or recipient name in the email list only when the name is cut short, so it no longer covers the subject to repeat a name already in full view.
 - Give the search field the whole list toolbar when the reading pane is open: the refresh and reading pane buttons step aside until the search is closed, so the hint is no longer cut short.
+- Show the macOS menu bar in the language of the app, without the items Nmail cannot carry out (Find, Spelling and Grammar, Transformations, etc.), and open the settings from it or with Cmd+comma.
 
 ### Fixed
 
@@ -33,6 +34,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Publish the DM relays, Blossom servers and private relays of a new account. Most of the time they never left the device, so other apps could not tell where to write to the account. Opening Nmail on the device where an account was created now publishes the lists it is missing.
 - Send an edited relay list to the relays it adds, and keep it on screen: the previous list could come back until the relays returned the new one.
 - Keep the line breaks of text pasted from a code editor or another app: lines nested in a block were joined into one.
+- Carry out Undo, Redo, Cut, Copy, Paste and Select All when they are clicked in the Edit menu of the macOS menu bar: only their shortcuts worked.
 
 ## [0.22.0]
 

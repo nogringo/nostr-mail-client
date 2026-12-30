@@ -2833,4 +2833,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get getAppAllDownloads => 'GitHub 上的全部下载';
+
+  @override
+  String get menuAbout => '关于 Nmail';
+
+  @override
+  String get menuHide => '隐藏 Nmail';
+
+  @override
+  String get menuHideOthers => '隐藏其他';
+
+  @override
+  String get menuShowAll => '全部显示';
+
+  @override
+  String get menuQuit => '退出 Nmail';
+
+  @override
+  String get menuEdit => '编辑';
+
+  @override
+  String get menuRedo => '重做';
+
+  @override
+  String get menuView => '显示';
+
+  @override
+  String get menuWindow => '窗口';
+
+  @override
+  String get menuMinimize => '最小化';
+
+  @override
+  String get menuZoom => '缩放';
+
+  @override
+  String get menuBringAllToFront => '前置全部窗口';
+
+  @override
+  String get menuHelp => '帮助';
 }

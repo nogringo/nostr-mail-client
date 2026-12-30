@@ -1013,5 +1013,18 @@
   "getAppBody": "Melde dich mit demselben Konto an, um all deine Nachrichten wiederzufinden.",
   "getAppInstallZapstore": "Mit Zapstore installieren",
   "getAppDownloadApk": "APK herunterladen",
-  "getAppAllDownloads": "Alle Downloads auf GitHub"
+  "getAppAllDownloads": "Alle Downloads auf GitHub",
+  "menuAbout": "Über Nmail",
+  "menuHide": "Nmail ausblenden",
+  "menuHideOthers": "Andere ausblenden",
+  "menuShowAll": "Alle einblenden",
+  "menuQuit": "Nmail beenden",
+  "menuEdit": "Bearbeiten",
+  "menuRedo": "Wiederholen",
+  "menuView": "Darstellung",
+  "menuWindow": "Fenster",
+  "menuMinimize": "Im Dock ablegen",
+  "menuZoom": "Zoomen",
+  "menuBringAllToFront": "Alle nach vorne bringen",
+  "menuHelp": "Hilfe"
 }
