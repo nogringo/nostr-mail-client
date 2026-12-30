@@ -16,6 +16,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - See where a search found each email: a search covers every folder, so each of its rows now names the folder holding the email, and picks out the words found in its subject and preview.
 - Choose whether the emails sent to your NIP-05 addresses reach you over Nostr or over SMTP, with Receive over Nostr in Settings > Messages. Nmail turns it on for every account that has not chosen yet, so Nostr Mail apps keep writing to you over Nostr.
 - Copy an error: every error notification now has a copy button, and the text of the delivery status of a sent email can be selected.
+- Paste without formatting: Cmd+Shift+V or Ctrl+Shift+V, or the new entry of the menu of the editor, pastes only the text, without its colors and fonts, in a message or a signature.
 
 ### Changed
 

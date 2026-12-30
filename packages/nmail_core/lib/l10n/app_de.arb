@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Ohne Formatierung einfügen",
   "composePasteFailed": "Die Zwischenablage konnte nicht gelesen werden",
   "composeForwardPartsFailed": "Einige Bilder oder Anhänge konnten nicht geladen werden",
   "composeOriginalMessage": "Ursprüngliche Nachricht",

@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "書式なしで貼り付け",
   "composePasteFailed": "クリップボードを読み取れませんでした",
   "composeForwardPartsFailed": "一部の画像または添付ファイルを読み込めませんでした",
   "composeOriginalMessage": "元のメッセージ",

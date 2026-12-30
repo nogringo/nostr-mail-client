@@ -2204,6 +2204,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Вставить без форматирования';
+
+  @override
   String get composePasteFailed => 'Не удалось прочитать буфер обмена';
 
   @override

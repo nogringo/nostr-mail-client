@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Pegar sin formato",
   "composePasteFailed": "No se pudo leer el portapapeles",
   "composeForwardPartsFailed": "No se pudieron cargar algunas imágenes o archivos adjuntos",
   "composeOriginalMessage": "Mensaje original",

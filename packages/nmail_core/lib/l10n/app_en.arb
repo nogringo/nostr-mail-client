@@ -1525,6 +1525,8 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Paste without formatting",
+  "@composePasteAsPlainText": { "description": "Item of the right-click and text selection menus of the editor, right after Paste: inserts only the text of the clipboard, without its colors, fonts and other styles" },
   "composePasteFailed": "Couldn't read the clipboard",
   "@composePasteFailed": { "description": "Error toast when the right-click Paste in the compose editor cannot read the clipboard, e.g. the browser denied access" },
   "composeForwardPartsFailed": "Some images or attachments couldn't be loaded",

@@ -2201,6 +2201,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Ohne Formatierung einfügen';
+
+  @override
   String get composePasteFailed =>
       'Die Zwischenablage konnte nicht gelesen werden';
 

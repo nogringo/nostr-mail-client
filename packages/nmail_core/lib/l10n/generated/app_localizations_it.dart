@@ -2210,6 +2210,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Incolla senza formattazione';
+
+  @override
   String get composePasteFailed => 'Impossibile leggere gli appunti';
 
   @override

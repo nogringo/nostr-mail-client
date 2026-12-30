@@ -2210,6 +2210,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Colar sem formatação';
+
+  @override
   String get composePasteFailed =>
       'Não foi possível ler a área de transferência';
 
@@ -5313,6 +5316,9 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String composeAttachmentsTooLarge(String files, String limit) {
     return 'Não foi possível anexar $files: os anexos são limitados a $limit por e-mail';
   }
+
+  @override
+  String get composePasteAsPlainText => 'Colar sem formatação';
 
   @override
   String get composePasteFailed =>

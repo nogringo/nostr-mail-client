@@ -3922,6 +3922,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t attach {files}: attachments are limited to {limit} per email'**
   String composeAttachmentsTooLarge(String files, String limit);
 
+  /// Item of the right-click and text selection menus of the editor, right after Paste: inserts only the text of the clipboard, without its colors, fonts and other styles
+  ///
+  /// In en, this message translates to:
+  /// **'Paste without formatting'**
+  String get composePasteAsPlainText;
+
   /// Error toast when the right-click Paste in the compose editor cannot read the clipboard, e.g. the browser denied access
   ///
   /// In en, this message translates to:

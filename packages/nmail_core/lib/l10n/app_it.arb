@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Incolla senza formattazione",
   "composePasteFailed": "Impossibile leggere gli appunti",
   "composeForwardPartsFailed": "Impossibile caricare alcune immagini o allegati",
   "composeOriginalMessage": "Messaggio originale",

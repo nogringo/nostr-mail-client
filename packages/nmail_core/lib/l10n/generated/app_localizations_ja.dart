@@ -2074,6 +2074,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => '書式なしで貼り付け';
+
+  @override
   String get composePasteFailed => 'クリップボードを読み取れませんでした';
 
   @override

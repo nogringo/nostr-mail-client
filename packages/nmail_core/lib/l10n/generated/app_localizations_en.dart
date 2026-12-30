@@ -2178,6 +2178,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Paste without formatting';
+
+  @override
   String get composePasteFailed => 'Couldn\'t read the clipboard';
 
   @override

@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "粘贴但不带格式",
   "composePasteFailed": "无法读取剪贴板",
   "composeForwardPartsFailed": "部分图片或附件无法加载",
   "composeOriginalMessage": "原始邮件",

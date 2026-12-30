@@ -2217,6 +2217,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Coller sans mise en forme';
+
+  @override
   String get composePasteFailed => 'Impossible de lire le presse-papiers';
 
   @override

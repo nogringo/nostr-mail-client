@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:nmail_core/controllers/compose_controller.dart';
+import 'package:nmail_core/l10n/generated/app_localizations.dart';
 import 'package:nmail_core/views/shared/show_context_menu.dart';
+import 'plain_paste_shortcuts.dart';
 
 /// The browser menu is disabled on the web and flutter_quill shows none there.
 class EditorContextMenu extends StatelessWidget {
@@ -66,6 +68,11 @@ class EditorContextMenu extends StatelessWidget {
             onPressed: run(controller.pasteFromClipboard),
             shortcut: shortcut(LogicalKeyboardKey.keyV),
             child: Text(labels.pasteButtonLabel),
+          ),
+          MenuItemButton(
+            onPressed: run(controller.pasteAsPlainText),
+            shortcut: plainPasteShortcut(),
+            child: Text(AppLocalizations.of(context).composePasteAsPlainText),
           ),
           const Divider(height: 1),
           MenuItemButton(

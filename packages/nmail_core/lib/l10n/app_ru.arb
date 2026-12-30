@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Вставить без форматирования",
   "composePasteFailed": "Не удалось прочитать буфер обмена",
   "composeForwardPartsFailed": "Не удалось загрузить некоторые изображения или вложения",
   "composeOriginalMessage": "Исходное сообщение",

@@ -2193,6 +2193,9 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Liitä ilman muotoilua';
+
+  @override
   String get composePasteFailed => 'Leikepöydän lukeminen epäonnistui';
 
   @override

@@ -791,6 +791,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Liitä ilman muotoilua",
   "composePasteFailed": "Leikepöydän lukeminen epäonnistui",
   "composeForwardPartsFailed": "Joitakin kuvia tai liitteitä ei voitu ladata",
   "composeOriginalMessage": "Alkuperäinen viesti",

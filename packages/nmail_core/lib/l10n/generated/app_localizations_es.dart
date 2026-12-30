@@ -2200,6 +2200,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => 'Pegar sin formato';
+
+  @override
   String get composePasteFailed => 'No se pudo leer el portapapeles';
 
   @override

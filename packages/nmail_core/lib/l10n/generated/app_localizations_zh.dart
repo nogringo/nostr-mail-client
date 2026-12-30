@@ -2052,6 +2052,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get composePasteAsPlainText => '粘贴但不带格式';
+
+  @override
   String get composePasteFailed => '无法读取剪贴板';
 
   @override

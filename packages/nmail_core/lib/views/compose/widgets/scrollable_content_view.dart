@@ -9,7 +9,9 @@ import 'package:nmail_core/views/compose/widgets/recipient_chips_row.dart';
 
 import 'attachment_chip.dart';
 import 'editor_context_menu.dart';
+import 'editor_selection_toolbar.dart';
 import 'inline_image_embed_builder.dart';
+import 'plain_paste_shortcuts.dart';
 import 'quill_editor_semantics.dart';
 import 'quill_editor_styles.dart';
 import 'quill_toolbar_view.dart';
@@ -197,6 +199,11 @@ class ScrollableContentView extends StatelessWidget {
                   config: QuillEditorConfig(
                     placeholder: l.composePlaceholder,
                     customStyles: quillEditorStyles(context),
+                    customShortcuts: plainPasteShortcuts(),
+                    customActions: plainPasteActions(
+                      controller.quillController,
+                    ),
+                    contextMenuBuilder: buildEditorSelectionToolbar,
                     padding: const EdgeInsets.symmetric(vertical: 8),
                     embedBuilders: [
                       InlineImageEmbedBuilder(controller.inlineImages),

@@ -43,6 +43,7 @@ import 'package:nmail_core/utils/inline_image_source.dart';
 import 'package:nmail_core/utils/media_metadata/strip_media_metadata.dart';
 import 'package:nmail_core/utils/metadata_extensions.dart';
 import 'package:nmail_core/utils/nostr_utils.dart';
+import 'package:nmail_core/utils/paste_as_plain_text.dart';
 import 'package:nmail_core/utils/prepare_email_html.dart';
 import 'package:nmail_core/utils/primary_email.dart';
 import 'package:nmail_core/utils/reply_quote.dart';
@@ -668,11 +669,18 @@ class ComposeController extends ChangeNotifier implements InlineImageSource {
     );
   }
 
-  Future<void> pasteFromClipboard() async {
+  Future<void> pasteFromClipboard() => _toastPasteFailure(() async {
+    final image = await readBrowserClipboardImage();
+    if (image != null) return await _insertPastedImage(image);
+    await quillController.clipboardPaste();
+  });
+
+  Future<void> pasteAsPlainText() =>
+      _toastPasteFailure(quillController.pasteAsPlainText);
+
+  Future<void> _toastPasteFailure(Future<void> Function() paste) async {
     try {
-      final image = await readBrowserClipboardImage();
-      if (image != null) return await _insertPastedImage(image);
-      await quillController.clipboardPaste();
+      await paste();
     } catch (_) {
       final l = AppLocalizations.of(AppRouter.rootContext!);
       ToastHelper.error(AppRouter.rootContext!, l.composePasteFailed);

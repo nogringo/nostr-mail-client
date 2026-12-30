@@ -791,6 +791,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Colar sem formatação",
   "composePasteFailed": "Não foi possível ler a área de transferência",
   "composeForwardPartsFailed": "Não foi possível carregar algumas imagens ou anexos",
   "composeOriginalMessage": "Mensagem original",

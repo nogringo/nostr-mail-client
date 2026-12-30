@@ -3,6 +3,8 @@ import 'package:flutter_quill/flutter_quill.dart';
 
 import 'package:nmail_core/controllers/signature_form_controller.dart';
 import 'package:nmail_core/l10n/generated/app_localizations.dart';
+import '../../compose/widgets/editor_selection_toolbar.dart';
+import '../../compose/widgets/plain_paste_shortcuts.dart';
 import '../../compose/widgets/quill_editor_semantics.dart';
 import '../../compose/widgets/quill_editor_styles.dart';
 import '../../compose/widgets/quill_toolbar_view.dart';
@@ -59,6 +61,11 @@ class SignatureContentField extends StatelessWidget {
                       scrollable: false,
                       placeholder: l.signatureContentHint,
                       customStyles: quillEditorStyles(context),
+                      customShortcuts: plainPasteShortcuts(),
+                      customActions: plainPasteActions(
+                        controller.quillController,
+                      ),
+                      contextMenuBuilder: buildEditorSelectionToolbar,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 8,
                         vertical: 8,

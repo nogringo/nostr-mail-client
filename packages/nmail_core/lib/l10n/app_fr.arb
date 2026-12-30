@@ -786,6 +786,7 @@
       "limit": { "type": "String" }
     }
   },
+  "composePasteAsPlainText": "Coller sans mise en forme",
   "composePasteFailed": "Impossible de lire le presse-papiers",
   "composeForwardPartsFailed": "Certaines images ou pièces jointes n'ont pas pu être chargées",
   "composeOriginalMessage": "Message d'origine",
