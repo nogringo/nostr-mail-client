@@ -164,7 +164,7 @@ class ProfileController extends ChangeNotifier {
       final pubkey = GetIt.I<AuthController>().publicKey!;
       final serverSet = UrlSet.fallback([
         UrlSet.blossom(pubkey),
-        UrlSet.explicit(NostrConfig.recommendedBlossomServers),
+        UrlSet.explicit(NostrConfig.defaultBlossomServers),
       ]);
       // Cache only: the queue resolves the set again when it uploads.
       final server = switch (await resolveUrlSet(
@@ -172,7 +172,7 @@ class ProfileController extends ChangeNotifier {
         ndkUrlListFn(GetIt.I<Ndk>(), offline: true),
       )) {
         UrlsResolved(:final urls) when urls.isNotEmpty => urls.first,
-        _ => NostrConfig.recommendedBlossomServers.first,
+        _ => NostrConfig.defaultBlossomServers.first,
       };
       final blob = await GetIt.I<BlossomCache>().put(data, type: type);
       await GetIt.I<OfflineBlossomUpload>().upload(

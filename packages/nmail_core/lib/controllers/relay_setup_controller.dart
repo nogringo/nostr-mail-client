@@ -257,7 +257,7 @@ class RelaySetupController extends ChangeNotifier {
       final userRelayList = UserRelayList(
         pubKey: account.pubkey,
         relays: {
-          for (final r in NostrConfig.recommendedInboxOutboxRelays)
+          for (final r in NostrConfig.defaultInboxOutboxRelays)
             r: ReadWriteMarker.readWrite,
         },
         createdAt: now,

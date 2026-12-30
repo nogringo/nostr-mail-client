@@ -227,7 +227,7 @@ class AuthController {
     if (language != null) metadata.setCustomField('languages', [language]);
 
     final relays = {
-      for (var r in NostrConfig.recommendedInboxOutboxRelays)
+      for (var r in NostrConfig.defaultInboxOutboxRelays)
         r: ReadWriteMarker.readWrite,
     };
 
@@ -278,7 +278,7 @@ class AuthController {
     );
 
     // DM relay list (kind 10050)
-    final dmRelays = NostrConfig.recommendedDmRelays;
+    final dmRelays = NostrConfig.defaultDmRelays;
     final unsignedDm = Nip01Event(
       pubKey: account.pubkey,
       kind: dmRelayListKind,
@@ -294,7 +294,7 @@ class AuthController {
     );
 
     // Blossom user server list (kind 10063)
-    final blossomServers = NostrConfig.recommendedBlossomServers;
+    final blossomServers = NostrConfig.defaultBlossomServers;
     final unsignedBlossom = Nip01Event(
       pubKey: account.pubkey,
       kind: blossomServerListKind,

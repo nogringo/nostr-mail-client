@@ -17,6 +17,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Choose whether the emails sent to your NIP-05 addresses reach you over Nostr or over SMTP, with Receive over Nostr in Settings > Messages. Nmail turns it on for every account that has not chosen yet, so Nostr Mail apps keep writing to you over Nostr.
 - Copy an error: every error notification now has a copy button, and the text of the delivery status of a sent email can be selected.
 - Paste without formatting: Cmd+Shift+V or Ctrl+Shift+V, or the new entry of the menu of the editor, pastes only the text, without its colors and fonts, in a message or a signature.
+- Pick from more relays in the hosting settings: Nmail now recommends six DM relays, which take mail from anyone, hand it only to its recipient and delete it when they ask, seven inbox and outbox relays, which keep what they receive for more than a year, and five Blossom servers, which take encrypted files. A new account starts with three of each.
 
 ### Changed
 
@@ -32,6 +33,8 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show notifications in the colors of the theme: in dark mode, they were bright white cards over the dark interface.
 - Show a profile picture, or the background of a shared theme, whose link stopped working: Nmail now looks for the same file on the other Blossom servers of its author, or on the recommended ones when the author has no list. When none has it, the avatar shows the initial instead of an empty circle.
 - Publish the DM relays, Blossom servers and private relays of a new account. Most of the time they never left the device, so other apps could not tell where to write to the account. Opening Nmail on the device where an account was created now publishes the lists it is missing.
+- Give a new account three working DM relays: one of the two Nmail recommended, auth.nostr1.com, has shut down, so mail arrived through relay.nmail.li alone. relay.nostrcheck.me and relay.nostr.net take its place. An account created before keeps the old relay until it is replaced in the DM relays of the hosting settings.
+- Store the large emails of a new account on three servers instead of two: blossom.primal.net and blossom.yakihonne.com, two of the four Blossom servers Nmail recommended, take only media and refuse encrypted files. nostr.download takes their place. An account created before keeps them until they are replaced in the hosting settings.
 - Send an edited relay list to the relays it adds, and keep it on screen: the previous list could come back until the relays returned the new one.
 - Keep the line breaks of text pasted from a code editor or another app: lines nested in a block were joined into one.
 - Carry out Undo, Redo, Cut, Copy, Paste and Select All when they are clicked in the Edit menu of the macOS menu bar: only their shortcuts worked.

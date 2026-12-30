@@ -100,7 +100,7 @@ void main() {
         in queue.relaysByKind.entries) {
       expect(
         relays,
-        containsAll(NostrConfig.recommendedInboxOutboxRelays),
+        containsAll(NostrConfig.defaultInboxOutboxRelays),
         reason: 'kind $kind',
       );
     }

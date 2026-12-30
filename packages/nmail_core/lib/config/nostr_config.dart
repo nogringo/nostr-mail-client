@@ -65,26 +65,55 @@ class NostrConfig {
         "https://raw.githubusercontent.com/nogringo/nostr-mail-client/refs/heads/main/icons/web/icon-512-maskable.png",
   );
 
-  static const recommendedInboxOutboxRelays = [
+  /// The kind 10002 of a new account. NIP-65 asks for 2 to 4 relays.
+  static const defaultInboxOutboxRelays = [
     'wss://relay.nmail.li',
     'wss://nostr-01.yakihonne.com',
     'wss://relay.primal.net',
   ];
 
-  static const recommendedDmRelays = [
+  /// Each takes every kind Nmail publishes from any key, serves it to anyone
+  /// and keeps it for more than a year.
+  static const recommendedInboxOutboxRelays = [
+    ...defaultInboxOutboxRelays,
+    'wss://relay.ditto.pub',
+    'wss://nostr.data.haus',
+    'wss://relay.nostrcheck.me',
+    'wss://relay.nostr.net',
+  ];
+
+  /// The kind 10050 of a new account. NIP-17 asks for 1 to 3 relays.
+  static const defaultDmRelays = [
     'wss://relay.nmail.li',
-    'wss://auth.nostr1.com',
+    'wss://relay.nostrcheck.me',
+    'wss://relay.nostr.net',
+  ];
+
+  /// Each takes a gift wrap from any key, serves it only to its recipient
+  /// (NIP-42) and deletes it when the recipient asks (NIP-59).
+  static const recommendedDmRelays = [
+    ...defaultDmRelays,
+    'wss://relay.monostr.com',
+    'wss://relay.silentmode.st',
+    'wss://relay.nostr.buzz',
   ];
 
   static const recommendedPrivateRelays = ['wss://private.nmail.li'];
 
-  /// The first one is linked in profiles, so it has to take pictures, which
-  /// blossom.nmail.li refuses.
-  static const recommendedBlossomServers = [
+  /// The kind 10063 of a new account. The first one is linked in profiles, so
+  /// it has to take pictures, which blossom.nmail.li refuses.
+  static const defaultBlossomServers = [
     'https://blossom.ditto.pub',
     'https://blossom.nmail.li',
-    'https://blossom.yakihonne.com',
-    'https://blossom.primal.net',
+    'https://nostr.download',
+  ];
+
+  /// Each takes encrypted blobs from any key. Many public servers take only
+  /// media, such as blossom.primal.net and blossom.yakihonne.com.
+  static const recommendedBlossomServers = [
+    ...defaultBlossomServers,
+    'https://files.sovbit.host',
+    'https://blossom.dreamith.to',
   ];
 
   static const recommendedBlossomInboxServers = [
