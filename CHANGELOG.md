@@ -25,6 +25,9 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show the tooltip over a sender or recipient name in the email list only when the name is cut short, so it no longer covers the subject to repeat a name already in full view.
 - Give the search field the whole list toolbar when the reading pane is open: the refresh and reading pane buttons step aside until the search is closed, so the hint is no longer cut short.
 - Show the macOS menu bar in the language of the app, without the items Nmail cannot carry out (Find, Spelling and Grammar, Transformations, etc.), and open the settings from it or with Cmd+comma.
+- Find more community themes, and still find most of them when relay.ditto.pub is down: Nmail now also reads them from relay.dreamith.to and relay.nostr.net, and sends there the themes you share and report.
+- Log in with a QR code through two relays made for remote signers, bunker.nmail.li and nrs.primal.net, instead of general-purpose ones. Sessions already open keep their relays.
+- Find the name, picture and relays of more people: Nmail now looks them up on relay.ditto.pub and directory.yabu.me, which know almost everyone, instead of nostr-01.yakihonne.com and user.kindpag.es, which was sometimes slow to answer. Your own profile and relay list are published there too, and deleting an account asks them to erase it. Your relay list also goes to indexer.coracle.social, where Coracle and Flotilla look for it.
 
 ### Fixed
 

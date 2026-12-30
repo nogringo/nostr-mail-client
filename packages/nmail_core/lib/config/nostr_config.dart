@@ -5,15 +5,16 @@ class NostrConfig {
   /// an author's own relays are unknown.
   static const popularRelays = [
     'wss://relay.nmail.li',
-    'wss://nostr-01.yakihonne.com',
-    'wss://purplepag.es',
     'wss://relay.primal.net',
+    'wss://relay.ditto.pub',
   ];
 
   /// Relays that index kind 0 / 10002 for the whole network.
   static const discoveryRelays = [
     'wss://purplepag.es',
-    'wss://user.kindpag.es',
+    'wss://directory.yabu.me',
+    // Refuses kind 0, but Coracle and Flotilla look up relay lists there.
+    'wss://indexer.coracle.social',
   ];
 
   /// Where Profile Themes (kind 36767) are published, mostly by Ditto.
@@ -21,13 +22,15 @@ class NostrConfig {
     'wss://relay.ditto.pub',
     'wss://relay.primal.net',
     'wss://relay.nmail.li',
+    'wss://relay.dreamith.to',
+    'wss://relay.nostr.net',
   ];
 
   /// NIP-46 relays for QR code logins. Each session keeps the list it logged
   /// in with, so a change only reaches new logins.
   static const nostrConnectRelays = [
-    'wss://relay.nmail.li',
-    'wss://relay.primal.net',
+    'wss://bunker.nmail.li',
+    'wss://nrs.primal.net',
   ];
 
   static const nip46ClientMetadata = Nip46ClientMetadata(

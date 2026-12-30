@@ -449,6 +449,7 @@ class AuthController {
     final targets = UrlSet.explicit(
       {
         ...NostrConfig.popularRelays,
+        ...NostrConfig.discoveryRelays,
         ...?userRelayList?.relays.keys,
         ...dmRelays,
       }.toList(),
