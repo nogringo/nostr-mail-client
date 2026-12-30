@@ -672,7 +672,7 @@ packages:
     description:
       path: "."
       ref: apps
-      resolved-ref: "345ea23a0be94b2cb300761a49d5f19408aa7c12"
+      resolved-ref: d28462e8ada70f448ad24b24d28dd611b491f335
       url: "https://github.com/nogringo/flutter_quill_delta_from_html.git"
     source: git
     version: "1.5.3"

@@ -31,6 +31,7 @@ Releases prior to 0.13.0 are listed on the [GitHub releases page](https://github
 - Show a profile picture, or the background of a shared theme, whose link stopped working: Nmail now looks for the same file on the other Blossom servers of its author, or on the recommended ones when the author has no list. When none has it, the avatar shows the initial instead of an empty circle.
 - Publish the DM relays, Blossom servers and private relays of a new account. Most of the time they never left the device, so other apps could not tell where to write to the account. Opening Nmail on the device where an account was created now publishes the lists it is missing.
 - Send an edited relay list to the relays it adds, and keep it on screen: the previous list could come back until the relays returned the new one.
+- Keep the line breaks of text pasted from a code editor or another app: lines nested in a block were joined into one.
 
 ## [0.22.0]
 
